@@ -5122,6 +5122,29 @@
  "news": {
   "items": [
    {
+    "id": "106497",
+    "title": "Today Is Dokkan Special Day!",
+    "url": "https://dokkan.fyi/news/106497",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_plain_camp_-20250515-_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Nov 30, 2026, 12:00 AM GMT+0",
+    "iso": "2026-11-30T00:00:00.000Z"
+   },
+   {
+    "id": "105949",
+    "title": "Ultimate Leveling Up! Chamber of Spirit and Time!",
+    "url": "https://dokkan.fyi/news/105949",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_event_298_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Nov 30, 2026, 12:00 AM GMT+0",
+    "iso": "2026-11-30T00:00:00.000Z"
+   },
+   {
     "id": "107560",
     "title": "Special Offer for \"Daily Capsule (30 Days)\" Coming Soon!",
     "url": "https://dokkan.fyi/news/107560",
@@ -5238,36 +5261,13 @@
     ],
     "date": "Nov 27, 2026, 5:00 AM GMT+0",
     "iso": "2026-11-27T05:00:00.000Z"
-   },
-   {
-    "id": "107521",
-    "title": "Dokkan Festival Packs Up for Sale!",
-    "url": "https://dokkan.fyi/news/107521",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_spshop_dokkan_fes_pack_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Nov 27, 2026, 5:00 AM GMT+0",
-    "iso": "2026-11-27T05:00:00.000Z"
-   },
-   {
-    "id": "106853",
-    "title": "Seriously Serious! All-Out Battles 2!",
-    "url": "https://dokkan.fyi/news/106853",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1751_small_20260302042143.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Nov 27, 2026, 5:00 AM GMT+0",
-    "iso": "2026-11-27T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-11-28T12:41:10.941Z"
+  "updated": "2026-11-30T00:11:46.915Z"
  },
- "generated": "2026-11-29T20:08:01.017Z",
+ "generated": "2026-11-30T00:11:46.917Z",
  "summons": {
   "items": [
    {
