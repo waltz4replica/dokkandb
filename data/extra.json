@@ -5122,6 +5122,40 @@
  "news": {
   "items": [
    {
+    "id": "107534",
+    "title": "The 109th Virtual Dokkan Ultimate Clash Ver. 3.0!",
+    "url": "https://dokkan.fyi/news/107534",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_dairansen_110_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Nov 30, 2026, 8:00 AM GMT+0",
+    "iso": "2026-11-30T08:00:00.000Z"
+   },
+   {
+    "id": "107495",
+    "title": "[Important] Implementation of the Age Verification System",
+    "url": "https://dokkan.fyi/news/107495",
+    "image": "",
+    "tags": [
+     "Other",
+     "Check"
+    ],
+    "date": "Nov 30, 2026, 8:00 AM GMT+0",
+    "iso": "2026-11-30T08:00:00.000Z"
+   },
+   {
+    "id": "107239",
+    "title": "Dokkan Frontier \"Androids/Cell Saga\"!",
+    "url": "https://dokkan.fyi/news/107239",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_dokkan-frontier_2002_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Nov 30, 2026, 5:00 AM GMT+0",
+    "iso": "2026-11-30T05:00:00.000Z"
+   },
+   {
     "id": "106497",
     "title": "Today Is Dokkan Special Day!",
     "url": "https://dokkan.fyi/news/106497",
@@ -5225,49 +5259,13 @@
     ],
     "date": "Nov 27, 2026, 5:00 AM GMT+0",
     "iso": "2026-11-27T05:00:00.000Z"
-   },
-   {
-    "id": "107526",
-    "title": "Lineup Update! Legendary Summon Carnival [Summon Point Ticket]!",
-    "url": "https://dokkan.fyi/news/107526",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_gasha_12646_small.png",
-    "tags": [
-     "Campaign",
-     "Summon"
-    ],
-    "date": "Nov 27, 2026, 5:00 AM GMT+0",
-    "iso": "2026-11-27T05:00:00.000Z"
-   },
-   {
-    "id": "107525",
-    "title": "Lineup Update! Dokkan Festival [Summon Point Ticket]!",
-    "url": "https://dokkan.fyi/news/107525",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_gasha_12644_small.png",
-    "tags": [
-     "Campaign",
-     "Summon"
-    ],
-    "date": "Nov 27, 2026, 5:00 AM GMT+0",
-    "iso": "2026-11-27T05:00:00.000Z"
-   },
-   {
-    "id": "107522",
-    "title": "Dokkan Festival Is Now On!",
-    "url": "https://dokkan.fyi/news/107522",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_gasha_12638_small.png",
-    "tags": [
-     "Campaign",
-     "Summon"
-    ],
-    "date": "Nov 27, 2026, 5:00 AM GMT+0",
-    "iso": "2026-11-27T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-11-30T00:11:46.915Z"
+  "updated": "2026-11-30T08:17:22.843Z"
  },
- "generated": "2026-11-30T00:11:46.917Z",
+ "generated": "2026-11-30T08:17:22.846Z",
  "summons": {
   "items": [
    {
