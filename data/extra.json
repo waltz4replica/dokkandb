@@ -489,6 +489,13 @@
       "trend": "down"
      },
      {
+      "id": "1022421",
+      "cardId": "1022420",
+      "title": "Saiyan Warriors with Ultimate Power",
+      "name": "Super Saiyan 4 Goku & Super Saiyan 4 Vegeta",
+      "trend": "down"
+     },
+     {
       "id": "1032581",
       "cardId": "1032580",
       "title": "Earth-Shattering Climax",
@@ -501,13 +508,6 @@
       "title": "Determined to Fight",
       "name": "Goku (Kaioken)",
       "trend": "up"
-     },
-     {
-      "id": "1019361",
-      "cardId": "1019360",
-      "title": "Best Measure",
-      "name": "Whis",
-      "trend": "down"
      }
     ]
    },
@@ -516,10 +516,10 @@
     "ranks": "67-78",
     "units": [
      {
-      "id": "1022421",
-      "cardId": "1022420",
-      "title": "Saiyan Warriors with Ultimate Power",
-      "name": "Super Saiyan 4 Goku & Super Saiyan 4 Vegeta",
+      "id": "1019361",
+      "cardId": "1019360",
+      "title": "Best Measure",
+      "name": "Whis",
       "trend": "down"
      },
      {
@@ -593,11 +593,11 @@
       "trend": "down"
      },
      {
-      "id": "1033731",
-      "cardId": "1033730",
-      "title": "Entrusted Trump Card",
-      "name": "Chiaotzu & Captain Ginyu",
-      "trend": "up"
+      "id": "1024991",
+      "cardId": "1024990",
+      "title": "Stamina to Attack Evil",
+      "name": "Pan (GT)",
+      "trend": "down"
      }
     ]
    },
@@ -606,11 +606,11 @@
     "ranks": "79-90",
     "units": [
      {
-      "id": "1024991",
-      "cardId": "1024990",
-      "title": "Stamina to Attack Evil",
-      "name": "Pan (GT)",
-      "trend": "down"
+      "id": "1033731",
+      "cardId": "1033730",
+      "title": "Entrusted Trump Card",
+      "name": "Chiaotzu & Captain Ginyu",
+      "trend": "up"
      },
      {
       "id": "1034691",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-01T20:08:04.087Z"
+  "updated": "2026-12-01T23:08:03.869Z"
  },
  "events": {
   "items": [
@@ -5265,7 +5265,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-01T16:04:01.931Z"
  },
- "generated": "2026-12-01T20:08:04.909Z",
+ "generated": "2026-12-01T23:08:04.762Z",
  "summons": {
   "items": [
    {
