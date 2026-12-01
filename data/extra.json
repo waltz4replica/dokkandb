@@ -5122,6 +5122,18 @@
  "news": {
   "items": [
    {
+    "id": "107535",
+    "title": "Information on Upcoming Content!",
+    "url": "https://dokkan.fyi/news/107535",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_notice_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 1, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-01T08:00:00.000Z"
+   },
+   {
     "id": "107534",
     "title": "The 109th Virtual Dokkan Ultimate Clash Ver. 3.0!",
     "url": "https://dokkan.fyi/news/107534",
@@ -5247,25 +5259,13 @@
     ],
     "date": "Nov 27, 2026, 5:00 AM GMT+0",
     "iso": "2026-11-27T05:00:00.000Z"
-   },
-   {
-    "id": "107529",
-    "title": "Explosive Heat! Wintertime Campaign Baba's Shop!",
-    "url": "https://dokkan.fyi/news/107529",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_snow_20261127_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Nov 27, 2026, 5:00 AM GMT+0",
-    "iso": "2026-11-27T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-11-30T08:17:22.843Z"
+  "updated": "2026-12-01T16:04:01.931Z"
  },
- "generated": "2026-12-01T02:07:59.586Z",
+ "generated": "2026-12-01T16:04:01.933Z",
  "summons": {
   "items": [
    {
