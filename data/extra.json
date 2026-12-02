@@ -606,13 +606,6 @@
     "ranks": "79-90",
     "units": [
      {
-      "id": "1033731",
-      "cardId": "1033730",
-      "title": "Entrusted Trump Card",
-      "name": "Chiaotzu & Captain Ginyu",
-      "trend": "up"
-     },
-     {
       "id": "1034691",
       "cardId": "1034690",
       "title": "Chaos-Bringing Secret Technique",
@@ -632,6 +625,13 @@
       "title": "Exploding Latent Power",
       "name": "Piccolo (Power Awakening)",
       "trend": "down"
+     },
+     {
+      "id": "1033731",
+      "cardId": "1033730",
+      "title": "Entrusted Trump Card",
+      "name": "Chiaotzu & Captain Ginyu",
+      "trend": "up"
      },
      {
       "id": "1033871",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-01T23:08:03.869Z"
+  "updated": "2026-12-02T02:07:59.754Z"
  },
  "events": {
   "items": [
@@ -5265,7 +5265,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-01T16:04:01.931Z"
  },
- "generated": "2026-12-01T23:08:04.762Z",
+ "generated": "2026-12-02T02:08:00.754Z",
  "summons": {
   "items": [
    {
