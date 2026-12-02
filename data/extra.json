@@ -5122,6 +5122,18 @@
  "news": {
   "items": [
    {
+    "id": "107576",
+    "title": "Regarding an Issue with an Item",
+    "url": "https://dokkan.fyi/news/107576",
+    "image": "",
+    "tags": [
+     "Other",
+     "Check"
+    ],
+    "date": "Dec 2, 2026, 10:00 AM GMT+0",
+    "iso": "2026-12-02T10:00:00.000Z"
+   },
+   {
     "id": "107535",
     "title": "Information on Upcoming Content!",
     "url": "https://dokkan.fyi/news/107535",
@@ -5248,24 +5260,13 @@
     ],
     "date": "Nov 27, 2026, 5:00 AM GMT+0",
     "iso": "2026-11-27T05:00:00.000Z"
-   },
-   {
-    "id": "107530",
-    "title": "Beast of Rancor! Hirudegarn!",
-    "url": "https://dokkan.fyi/news/107530",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1786_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Nov 27, 2026, 5:00 AM GMT+0",
-    "iso": "2026-11-27T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-01T16:04:01.931Z"
+  "updated": "2026-12-02T15:08:03.912Z"
  },
- "generated": "2026-12-02T02:08:00.754Z",
+ "generated": "2026-12-02T15:08:03.913Z",
  "summons": {
   "items": [
    {
