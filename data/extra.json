@@ -634,6 +634,13 @@
       "trend": "up"
      },
      {
+      "id": "1030941",
+      "cardId": "1030940",
+      "title": "Final Battle at the Highest Level",
+      "name": "Cell (Perfect Form)",
+      "trend": "down"
+     },
+     {
       "id": "1024991",
       "cardId": "1024990",
       "title": "Stamina to Attack Evil",
@@ -662,13 +669,6 @@
       "trend": "up"
      },
      {
-      "id": "1030941",
-      "cardId": "1030940",
-      "title": "Final Battle at the Highest Level",
-      "name": "Cell (Perfect Form)",
-      "trend": "down"
-     },
-     {
       "id": "1023981",
       "cardId": "1023980",
       "title": "Brief Paternal Moment",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-04T09:56:43.656Z"
+  "updated": "2026-12-04T12:10:16.978Z"
  },
  "events": {
   "items": [
@@ -5223,7 +5223,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-03T13:17:05.872Z"
  },
- "generated": "2026-12-04T09:56:44.892Z",
+ "generated": "2026-12-04T12:10:17.746Z",
  "summons": {
   "items": [
    {
