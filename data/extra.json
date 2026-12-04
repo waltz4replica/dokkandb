@@ -558,18 +558,18 @@
       "trend": "up"
      },
      {
-      "id": "1020311",
-      "cardId": "1020310",
-      "title": "True Ultra Instinct",
-      "name": "Goku (Ultra Instinct)",
-      "trend": "down"
-     },
-     {
       "id": "1034731",
       "cardId": "1034730",
       "title": "Magnificent Act of Justice",
       "name": "Great Saiyaman 2",
       "trend": "up"
+     },
+     {
+      "id": "1020311",
+      "cardId": "1020310",
+      "title": "True Ultra Instinct",
+      "name": "Goku (Ultra Instinct)",
+      "trend": "down"
      },
      {
       "id": "1030481",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-04T12:10:16.978Z"
+  "updated": "2026-12-04T14:04:31.332Z"
  },
  "events": {
   "items": [
@@ -5223,7 +5223,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-03T13:17:05.872Z"
  },
- "generated": "2026-12-04T12:10:17.746Z",
+ "generated": "2026-12-04T14:04:32.242Z",
  "summons": {
   "items": [
    {
