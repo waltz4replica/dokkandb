@@ -191,18 +191,18 @@
       "trend": "same"
      },
      {
-      "id": "1026431",
-      "cardId": "1026430",
-      "title": "Destructive Scattershot Strike",
-      "name": "Buu (Super)",
-      "trend": "up"
-     },
-     {
       "id": "1032121",
       "cardId": "1032120",
       "title": "Bonds Leading to the Future",
       "name": "Super Saiyan Gohan (Future)/ Super Saiyan Trunks (Youth) (Future)",
       "trend": "down"
+     },
+     {
+      "id": "1026431",
+      "cardId": "1026430",
+      "title": "Destructive Scattershot Strike",
+      "name": "Buu (Super)",
+      "trend": "up"
      },
      {
       "id": "1025731",
@@ -246,18 +246,18 @@
     "ranks": "31-42",
     "units": [
      {
-      "id": "1034221",
-      "cardId": "1034220",
-      "title": "Overwhelming Force of Destruction",
-      "name": "Beerus",
-      "trend": "down"
-     },
-     {
       "id": "1034091",
       "cardId": "1034090",
       "title": "Opportunity to Rebuild",
       "name": "Super Saiyan Trunks (Future)",
       "trend": "up"
+     },
+     {
+      "id": "1034221",
+      "cardId": "1034220",
+      "title": "Overwhelming Force of Destruction",
+      "name": "Beerus",
+      "trend": "down"
      },
      {
       "id": "1024831",
@@ -634,13 +634,6 @@
       "trend": "up"
      },
      {
-      "id": "1024991",
-      "cardId": "1024990",
-      "title": "Stamina to Attack Evil",
-      "name": "Pan (GT)",
-      "trend": "down"
-     },
-     {
       "id": "1032331",
       "cardId": "1032330",
       "title": "Alliance of Justice",
@@ -648,17 +641,24 @@
       "trend": "down"
      },
      {
+      "id": "1024991",
+      "cardId": "1024990",
+      "title": "Stamina to Attack Evil",
+      "name": "Pan (GT)",
+      "trend": "down"
+     },
+     {
+      "id": "1033591",
+      "cardId": "1033590",
+      "title": "Super Saiyan God of Successive Mutations",
+      "name": "Super Saiyan God Vegeta (Ultra Supervillain)",
+      "trend": "up"
+     },
+     {
       "id": "1013771",
       "cardId": "1013770",
       "title": "Global Harmony Through Destruction",
       "name": "Beerus & Whis",
-      "trend": "down"
-     },
-     {
-      "id": "1033871",
-      "cardId": "1033870",
-      "title": "Overhead Surprise Attack",
-      "name": "King Cold",
       "trend": "down"
      },
      {
@@ -669,24 +669,24 @@
       "trend": "down"
      },
      {
-      "id": "1009091",
-      "cardId": "1009090",
-      "title": "Open the Gates of Hell",
-      "name": "Cooler (Final Form)",
-      "trend": "down"
-     },
-     {
-      "id": "1024141",
-      "cardId": "1024140",
-      "title": "Desperate Onslaught",
-      "name": "Goku & Piccolo/Piccolo",
-      "trend": "up"
-     },
-     {
       "id": "1023981",
       "cardId": "1023980",
       "title": "Brief Paternal Moment",
       "name": "Majin Vegeta",
+      "trend": "down"
+     },
+     {
+      "id": "1033871",
+      "cardId": "1033870",
+      "title": "Overhead Surprise Attack",
+      "name": "King Cold",
+      "trend": "down"
+     },
+     {
+      "id": "1009091",
+      "cardId": "1009090",
+      "title": "Open the Gates of Hell",
+      "name": "Cooler (Final Form)",
       "trend": "down"
      }
     ]
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-04T00:36:26.160Z"
+  "updated": "2026-12-04T02:07:59.384Z"
  },
  "events": {
   "items": [
@@ -5231,7 +5231,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-03T13:17:05.872Z"
  },
- "generated": "2026-12-04T00:36:26.859Z",
+ "generated": "2026-12-04T02:08:00.124Z",
  "summons": {
   "items": [
    {
