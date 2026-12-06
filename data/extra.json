@@ -350,18 +350,18 @@
       "trend": "down"
      },
      {
+      "id": "1032261",
+      "cardId": "1032260",
+      "title": "Spirited Showdown",
+      "name": "Super Saiyan 4 Goku (Mini) (DAIMA)",
+      "trend": "same"
+     },
+     {
       "id": "1027601",
       "cardId": "1027600",
       "title": "Unity Forged in Another World",
       "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
       "trend": "up"
-     },
-     {
-      "id": "1032261",
-      "cardId": "1032260",
-      "title": "Spirited Showdown",
-      "name": "Super Saiyan 4 Goku (Mini) (DAIMA)",
-      "trend": "down"
      },
      {
       "id": "1031721",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-06T23:15:45.269Z"
+  "updated": "2026-12-06T23:19:14.122Z"
  },
  "events": {
   "items": [
@@ -5224,7 +5224,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-06T11:51:56.050Z"
  },
- "generated": "2026-12-06T23:15:45.984Z",
+ "generated": "2026-12-06T23:19:14.711Z",
  "summons": {
   "items": [
    {
