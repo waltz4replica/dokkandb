@@ -5082,6 +5082,18 @@
  "news": {
   "items": [
    {
+    "id": "107540",
+    "title": "Information on Upcoming Content!",
+    "url": "https://dokkan.fyi/news/107540",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_notice_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 6, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-06T08:00:00.000Z"
+   },
+   {
     "id": "107610",
     "title": "Regarding an Issue with the Web Store",
     "url": "https://dokkan.fyi/news/107610",
@@ -5199,31 +5211,20 @@
     "id": "107495",
     "title": "[Important] Implementation of the Age Verification System",
     "url": "https://dokkan.fyi/news/107495",
-    "image": "",
+    "image": "https://dokkan.fyi/build/assets/icon_inverted-3rAD0Q2k.png",
     "tags": [
      "Other",
      "Check"
     ],
     "date": "Nov 30, 2026, 8:00 AM GMT+0",
     "iso": "2026-11-30T08:00:00.000Z"
-   },
-   {
-    "id": "107239",
-    "title": "Dokkan Frontier \"Androids/Cell Saga\"!",
-    "url": "https://dokkan.fyi/news/107239",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_dokkan-frontier_2002_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Nov 30, 2026, 5:00 AM GMT+0",
-    "iso": "2026-11-30T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-03T13:17:05.872Z"
+  "updated": "2026-12-06T11:51:56.050Z"
  },
- "generated": "2026-12-05T13:51:37.559Z",
+ "generated": "2026-12-06T11:51:56.052Z",
  "summons": {
   "items": [
    {
