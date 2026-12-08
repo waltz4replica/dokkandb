@@ -5082,6 +5082,62 @@
  "news": {
   "items": [
    {
+    "id": "107542",
+    "title": "Quest Dokkan Story Area 44 Is Here!",
+    "url": "https://dokkan.fyi/news/107542",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_adventure_44_1_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 8, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-08T05:00:00.000Z"
+   },
+   {
+    "id": "107541",
+    "title": "Explosive Heat! Wintertime Campaign!",
+    "url": "https://dokkan.fyi/news/107541",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20261128_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 8, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-08T05:00:00.000Z"
+   },
+   {
+    "id": "106928",
+    "title": "Stay Alive! Fight for Survival!",
+    "url": "https://dokkan.fyi/news/106928",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1212_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 8, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-08T05:00:00.000Z"
+   },
+   {
+    "id": "105798",
+    "title": "Training in the Clouds!",
+    "url": "https://dokkan.fyi/news/105798",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_287_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 8, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-08T05:00:00.000Z"
+   },
+   {
+    "id": "101488",
+    "title": "Infinite Dragon Ball History!",
+    "url": "https://dokkan.fyi/news/101488",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_713_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 8, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-08T05:00:00.000Z"
+   },
+   {
     "id": "105875",
     "title": "Server Maintenance Announcement",
     "url": "https://dokkan.fyi/news/105875",
@@ -5161,70 +5217,13 @@
     ],
     "date": "Dec 3, 2026, 5:00 AM GMT+0",
     "iso": "2026-12-03T05:00:00.000Z"
-   },
-   {
-    "id": "106537",
-    "title": "Cataclysmic Impact! Giant Form Clash!",
-    "url": "https://dokkan.fyi/news/106537",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_event_1732_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 3, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-03T05:00:00.000Z"
-   },
-   {
-    "id": "103451",
-    "title": "Behold! Support Memory Boost!",
-    "url": "https://dokkan.fyi/news/103451",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_767_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 3, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-03T05:00:00.000Z"
-   },
-   {
-    "id": "107576",
-    "title": "Regarding an Issue with an Item",
-    "url": "https://dokkan.fyi/news/107576",
-    "image": "",
-    "tags": [
-     "Other",
-     "Check"
-    ],
-    "date": "Dec 2, 2026, 10:00 AM GMT+0",
-    "iso": "2026-12-02T10:00:00.000Z"
-   },
-   {
-    "id": "107535",
-    "title": "Information on Upcoming Content!",
-    "url": "https://dokkan.fyi/news/107535",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_notice_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 1, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-01T08:00:00.000Z"
-   },
-   {
-    "id": "107534",
-    "title": "The 109th Virtual Dokkan Ultimate Clash Ver. 3.0!",
-    "url": "https://dokkan.fyi/news/107534",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_dairansen_110_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Nov 30, 2026, 8:00 AM GMT+0",
-    "iso": "2026-11-30T08:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-07T13:11:07.358Z"
+  "updated": "2026-12-08T18:20:46.738Z"
  },
- "generated": "2026-12-07T17:08:00.851Z",
+ "generated": "2026-12-08T18:20:46.740Z",
  "summons": {
   "items": [
    {
