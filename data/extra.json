@@ -5082,6 +5082,17 @@
  "news": {
   "items": [
    {
+    "id": "107239",
+    "title": "Dokkan Frontier \"Androids/Cell Saga\"!",
+    "url": "https://dokkan.fyi/news/107239",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_dokkan-frontier_2002_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 10, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-10T05:00:00.000Z"
+   },
+   {
     "id": "107542",
     "title": "Quest Dokkan Story Area 44 Is Here!",
     "url": "https://dokkan.fyi/news/107542",
@@ -5205,25 +5216,13 @@
     ],
     "date": "Dec 3, 2026, 5:00 AM GMT+0",
     "iso": "2026-12-03T05:00:00.000Z"
-   },
-   {
-    "id": "107536",
-    "title": "Explosive Heat! Wintertime Campaign!",
-    "url": "https://dokkan.fyi/news/107536",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20261128_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 3, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-03T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-08T18:20:46.738Z"
+  "updated": "2026-12-10T09:34:51.405Z"
  },
- "generated": "2026-12-08T18:20:46.740Z",
+ "generated": "2026-12-10T09:34:51.406Z",
  "summons": {
   "items": [
    {
