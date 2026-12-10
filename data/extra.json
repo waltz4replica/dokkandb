@@ -586,17 +586,17 @@
       "trend": "up"
      },
      {
-      "id": "1034241",
-      "cardId": "1034240",
-      "title": "Solitary Duty",
-      "name": "Piccolo (Red Ribbon Army)",
-      "trend": "up"
-     },
-     {
       "id": "1013391",
       "cardId": "1013390",
       "title": "Blazing Love and Burning Justice",
       "name": "Great Saiyaman 1 & 2",
+      "trend": "up"
+     },
+     {
+      "id": "1033591",
+      "cardId": "1033590",
+      "title": "Super Saiyan God of Successive Mutations",
+      "name": "Super Saiyan God Vegeta (Ultra Supervillain)",
       "trend": "up"
      }
     ]
@@ -606,10 +606,10 @@
     "ranks": "79-90",
     "units": [
      {
-      "id": "1033591",
-      "cardId": "1033590",
-      "title": "Super Saiyan God of Successive Mutations",
-      "name": "Super Saiyan God Vegeta (Ultra Supervillain)",
+      "id": "1034241",
+      "cardId": "1034240",
+      "title": "Solitary Duty",
+      "name": "Piccolo (Red Ribbon Army)",
       "trend": "up"
      },
      {
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-10T11:55:23.510Z"
+  "updated": "2026-12-10T13:24:39.895Z"
  },
  "events": {
   "items": [
@@ -5238,7 +5238,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-10T09:34:51.405Z"
  },
- "generated": "2026-12-10T11:55:24.322Z",
+ "generated": "2026-12-10T13:24:40.615Z",
  "summons": {
   "items": [
    {
