@@ -11,7 +11,7 @@ Se actualiza sola y funciona sin conexión. Publicada en https://waltz4replica.g
 | Noticias del juego | DOKKAN.FYI | GitHub, cada 3 h | `data/extra.json` |
 | Banners, tier list y eventos activos | [DokkanStats](https://dokkanstats.com) | **Este PC**, cada 3 h y al iniciar sesión | `data/extra.json` |
 
-- DokkanStats bloquea los servidores de GitHub, por eso esa parte va desde el PC (tarea de Windows "DokkanDB - actualizar datos"). Si el PC está apagado, la app sigue mostrando los últimos datos subidos.
+- DokkanStats bloquea los servidores de GitHub, por eso esa parte va desde el PC (tarea del PC: temporizador de systemd en Linux o tarea "DokkanDB - actualizar datos" en Windows). Si el PC está apagado, la app sigue mostrando los últimos datos subidos.
 - Todas las fuentes permiten la lectura automática en su `robots.txt`. Se lee despacio (1 página por segundo).
 - DokkanDB.com y dokkaninfo.com no se usan: la primera solo tiene una API privada y la segunda bloquea los programas automáticos.
 
@@ -30,7 +30,7 @@ Para relanzar la carga completa: GitHub → Actions → "Actualizar cartas…" �
 
 Hay dos canales: **estable** (https://waltz4replica.github.io/dokkandb/, rama `main`) y **beta**
 (https://waltz4replica.github.io/dokkandb/beta/, rama `beta`). Las versiones se publican con
-`scripts/release.ps1`; el plan completo (cuándo, cómo, comprobaciones y cómo volver atrás) está en
+`node scripts/release.mjs` (Linux y Windows); el plan completo (cuándo, cómo, comprobaciones y cómo volver atrás) está en
 [RELEASING.md](RELEASING.md). El historial está en [CHANGELOG.md](CHANGELOG.md) y en
 [Releases](https://github.com/waltz4replica/dokkandb/releases).
 
@@ -44,13 +44,14 @@ Hay dos canales: **estable** (https://waltz4replica.github.io/dokkandb/, rama `m
 | `js/wiki.js`, `js/parse.js` | API de la wiki y lector de banners |
 | `js/db.js` | Base de datos local del móvil (IndexedDB) |
 | `js/teams.js` | Lógica del creador de equipos: habilidad de líder, links, rotación, sugerencias (pruebas en `tests/teams-check.mjs`) |
-| `sw.js` | Modo sin conexión y caché de imágenes. Su `VERSION` la pone `scripts/release.ps1`. |
-| `scripts/release.ps1`, `NEXT.md` | Publicar versiones (ver [RELEASING.md](RELEASING.md)) |
+| `sw.js` | Modo sin conexión y caché de imágenes. Su `VERSION` la pone `scripts/release.mjs`. |
+| `scripts/release.mjs`, `NEXT.md` | Publicar versiones (ver [RELEASING.md](RELEASING.md)) |
 | `.github/workflows/deploy.yml` | Monta la web: estable en la raíz y beta en `/beta/` |
 | `scripts/fyi.mjs` | Lector de DOKKAN.FYI (fichas, listado, línea temporal) |
 | `scripts/build-cards.mjs` | Genera `data/cards.json` |
 | `scripts/scrapers.mjs`, `scripts/scrape.mjs` | Tier list, eventos y noticias → `data/extra.json` |
-| `scripts/update-from-pc.ps1`, `scripts/install-task.ps1` | Tarea de Windows que sube la tier list y los eventos |
+| `scripts/update-from-pc.sh`, `scripts/install-task.sh` | Tarea de Linux (temporizador de systemd) que sube la tier list y los eventos |
+| `scripts/update-from-pc.ps1`, `scripts/install-task.ps1` | Lo mismo como tarea de Windows |
 
 Si una web cambia su diseño, el lector a corregir está en `scripts/fyi.mjs` o `scripts/scrapers.mjs`.
 
@@ -68,9 +69,12 @@ Comprobaciones de los lectores (con páginas guardadas):
 node tests/fyi-check.mjs <carpeta-con-paginas>
 ```
 
-## Tarea de Windows
+## Tarea que sube los datos desde el PC
 
-- Instalar o reinstalar: `powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1`
+Usa solo una de las dos, en el PC que esté encendido más a menudo. Antes: `gh auth login` y `gh auth setup-git`.
+
+- **Linux:** `scripts/install-task.sh` (temporizador de systemd cada 3 h y al arrancar). Ver: `systemctl --user list-timers`. Quitar: `systemctl --user disable --now dokkandb-actualizar.timer`
+- **Windows:** `powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1`
 - Registro: `logs/update.log`
 
 App de fans, sin relación con Bandai Namco ni Akatsuki.

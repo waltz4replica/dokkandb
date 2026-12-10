@@ -1,4 +1,4 @@
-// App version. Don't change it by hand: scripts/release.ps1 sets it here, in sw.js and in
+// App version. Don't change it by hand: scripts/release.mjs sets it here, in sw.js and in
 // package.json, and writes the CHANGELOG.md entry. See RELEASING.md.
 export const APP_VERSION = '2.10.0';
 export const CHANGELOG_URL = 'https://github.com/waltz4replica/dokkandb/blob/main/CHANGELOG.md';
