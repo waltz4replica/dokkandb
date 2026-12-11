@@ -641,18 +641,18 @@
       "trend": "up"
      },
      {
-      "id": "1034691",
-      "cardId": "1034690",
-      "title": "Chaos-Bringing Secret Technique",
-      "name": "Ginyu (Goku)",
-      "trend": "up"
-     },
-     {
       "id": "1030941",
       "cardId": "1030940",
       "title": "Final Battle at the Highest Level",
       "name": "Cell (Perfect Form)",
       "trend": "down"
+     },
+     {
+      "id": "1034691",
+      "cardId": "1034690",
+      "title": "Chaos-Bringing Secret Technique",
+      "name": "Ginyu (Goku)",
+      "trend": "up"
      },
      {
       "id": "1033871",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-11T09:41:48.996Z"
+  "updated": "2026-12-11T15:46:50.699Z"
  },
  "events": {
   "items": [
@@ -5238,7 +5238,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-10T09:34:51.405Z"
  },
- "generated": "2026-12-11T09:41:49.712Z",
+ "generated": "2026-12-11T15:46:51.507Z",
  "summons": {
   "items": [
    {
