@@ -184,17 +184,17 @@
       "trend": "down"
      },
      {
-      "id": "1033011",
-      "cardId": "1033010",
-      "title": "Battle to Resurrect the Majin",
-      "name": "Dabura",
-      "trend": "same"
-     },
-     {
       "id": "1033821",
       "cardId": "1033820",
       "title": "Epic Battle of Divine Scale",
       "name": "Super Saiyan God Goku",
+      "trend": "down"
+     },
+     {
+      "id": "1033011",
+      "cardId": "1033010",
+      "title": "Battle to Resurrect the Majin",
+      "name": "Dabura",
       "trend": "down"
      },
      {
@@ -468,18 +468,18 @@
       "trend": "up"
      },
      {
-      "id": "1031591",
-      "cardId": "1031590",
-      "title": "Spirited New Generation",
-      "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
-      "trend": "down"
-     },
-     {
       "id": "1034861",
       "cardId": "1034860",
       "title": "Valor Etched into History",
       "name": "Hercule",
       "trend": "up"
+     },
+     {
+      "id": "1031591",
+      "cardId": "1031590",
+      "title": "Spirited New Generation",
+      "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
+      "trend": "down"
      },
      {
       "id": "1022421",
@@ -586,10 +586,10 @@
       "trend": "up"
      },
      {
-      "id": "1013391",
-      "cardId": "1013390",
-      "title": "Blazing Love and Burning Justice",
-      "name": "Great Saiyaman 1 & 2",
+      "id": "1022381",
+      "cardId": "1022380",
+      "title": "Divine Warriors with Infinite Power",
+      "name": "Super Saiyan God Goku & Super Saiyan God Vegeta",
       "trend": "up"
      },
      {
@@ -613,6 +613,13 @@
       "trend": "up"
      },
      {
+      "id": "1013391",
+      "cardId": "1013390",
+      "title": "Blazing Love and Burning Justice",
+      "name": "Great Saiyaman 1 & 2",
+      "trend": "up"
+     },
+     {
       "id": "1032711",
       "cardId": "1032710",
       "title": "Luud Cult's God of Destruction",
@@ -632,13 +639,6 @@
       "title": "Global Harmony Through Destruction",
       "name": "Beerus & Whis",
       "trend": "down"
-     },
-     {
-      "id": "1022381",
-      "cardId": "1022380",
-      "title": "Divine Warriors with Infinite Power",
-      "name": "Super Saiyan God Goku & Super Saiyan God Vegeta",
-      "trend": "same"
      },
      {
       "id": "1034691",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-10T13:24:39.895Z"
+  "updated": "2026-12-11T01:30:45.234Z"
  },
  "events": {
   "items": [
@@ -5238,7 +5238,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-10T09:34:51.405Z"
  },
- "generated": "2026-12-10T13:24:40.615Z",
+ "generated": "2026-12-11T01:30:45.957Z",
  "summons": {
   "items": [
    {
