@@ -5098,6 +5098,18 @@
  "news": {
   "items": [
    {
+    "id": "107547",
+    "title": "Information on Upcoming Content!",
+    "url": "https://dokkan.fyi/news/107547",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_notice_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 13, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-13T08:00:00.000Z"
+   },
+   {
     "id": "107239",
     "title": "Dokkan Frontier \"Androids/Cell Saga\"!",
     "url": "https://dokkan.fyi/news/107239",
@@ -5221,24 +5233,13 @@
     ],
     "date": "Dec 3, 2026, 5:00 AM GMT+0",
     "iso": "2026-12-03T05:00:00.000Z"
-   },
-   {
-    "id": "107537",
-    "title": "Extreme Z-Battle Is On!",
-    "url": "https://dokkan.fyi/news/107537",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_zbattle_216_small_A.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 3, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-03T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-10T09:34:51.405Z"
+  "updated": "2026-12-13T16:01:43.552Z"
  },
- "generated": "2026-12-12T11:09:44.564Z",
+ "generated": "2026-12-13T16:01:43.553Z",
  "summons": {
   "items": [
    {
