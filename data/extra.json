@@ -122,18 +122,18 @@
       "trend": "same"
      },
      {
-      "id": "1012901",
-      "cardId": "1012900",
-      "title": "Fused Super Power",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
-      "trend": "same"
-     },
-     {
       "id": "1032881",
       "cardId": "1032880",
       "title": "Final Showdown Against the Shadow Dragons",
       "name": "Super Saiyan 4 Vegeta + Super Saiyan 4 Goku",
-      "trend": "same"
+      "trend": "up"
+     },
+     {
+      "id": "1012901",
+      "cardId": "1012900",
+      "title": "Fused Super Power",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
+      "trend": "down"
      },
      {
       "id": "1034301",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-14T11:43:05.154Z"
+  "updated": "2026-12-14T14:10:27.007Z"
  },
  "events": {
   "items": [
@@ -5241,7 +5241,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-14T14:00:56.264Z"
  },
- "generated": "2026-12-14T14:00:56.267Z",
+ "generated": "2026-12-14T14:10:27.798Z",
  "summons": {
   "items": [
    {
