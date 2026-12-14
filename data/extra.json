@@ -613,18 +613,18 @@
       "trend": "up"
      },
      {
-      "id": "1032711",
-      "cardId": "1032710",
-      "title": "Luud Cult's God of Destruction",
-      "name": "Luud",
-      "trend": "down"
-     },
-     {
       "id": "1033731",
       "cardId": "1033730",
       "title": "Entrusted Trump Card",
       "name": "Chiaotzu & Captain Ginyu",
       "trend": "up"
+     },
+     {
+      "id": "1032711",
+      "cardId": "1032710",
+      "title": "Luud Cult's God of Destruction",
+      "name": "Luud",
+      "trend": "down"
      },
      {
       "id": "1033871",
@@ -683,29 +683,21 @@
       "trend": "down"
      },
      {
-      "id": "1032331",
-      "cardId": "1032330",
-      "title": "Alliance of Justice",
-      "name": "Gamma 2 + Piccolo (Power Awakening)",
-      "trend": "down"
+      "id": "1027821",
+      "cardId": "1027820",
+      "title": "Long-Standing Mission",
+      "name": "Tapion",
+      "trend": "up"
      }
     ]
    }
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-14T14:10:27.007Z"
+  "updated": "2026-12-14T17:10:26.691Z"
  },
  "events": {
   "items": [
-   {
-    "title": "Training in the Clouds",
-    "group": "Story",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/story/287",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_287.png",
-    "stones": 2
-   },
    {
     "title": "Venture into the Snowfield! Goku's Gratitude",
     "group": "Story",
@@ -5093,7 +5085,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/events/",
-  "updated": "2026-12-14T11:43:05.365Z"
+  "updated": "2026-12-14T17:10:26.866Z"
  },
  "news": {
   "items": [
@@ -5241,7 +5233,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-14T14:00:56.264Z"
  },
- "generated": "2026-12-14T14:10:27.798Z",
+ "generated": "2026-12-14T17:10:27.410Z",
  "summons": {
   "items": [
    {
