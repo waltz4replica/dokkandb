@@ -378,17 +378,17 @@
       "trend": "up"
      },
      {
-      "id": "1027601",
-      "cardId": "1027600",
-      "title": "Unity Forged in Another World",
-      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
-      "trend": "down"
-     },
-     {
       "id": "1031501",
       "cardId": "1031500",
       "title": "World Shrouded in Evil Power",
       "name": "Omega Shenron",
+      "trend": "down"
+     },
+     {
+      "id": "1027601",
+      "cardId": "1027600",
+      "title": "Unity Forged in Another World",
+      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
       "trend": "down"
      },
      {
@@ -620,6 +620,13 @@
       "trend": "down"
      },
      {
+      "id": "1033731",
+      "cardId": "1033730",
+      "title": "Entrusted Trump Card",
+      "name": "Chiaotzu & Captain Ginyu",
+      "trend": "up"
+     },
+     {
       "id": "1033871",
       "cardId": "1033870",
       "title": "Overhead Surprise Attack",
@@ -632,13 +639,6 @@
       "title": "Global Harmony Through Destruction",
       "name": "Beerus & Whis",
       "trend": "down"
-     },
-     {
-      "id": "1033731",
-      "cardId": "1033730",
-      "title": "Entrusted Trump Card",
-      "name": "Chiaotzu & Captain Ginyu",
-      "trend": "up"
      },
      {
       "id": "1034691",
@@ -694,41 +694,25 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-14T02:10:51.690Z"
+  "updated": "2026-12-14T11:43:05.154Z"
  },
  "events": {
   "items": [
    {
-    "title": "Fated Showdown (Goku and Vegeta)",
+    "title": "Training in the Clouds",
     "group": "Story",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/story/1225",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1225.png",
+    "url": "https://dokkanstats.com/en/events/story/287",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_287.png",
     "stones": 2
    },
    {
-    "title": "Fight Against Despair!",
+    "title": "Venture into the Snowfield! Goku's Gratitude",
     "group": "Story",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/story/371",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_371.png",
-    "stones": 27
-   },
-   {
-    "title": "Super Warrior Memorial [Trunks, Fighter of Hope]",
-    "group": "Story",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/story/1304",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1304_2.png",
-    "stones": 18
-   },
-   {
-    "title": "Super Warrior Memorial [Vegeta, the Proud Warrior]",
-    "group": "Story",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/story/1314",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1314.png",
-    "stones": 21
+    "url": "https://dokkanstats.com/en/events/story/1232",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1232.png",
+    "stones": 1
    },
    {
     "title": "Tale of Super Warriors [Dragon Ball Edition]",
@@ -763,6 +747,14 @@
     "stones": 33
    },
    {
+    "title": "Super Warrior Memorial [Vegeta, the Proud Warrior]",
+    "group": "Story",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/story/1314",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1314.png",
+    "stones": 21
+   },
+   {
     "title": "Dragon Ball DAIMA",
     "group": "Story",
     "active": true,
@@ -792,6 +784,14 @@
     "active": true,
     "url": "https://dokkanstats.com/en/events/story/1305",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1305_2.png",
+    "stones": 18
+   },
+   {
+    "title": "Super Warrior Memorial [Trunks, Fighter of Hope]",
+    "group": "Story",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/story/1304",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1304_2.png",
     "stones": 18
    },
    {
@@ -1009,6 +1009,14 @@
     "url": "https://dokkanstats.com/en/events/story/372",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_372.png",
     "stones": 16
+   },
+   {
+    "title": "Fight Against Despair!",
+    "group": "Story",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/story/371",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_371.png",
+    "stones": 27
    },
    {
     "title": "Assemble! Warriors of Universe 6",
@@ -1427,36 +1435,20 @@
     "stones": 2
    },
    {
-    "title": "Full of Stamina! Saiyan Gluttons",
+    "title": "Stay Alive! Fight for Survival",
     "group": "Bonus",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/bonus/1218",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1218.png",
+    "url": "https://dokkanstats.com/en/events/bonus/1212",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1212.png",
     "stones": 2
    },
    {
-    "title": "Transformation of Justice! Great Saiyaman",
+    "title": "Awakened Power! A Trial Towards New Horizons",
     "group": "Bonus",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/bonus/1208",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1208.png",
-    "stones": 51
-   },
-   {
-    "title": "Stronger Than Ever! Super Training of Goku's Family",
-    "group": "Bonus",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/bonus/1227",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1227.png",
+    "url": "https://dokkanstats.com/en/events/bonus/1231",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1231.png",
     "stones": 1
-   },
-   {
-    "title": "Training at the Sanctuary! The Legendary Z-Sword",
-    "group": "Bonus",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/bonus/1224",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1224.png",
-    "stones": 2
    },
    {
     "title": "In Search of Greater Power! \nGod-Level Intensive Training",
@@ -1539,35 +1531,67 @@
     "stones": 2
    },
    {
-    "title": "Cold-Blooded King",
+    "title": "Hero Bound by Fate",
     "group": "Growth",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/408",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_408_R2.png",
-    "stones": 23
+    "url": "https://dokkanstats.com/en/events/growth/1525",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1525.png",
+    "stones": 17
    },
    {
-    "title": "Gentle Destroyer",
+    "title": "Hero Extermination Plan",
     "group": "Growth",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/415",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_415_R2.png",
-    "stones": 25
+    "url": "https://dokkanstats.com/en/events/growth/319",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_319_5.png",
+    "stones": 48
    },
    {
-    "title": "The Divine Demonic Namekian Warrior",
+    "title": "Hero Extermination Plan \nEvil Powers Strike Back",
     "group": "Growth",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/416",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_416_R2.png",
-    "stones": 25
+    "url": "https://dokkanstats.com/en/events/growth/320",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_320_5.png",
+    "stones": 50
    },
    {
-    "title": "Howl! The Last Tri-Beam",
+    "title": "Extreme Z-Area Hero Extermination Plan",
     "group": "Growth",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/609",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_609.png",
+    "url": "https://dokkanstats.com/en/events/growth/716",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_716_2.png",
+    "stones": 54
+   },
+   {
+    "title": "Extreme Z-Area Blazing Love and Burning Justice",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/737",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_737_A.png",
+    "stones": 9
+   },
+   {
+    "title": "Extreme Z-Area Type Characters Special Edition",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/782",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_782_2.png",
+    "stones": 15
+   },
+   {
+    "title": "On the Scene! Magnificent Justice",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/1524",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1524.png",
+    "stones": 17
+   },
+   {
+    "title": "Protector of Future Peace",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/614",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_614.png",
     "stones": 4
    },
    {
@@ -1579,92 +1603,12 @@
     "stones": 3
    },
    {
-    "title": "The Immortal Bio-Warrior",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/611",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_611.png",
-    "stones": 4
-   },
-   {
-    "title": "Transcended Warrior",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/612",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_612.png",
-    "stones": 5
-   },
-   {
-    "title": "Summit of the Universe",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/613",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_613.png",
-    "stones": 5
-   },
-   {
-    "title": "Protector of Future Peace",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/614",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_614.png",
-    "stones": 4
-   },
-   {
-    "title": "Pride-Staked Awakening",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/615",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_615.png",
-    "stones": 4
-   },
-   {
-    "title": "Looming Menace",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/616",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_616.png",
-    "stones": 4
-   },
-   {
-    "title": "All-Out Earthling Warrior",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/617",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_617.png",
-    "stones": 4
-   },
-   {
-    "title": "Bringer of Destruction and Nightmares",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/618",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_618.png",
-    "stones": 4
-   },
-   {
-    "title": "Inherited Power",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/619",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_619.png",
-    "stones": 4
-   },
-   {
     "title": "Extreme Z-Area GT Edition",
     "group": "Growth",
     "active": true,
     "url": "https://dokkanstats.com/en/events/growth/736",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_736_A5.png",
     "stones": 26
-   },
-   {
-    "title": "The Time-Traveling Warrior",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/414",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_414_R2.png",
-    "stones": 25
    },
    {
     "title": "Adventurers in the Demon Realm",
@@ -2651,22 +2595,6 @@
     "stones": 25
    },
    {
-    "title": "Hero Extermination Plan",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/319",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_319_5.png",
-    "stones": 48
-   },
-   {
-    "title": "Hero Extermination Plan \nEvil Powers Strike Back",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/320",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_320_7.png",
-    "stones": 50
-   },
-   {
     "title": "Extreme Z-Area DAIMA Edition",
     "group": "Growth",
     "active": true,
@@ -2675,20 +2603,20 @@
     "stones": 6
    },
    {
+    "title": "Rampaging Combat Life Forms",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/1522",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1522.png",
+    "stones": 2
+   },
+   {
     "title": "Shimmering Possibilities of a Universe",
     "group": "Growth",
     "active": true,
     "url": "https://dokkanstats.com/en/events/growth/1510",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1510.png",
     "stones": 2
-   },
-   {
-    "title": "Extreme Z-Area Type Characters Special Edition",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/782",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_782_2.png",
-    "stones": 15
    },
    {
     "title": "Extreme Z-Area Movie Edition",
@@ -2763,14 +2691,6 @@
     "stones": 9
    },
    {
-    "title": "Extreme Z-Area Blazing Love and Burning Justice",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/737",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_737_2.png",
-    "stones": 9
-   },
-   {
     "title": "Extreme Z-Area Universe 7 Edition",
     "group": "Growth",
     "active": true,
@@ -2783,7 +2703,7 @@
     "group": "Growth",
     "active": true,
     "url": "https://dokkanstats.com/en/events/growth/726",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_726_R9.png",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_726_R10.png",
     "stones": 45
    },
    {
@@ -2835,14 +2755,6 @@
     "stones": 6
    },
    {
-    "title": "Extreme Z-Area Hero Extermination Plan",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/716",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_716_2.png",
-    "stones": 54
-   },
-   {
     "title": "Extreme Z-Area Fight Against Despair!",
     "group": "Growth",
     "active": true,
@@ -2857,6 +2769,78 @@
     "url": "https://dokkanstats.com/en/events/growth/714",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_714_A2_2.png",
     "stones": 15
+   },
+   {
+    "title": "Inherited Power",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/619",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_619.png",
+    "stones": 4
+   },
+   {
+    "title": "Bringer of Destruction and Nightmares",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/618",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_618.png",
+    "stones": 4
+   },
+   {
+    "title": "All-Out Earthling Warrior",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/617",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_617.png",
+    "stones": 4
+   },
+   {
+    "title": "Looming Menace",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/616",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_616.png",
+    "stones": 4
+   },
+   {
+    "title": "Pride-Staked Awakening",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/615",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_615.png",
+    "stones": 4
+   },
+   {
+    "title": "Summit of the Universe",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/613",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_613.png",
+    "stones": 5
+   },
+   {
+    "title": "Transcended Warrior",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/612",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_612.png",
+    "stones": 5
+   },
+   {
+    "title": "The Immortal Bio-Warrior",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/611",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_611.png",
+    "stones": 4
+   },
+   {
+    "title": "Howl! The Last Tri-Beam",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/609",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_609.png",
+    "stones": 4
    },
    {
     "title": "Limit-Breaking Savior",
@@ -2923,6 +2907,30 @@
     "stones": 33
    },
    {
+    "title": "The Divine Demonic Namekian Warrior",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/416",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_416_R2.png",
+    "stones": 25
+   },
+   {
+    "title": "Gentle Destroyer",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/415",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_415_R2.png",
+    "stones": 25
+   },
+   {
+    "title": "The Time-Traveling Warrior",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/414",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_414_R2.png",
+    "stones": 25
+   },
+   {
     "title": "The Masked Martial Artist",
     "group": "Growth",
     "active": true,
@@ -2945,6 +2953,14 @@
     "url": "https://dokkanstats.com/en/events/growth/409",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_409_R2.png",
     "stones": 25
+   },
+   {
+    "title": "Cold-Blooded King",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/408",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_408_R2.png",
+    "stones": 23
    },
    {
     "title": "Vicious Mechanical Monarch",
@@ -2987,28 +3003,28 @@
     "stones": 0
    },
    {
+    "title": "Beast of Rancor! Hirudegarn",
+    "group": "Challenge",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/challenge/1786",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1786.png",
+    "stones": 16
+   },
+   {
+    "title": "Ultimate Red Zone: RE \n[Dragon Ball Super: Beerus Edition]",
+    "group": "Challenge",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/challenge/1784",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1784.png",
+    "stones": 33
+   },
+   {
     "title": "Universe-Wide Celebration! Meteor Survival",
     "group": "Challenge",
     "active": true,
     "url": "https://dokkanstats.com/en/events/challenge/1778",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1778.png",
     "stones": 31
-   },
-   {
-    "title": "Alternate Art Clash! \n400 Million DLs Reached Celebration",
-    "group": "Challenge",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/challenge/1779",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1779.png",
-    "stones": 4
-   },
-   {
-    "title": "Dokkan Ultimate Players' Choice Battle",
-    "group": "Challenge",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/challenge/1767",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1767.png",
-    "stones": 26
    },
    {
     "title": "Ultimate Red Zone: RE \n[Greatest Sworn Enemies Edition]",
@@ -3019,36 +3035,12 @@
     "stones": 44
    },
    {
-    "title": "Crush Their Ambition! Vs. Babidi's Army",
-    "group": "Challenge",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/challenge/1777",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1777.png",
-    "stones": 24
-   },
-   {
-    "title": "The Transforming Legendary Majin",
-    "group": "Challenge",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/challenge/1776",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1776.png",
-    "stones": 35
-   },
-   {
     "title": "Supreme Magnificent Battle: RE [The Cell Games]",
     "group": "Challenge",
     "active": true,
     "url": "https://dokkanstats.com/en/events/challenge/1775",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1775.png",
     "stones": 33
-   },
-   {
-    "title": "Scout Battle [Cell Jr.]",
-    "group": "Challenge",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/challenge/1774",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1774.png",
-    "stones": 26
    },
    {
     "title": "Perfect Cooperation! Team Battle",
@@ -3059,28 +3051,12 @@
     "stones": 52
    },
    {
-    "title": "Captain's Chaos-Bringing Secret Strategy",
-    "group": "Challenge",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/challenge/1770",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1770.png",
-    "stones": 16
-   },
-   {
     "title": "Special Battle 2026",
     "group": "Challenge",
     "active": true,
     "url": "https://dokkanstats.com/en/events/challenge/1768",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1768_C.png",
     "stones": 72
-   },
-   {
-    "title": "Scout Battle [Ginyu Force]",
-    "group": "Challenge",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/challenge/1773",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1773.png",
-    "stones": 22
    },
    {
     "title": "Collection of Epic Battles",
@@ -3168,7 +3144,7 @@
     "active": true,
     "url": "https://dokkanstats.com/en/events/challenge/1751",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1751.png",
-    "stones": 165
+    "stones": 176
    },
    {
     "title": "11th Anniversary! Special Battle Part 2",
@@ -3433,6 +3409,14 @@
     "url": "https://dokkanstats.com/en/events/challenge/712",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_712.png",
     "stones": 170
+   },
+   {
+    "title": "Extreme Z-Battle 216 - Tapion & Minotia",
+    "group": "Z-Battles",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/z-battles/216",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_zbattle_216.png",
+    "stones": 33
    },
    {
     "title": "Extreme Z-Battle 215 - Bulma (Youth)",
@@ -5109,7 +5093,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/events/",
-  "updated": "2026-12-14T02:10:51.912Z"
+  "updated": "2026-12-14T11:43:05.365Z"
  },
  "news": {
   "items": [
@@ -5255,7 +5239,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-13T16:01:43.552Z"
  },
- "generated": "2026-12-14T02:10:52.438Z",
+ "generated": "2026-12-14T11:43:05.859Z",
  "summons": {
   "items": [
    {
