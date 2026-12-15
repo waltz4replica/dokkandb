@@ -170,17 +170,17 @@
     "ranks": "21-30",
     "units": [
      {
-      "id": "1024861",
-      "cardId": "1024860",
-      "title": "Extraordinary Super Warrior",
-      "name": "Super Saiyan Goku",
-      "trend": "down"
-     },
-     {
       "id": "1032121",
       "cardId": "1032120",
       "title": "Bonds Leading to the Future",
       "name": "Super Saiyan Gohan (Future)/ Super Saiyan Trunks (Youth) (Future)",
+      "trend": "same"
+     },
+     {
+      "id": "1024861",
+      "cardId": "1024860",
+      "title": "Extraordinary Super Warrior",
+      "name": "Super Saiyan Goku",
       "trend": "down"
      },
      {
@@ -267,6 +267,13 @@
       "trend": "up"
      },
      {
+      "id": "1034901",
+      "cardId": "1034900",
+      "title": "Raging Golden Power",
+      "name": "Super Saiyan Bardock",
+      "trend": "same"
+     },
+     {
       "id": "1034221",
       "cardId": "1034220",
       "title": "Overwhelming Force of Destruction",
@@ -278,14 +285,7 @@
       "cardId": "1013540",
       "title": "Transdimensional Instinct",
       "name": "Goku (Ultra Instinct -Sign-)",
-      "trend": "same"
-     },
-     {
-      "id": "1034901",
-      "cardId": "1034900",
-      "title": "Raging Golden Power",
-      "name": "Super Saiyan Bardock",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1034381",
@@ -336,18 +336,18 @@
     "ranks": "43-54",
     "units": [
      {
+      "id": "1010901",
+      "cardId": "1010900",
+      "title": "Extraordinary Friendship",
+      "name": "Hercule",
+      "trend": "up"
+     },
+     {
       "id": "1025771",
       "cardId": "1025770",
       "title": "Miracle-Making Final Showdown",
       "name": "Goku (GT) & Super Saiyan 4 Vegeta",
       "trend": "down"
-     },
-     {
-      "id": "1010901",
-      "cardId": "1010900",
-      "title": "Extraordinary Friendship",
-      "name": "Hercule",
-      "trend": "same"
      },
      {
       "id": "1034431",
@@ -413,11 +413,11 @@
       "trend": "up"
      },
      {
-      "id": "1020281",
-      "cardId": "1020280",
-      "title": "Risky Covering Fire",
-      "name": "Tien",
-      "trend": "up"
+      "id": "1028161",
+      "cardId": "1028160",
+      "title": "Terrifying Phantom Majin",
+      "name": "Hirudegarn",
+      "trend": "down"
      }
     ]
    },
@@ -426,11 +426,11 @@
     "ranks": "55-66",
     "units": [
      {
-      "id": "1028161",
-      "cardId": "1028160",
-      "title": "Terrifying Phantom Majin",
-      "name": "Hirudegarn",
-      "trend": "down"
+      "id": "1020281",
+      "cardId": "1020280",
+      "title": "Risky Covering Fire",
+      "name": "Tien",
+      "trend": "up"
      },
      {
       "id": "1034411",
@@ -475,17 +475,17 @@
       "trend": "up"
      },
      {
-      "id": "1020311",
-      "cardId": "1020310",
-      "title": "True Ultra Instinct",
-      "name": "Goku (Ultra Instinct)",
-      "trend": "up"
-     },
-     {
       "id": "1034861",
       "cardId": "1034860",
       "title": "Valor Etched into History",
       "name": "Hercule",
+      "trend": "up"
+     },
+     {
+      "id": "1020311",
+      "cardId": "1020310",
+      "title": "True Ultra Instinct",
+      "name": "Goku (Ultra Instinct)",
       "trend": "up"
      },
      {
@@ -565,18 +565,18 @@
       "trend": "down"
      },
      {
+      "id": "1022701",
+      "cardId": "1022700",
+      "title": "Wicked Life Form's Superiority Complex",
+      "name": "Cell (2nd Form)",
+      "trend": "up"
+     },
+     {
       "id": "1030481",
       "cardId": "1030480",
       "title": "Unprecedented Miracle",
       "name": "Super Saiyan Vegeta (Angel) + Super Saiyan Goku (Angel)",
       "trend": "down"
-     },
-     {
-      "id": "1022701",
-      "cardId": "1022700",
-      "title": "Wicked Life Form's Superiority Complex",
-      "name": "Cell (2nd Form)",
-      "trend": "same"
      },
      {
       "id": "1022381",
@@ -613,17 +613,17 @@
       "trend": "up"
      },
      {
-      "id": "1025591",
-      "cardId": "1025590",
-      "title": "Exploding Latent Power",
-      "name": "Piccolo (Power Awakening)",
-      "trend": "down"
-     },
-     {
       "id": "1032711",
       "cardId": "1032710",
       "title": "Luud Cult's God of Destruction",
       "name": "Luud",
+      "trend": "down"
+     },
+     {
+      "id": "1025591",
+      "cardId": "1025590",
+      "title": "Exploding Latent Power",
+      "name": "Piccolo (Power Awakening)",
       "trend": "down"
      },
      {
@@ -655,17 +655,17 @@
       "trend": "up"
      },
      {
-      "id": "1013391",
-      "cardId": "1013390",
-      "title": "Blazing Love and Burning Justice",
-      "name": "Great Saiyaman 1 & 2",
-      "trend": "same"
-     },
-     {
       "id": "1023981",
       "cardId": "1023980",
       "title": "Brief Paternal Moment",
       "name": "Majin Vegeta",
+      "trend": "down"
+     },
+     {
+      "id": "1013391",
+      "cardId": "1013390",
+      "title": "Blazing Love and Burning Justice",
+      "name": "Great Saiyaman 1 & 2",
       "trend": "down"
      },
      {
@@ -683,18 +683,18 @@
       "trend": "up"
      },
      {
-      "id": "1024991",
-      "cardId": "1024990",
-      "title": "Stamina to Attack Evil",
-      "name": "Pan (GT)",
-      "trend": "down"
+      "id": "1024141",
+      "cardId": "1024140",
+      "title": "Desperate Onslaught",
+      "name": "Goku & Piccolo/Piccolo",
+      "trend": "same"
      }
     ]
    }
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-15T09:29:03.785Z"
+  "updated": "2026-12-15T10:19:28.680Z"
  },
  "events": {
   "items": [
@@ -5257,7 +5257,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-15T09:29:09.771Z"
  },
- "generated": "2026-12-15T09:29:09.773Z",
+ "generated": "2026-12-15T10:19:29.281Z",
  "summons": {
   "items": [
    {
