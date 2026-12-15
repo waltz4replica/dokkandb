@@ -108,18 +108,18 @@
     "ranks": "13-20",
     "units": [
      {
-      "id": "1032311",
-      "cardId": "1032310",
-      "title": "Threat of the Third Eye",
-      "name": "Third Eye Gomah",
-      "trend": "same"
-     },
-     {
       "id": "1034901",
       "cardId": "1034900",
       "title": "Raging Golden Power",
       "name": "Super Saiyan Bardock",
       "trend": "same"
+     },
+     {
+      "id": "1032311",
+      "cardId": "1032310",
+      "title": "Threat of the Third Eye",
+      "name": "Third Eye Gomah",
+      "trend": "down"
      },
      {
       "id": "1032551",
@@ -302,18 +302,18 @@
       "trend": "down"
      },
      {
+      "id": "1028061",
+      "cardId": "1028060",
+      "title": "All-Out Ultimate Battle",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
+      "trend": "up"
+     },
+     {
       "id": "1024351",
       "cardId": "1024350",
       "title": "Universe-Shaking Strike",
       "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
       "trend": "up"
-     },
-     {
-      "id": "1028061",
-      "cardId": "1028060",
-      "title": "All-Out Ultimate Battle",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
-      "trend": "same"
      },
      {
       "id": "1032361",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-15T20:10:36.115Z"
+  "updated": "2026-12-15T23:10:35.951Z"
  },
  "events": {
   "items": [
@@ -5257,7 +5257,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-15T09:29:09.771Z"
  },
- "generated": "2026-12-15T20:10:36.829Z",
+ "generated": "2026-12-15T23:10:36.580Z",
  "summons": {
   "items": [
    {
