@@ -115,18 +115,25 @@
       "trend": "same"
      },
      {
+      "id": "1034901",
+      "cardId": "1034900",
+      "title": "Raging Golden Power",
+      "name": "Super Saiyan Bardock",
+      "trend": "same"
+     },
+     {
       "id": "1032551",
       "cardId": "1032550",
       "title": "Maximum-Power Battle",
       "name": "Super Saiyan 4 Goku (DAIMA)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1032881",
       "cardId": "1032880",
       "title": "Final Showdown Against the Shadow Dragons",
       "name": "Super Saiyan 4 Vegeta + Super Saiyan 4 Goku",
-      "trend": "up"
+      "trend": "same"
      },
      {
       "id": "1012901",
@@ -134,13 +141,6 @@
       "title": "Fused Super Power",
       "name": "Super Saiyan Goku & Super Saiyan Vegeta",
       "trend": "down"
-     },
-     {
-      "id": "1034901",
-      "cardId": "1034900",
-      "title": "Raging Golden Power",
-      "name": "Super Saiyan Bardock",
-      "trend": "same"
      },
      {
       "id": "1034301",
@@ -302,18 +302,18 @@
       "trend": "down"
      },
      {
-      "id": "1028061",
-      "cardId": "1028060",
-      "title": "All-Out Ultimate Battle",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
-      "trend": "up"
-     },
-     {
       "id": "1024351",
       "cardId": "1024350",
       "title": "Universe-Shaking Strike",
       "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
       "trend": "up"
+     },
+     {
+      "id": "1028061",
+      "cardId": "1028060",
+      "title": "All-Out Ultimate Battle",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
+      "trend": "same"
      },
      {
       "id": "1032361",
@@ -371,20 +371,6 @@
       "trend": "up"
      },
      {
-      "id": "1031501",
-      "cardId": "1031500",
-      "title": "World Shrouded in Evil Power",
-      "name": "Omega Shenron",
-      "trend": "same"
-     },
-     {
-      "id": "1027601",
-      "cardId": "1027600",
-      "title": "Unity Forged in Another World",
-      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
-      "trend": "down"
-     },
-     {
       "id": "1020531",
       "cardId": "1020530",
       "title": "Power Taken From Others",
@@ -392,11 +378,25 @@
       "trend": "up"
      },
      {
+      "id": "1031501",
+      "cardId": "1031500",
+      "title": "World Shrouded in Evil Power",
+      "name": "Omega Shenron",
+      "trend": "down"
+     },
+     {
       "id": "1034171",
       "cardId": "1034170",
       "title": "Unleashed Ferocity",
       "name": "Majin Buu (South Supreme Kai)",
       "trend": "up"
+     },
+     {
+      "id": "1027601",
+      "cardId": "1027600",
+      "title": "Unity Forged in Another World",
+      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
+      "trend": "down"
      },
      {
       "id": "1031721",
@@ -413,11 +413,11 @@
       "trend": "up"
      },
      {
-      "id": "1028161",
-      "cardId": "1028160",
-      "title": "Terrifying Phantom Majin",
-      "name": "Hirudegarn",
-      "trend": "down"
+      "id": "1020281",
+      "cardId": "1020280",
+      "title": "Risky Covering Fire",
+      "name": "Tien",
+      "trend": "up"
      }
     ]
    },
@@ -426,11 +426,11 @@
     "ranks": "55-66",
     "units": [
      {
-      "id": "1020281",
-      "cardId": "1020280",
-      "title": "Risky Covering Fire",
-      "name": "Tien",
-      "trend": "up"
+      "id": "1028161",
+      "cardId": "1028160",
+      "title": "Terrifying Phantom Majin",
+      "name": "Hirudegarn",
+      "trend": "down"
      },
      {
       "id": "1034411",
@@ -565,18 +565,18 @@
       "trend": "down"
      },
      {
+      "id": "1022701",
+      "cardId": "1022700",
+      "title": "Wicked Life Form's Superiority Complex",
+      "name": "Cell (2nd Form)",
+      "trend": "up"
+     },
+     {
       "id": "1030481",
       "cardId": "1030480",
       "title": "Unprecedented Miracle",
       "name": "Super Saiyan Vegeta (Angel) + Super Saiyan Goku (Angel)",
       "trend": "down"
-     },
-     {
-      "id": "1022701",
-      "cardId": "1022700",
-      "title": "Wicked Life Form's Superiority Complex",
-      "name": "Cell (2nd Form)",
-      "trend": "same"
      },
      {
       "id": "1022381",
@@ -634,17 +634,17 @@
       "trend": "down"
      },
      {
-      "id": "1033731",
-      "cardId": "1033730",
-      "title": "Entrusted Trump Card",
-      "name": "Chiaotzu & Captain Ginyu",
-      "trend": "up"
-     },
-     {
       "id": "1033871",
       "cardId": "1033870",
       "title": "Overhead Surprise Attack",
       "name": "King Cold",
+      "trend": "up"
+     },
+     {
+      "id": "1033731",
+      "cardId": "1033730",
+      "title": "Entrusted Trump Card",
+      "name": "Chiaotzu & Captain Ginyu",
       "trend": "up"
      },
      {
@@ -683,18 +683,18 @@
       "trend": "up"
      },
      {
-      "id": "1024141",
-      "cardId": "1024140",
-      "title": "Desperate Onslaught",
-      "name": "Goku & Piccolo/Piccolo",
-      "trend": "same"
+      "id": "1025091",
+      "cardId": "1025090",
+      "title": "Battle Against the Fate of Annihilation",
+      "name": "Bardock",
+      "trend": "up"
      }
     ]
    }
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-15T17:10:36.081Z"
+  "updated": "2026-12-15T20:10:36.115Z"
  },
  "events": {
   "items": [
@@ -5257,7 +5257,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-15T09:29:09.771Z"
  },
- "generated": "2026-12-15T17:10:37.223Z",
+ "generated": "2026-12-15T20:10:36.829Z",
  "summons": {
   "items": [
    {
