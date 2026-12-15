@@ -170,11 +170,18 @@
     "ranks": "21-30",
     "units": [
      {
+      "id": "1034901",
+      "cardId": "1034900",
+      "title": "Raging Golden Power",
+      "name": "Super Saiyan Bardock",
+      "trend": "same"
+     },
+     {
       "id": "1032121",
       "cardId": "1032120",
       "title": "Bonds Leading to the Future",
       "name": "Super Saiyan Gohan (Future)/ Super Saiyan Trunks (Youth) (Future)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1024861",
@@ -209,14 +216,14 @@
       "cardId": "1025730",
       "title": "Universe's Last Hope",
       "name": "Super Saiyan 3 Goku & Super Saiyan 2 Vegeta",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1034341",
       "cardId": "1034340",
       "title": "Blinding Radiance of the Decisive Strike",
       "name": "Gohan (Beast)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1033941",
@@ -230,14 +237,7 @@
       "cardId": "1026160",
       "title": "A Soul Pumped Up in Battle",
       "name": "Goku",
-      "trend": "same"
-     },
-     {
-      "id": "1034901",
-      "cardId": "1034900",
-      "title": "Raging Golden Power",
-      "name": "Super Saiyan Bardock",
-      "trend": "same"
+      "trend": "down"
      }
     ]
    },
@@ -447,18 +447,18 @@
       "trend": "up"
      },
      {
-      "id": "1034701",
-      "cardId": "1034700",
-      "title": "Force of Diverse Techniques",
-      "name": "Recoome + Guldo",
-      "trend": "down"
-     },
-     {
       "id": "1030431",
       "cardId": "1030430",
       "title": "Incomparable Radiance",
       "name": "Super Saiyan Goku + Super Saiyan Vegeta (Angel)",
       "trend": "up"
+     },
+     {
+      "id": "1034701",
+      "cardId": "1034700",
+      "title": "Force of Diverse Techniques",
+      "name": "Recoome + Guldo",
+      "trend": "down"
      },
      {
       "id": "1025561",
@@ -496,18 +496,18 @@
       "trend": "same"
      },
      {
-      "id": "1022471",
-      "cardId": "1022470",
-      "title": "Eerie Sense of Despair",
-      "name": "Frieza (3rd Form)",
-      "trend": "up"
-     },
-     {
       "id": "1031591",
       "cardId": "1031590",
       "title": "Spirited New Generation",
       "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
       "trend": "down"
+     },
+     {
+      "id": "1022471",
+      "cardId": "1022470",
+      "title": "Eerie Sense of Despair",
+      "name": "Frieza (3rd Form)",
+      "trend": "same"
      }
     ]
    },
@@ -537,17 +537,17 @@
       "trend": "down"
      },
      {
-      "id": "1014371",
-      "cardId": "1014370",
-      "title": "Determined to Fight",
-      "name": "Goku (Kaioken)",
-      "trend": "down"
-     },
-     {
       "id": "1030341",
       "cardId": "1030340",
       "title": "Ultimate Saiyan Power Roar",
       "name": "Super Saiyan 3 Goku (GT) (Golden Giant Ape)",
+      "trend": "down"
+     },
+     {
+      "id": "1014371",
+      "cardId": "1014370",
+      "title": "Determined to Fight",
+      "name": "Goku (Kaioken)",
       "trend": "down"
      },
      {
@@ -565,18 +565,18 @@
       "trend": "down"
      },
      {
-      "id": "1022701",
-      "cardId": "1022700",
-      "title": "Wicked Life Form's Superiority Complex",
-      "name": "Cell (2nd Form)",
-      "trend": "up"
-     },
-     {
       "id": "1030481",
       "cardId": "1030480",
       "title": "Unprecedented Miracle",
       "name": "Super Saiyan Vegeta (Angel) + Super Saiyan Goku (Angel)",
       "trend": "down"
+     },
+     {
+      "id": "1022701",
+      "cardId": "1022700",
+      "title": "Wicked Life Form's Superiority Complex",
+      "name": "Cell (2nd Form)",
+      "trend": "same"
      },
      {
       "id": "1022381",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-15T11:10:35.732Z"
+  "updated": "2026-12-15T14:10:36.191Z"
  },
  "events": {
   "items": [
@@ -5257,7 +5257,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-15T09:29:09.771Z"
  },
- "generated": "2026-12-15T11:10:36.453Z",
+ "generated": "2026-12-15T14:10:36.959Z",
  "summons": {
   "items": [
    {
