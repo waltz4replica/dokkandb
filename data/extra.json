@@ -233,11 +233,11 @@
       "trend": "same"
      },
      {
-      "id": "1031471",
-      "cardId": "1031470",
-      "title": "Fighter of Ultimate Radiance",
-      "name": "Super Saiyan 4 Gogeta",
-      "trend": "up"
+      "id": "1034901",
+      "cardId": "1034900",
+      "title": "Raging Golden Power",
+      "name": "Super Saiyan Bardock",
+      "trend": "same"
      }
     ]
    },
@@ -245,6 +245,13 @@
     "tier": "A",
     "ranks": "31-42",
     "units": [
+     {
+      "id": "1031471",
+      "cardId": "1031470",
+      "title": "Fighter of Ultimate Radiance",
+      "name": "Super Saiyan 4 Gogeta",
+      "trend": "same"
+     },
      {
       "id": "1034091",
       "cardId": "1034090",
@@ -257,20 +264,13 @@
       "cardId": "1024830",
       "title": "Planet-Crushing Blow",
       "name": "Cooler (Final Form)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1027621",
       "cardId": "1027620",
       "title": "Exploding Fist",
       "name": "Super Saiyan 3 Goku",
-      "trend": "up"
-     },
-     {
-      "id": "1034901",
-      "cardId": "1034900",
-      "title": "Raging Golden Power",
-      "name": "Super Saiyan Bardock",
       "trend": "same"
      },
      {
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-15T10:19:28.680Z"
+  "updated": "2026-12-15T11:10:35.732Z"
  },
  "events": {
   "items": [
@@ -5257,7 +5257,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-15T09:29:09.771Z"
  },
- "generated": "2026-12-15T10:19:29.281Z",
+ "generated": "2026-12-15T11:10:36.453Z",
  "summons": {
   "items": [
    {
