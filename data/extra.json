@@ -136,25 +136,25 @@
       "trend": "down"
      },
      {
+      "id": "1034901",
+      "cardId": "1034900",
+      "title": "Raging Golden Power",
+      "name": "Super Saiyan Bardock",
+      "trend": "same"
+     },
+     {
       "id": "1034301",
       "cardId": "1034300",
       "title": "Grand Assault Leading Allies",
       "name": "Super Saiyan 3 Goku (Mini) (DAIMA)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1024931",
       "cardId": "1024930",
       "title": "Infinite Terror",
       "name": "Metal Cooler",
-      "trend": "same"
-     },
-     {
-      "id": "1031391",
-      "cardId": "1031390",
-      "title": "Furious Final Battle in the Future",
-      "name": "Super Saiyan God SS Goku + Super Saiyan God SS Vegeta",
-      "trend": "up"
+      "trend": "down"
      },
      {
       "id": "1027001",
@@ -170,11 +170,11 @@
     "ranks": "21-30",
     "units": [
      {
-      "id": "1034901",
-      "cardId": "1034900",
-      "title": "Raging Golden Power",
-      "name": "Super Saiyan Bardock",
-      "trend": "same"
+      "id": "1031391",
+      "cardId": "1031390",
+      "title": "Furious Final Battle in the Future",
+      "name": "Super Saiyan God SS Goku + Super Saiyan God SS Vegeta",
+      "trend": "down"
      },
      {
       "id": "1032121",
@@ -302,18 +302,18 @@
       "trend": "down"
      },
      {
+      "id": "1028061",
+      "cardId": "1028060",
+      "title": "All-Out Ultimate Battle",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
+      "trend": "up"
+     },
+     {
       "id": "1024351",
       "cardId": "1024350",
       "title": "Universe-Shaking Strike",
       "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
       "trend": "up"
-     },
-     {
-      "id": "1028061",
-      "cardId": "1028060",
-      "title": "All-Out Ultimate Battle",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
-      "trend": "same"
      },
      {
       "id": "1032361",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-15T14:10:36.191Z"
+  "updated": "2026-12-15T17:10:36.081Z"
  },
  "events": {
   "items": [
@@ -5257,7 +5257,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-15T09:29:09.771Z"
  },
- "generated": "2026-12-15T14:10:36.959Z",
+ "generated": "2026-12-15T17:10:37.223Z",
  "summons": {
   "items": [
    {
