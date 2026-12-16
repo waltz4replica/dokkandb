@@ -5114,6 +5114,18 @@
  "news": {
   "items": [
    {
+    "id": "107613",
+    "title": "Applications for the DOKKAN FAN MEETUP in New York are now open!",
+    "url": "https://dokkan.fyi/news/107613",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/DBDB_bnr_NY_Livestream_550x160.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 16, 2026, 3:00 AM GMT+0",
+    "iso": "2026-12-16T03:00:00.000Z"
+   },
+   {
     "id": "107557",
     "title": "The 110th Virtual Dokkan Ultimate Clash Ver. 3.0!",
     "url": "https://dokkan.fyi/news/107557",
@@ -5239,25 +5251,13 @@
     ],
     "date": "Dec 15, 2026, 5:00 AM GMT+0",
     "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "104390",
-    "title": "\"Mysterious Ritual\" Summon Is Now On!",
-    "url": "https://dokkan.fyi/news/104390",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_gasha_11128_small.png",
-    "tags": [
-     "Campaign",
-     "Summon"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-15T09:29:09.771Z"
+  "updated": "2026-12-16T05:57:29.574Z"
  },
- "generated": "2026-12-15T23:10:36.580Z",
+ "generated": "2026-12-16T05:57:29.576Z",
  "summons": {
   "items": [
    {
