@@ -81,18 +81,18 @@
       "trend": "same"
      },
      {
-      "id": "1012931",
-      "cardId": "1012930",
-      "title": "Fused Fighting Force",
-      "name": "Super Saiyan Goku (Angel) & Super Saiyan Vegeta (Angel)",
-      "trend": "same"
-     },
-     {
       "id": "1034901",
       "cardId": "1034900",
       "title": "Raging Golden Power",
       "name": "Super Saiyan Bardock",
       "trend": "same"
+     },
+     {
+      "id": "1012931",
+      "cardId": "1012930",
+      "title": "Fused Fighting Force",
+      "name": "Super Saiyan Goku (Angel) & Super Saiyan Vegeta (Angel)",
+      "trend": "down"
      },
      {
       "id": "1034591",
@@ -544,18 +544,18 @@
       "trend": "down"
      },
      {
-      "id": "1030341",
-      "cardId": "1030340",
-      "title": "Ultimate Saiyan Power Roar",
-      "name": "Super Saiyan 3 Goku (GT) (Golden Giant Ape)",
-      "trend": "down"
-     },
-     {
       "id": "1025091",
       "cardId": "1025090",
       "title": "Battle Against the Fate of Annihilation",
       "name": "Bardock",
       "trend": "up"
+     },
+     {
+      "id": "1030341",
+      "cardId": "1030340",
+      "title": "Ultimate Saiyan Power Roar",
+      "name": "Super Saiyan 3 Goku (GT) (Golden Giant Ape)",
+      "trend": "down"
      },
      {
       "id": "1031431",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-17T13:04:02.076Z"
+  "updated": "2026-12-17T17:10:58.276Z"
  },
  "events": {
   "items": [
@@ -5249,7 +5249,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-16T05:57:29.574Z"
  },
- "generated": "2026-12-17T13:04:02.893Z",
+ "generated": "2026-12-17T17:10:59.077Z",
  "summons": {
   "items": [
    {
