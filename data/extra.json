@@ -177,17 +177,17 @@
       "trend": "up"
      },
      {
-      "id": "1032121",
-      "cardId": "1032120",
-      "title": "Bonds Leading to the Future",
-      "name": "Super Saiyan Gohan (Future)/ Super Saiyan Trunks (Youth) (Future)",
-      "trend": "down"
-     },
-     {
       "id": "1024861",
       "cardId": "1024860",
       "title": "Extraordinary Super Warrior",
       "name": "Super Saiyan Goku",
+      "trend": "down"
+     },
+     {
+      "id": "1032121",
+      "cardId": "1032120",
+      "title": "Bonds Leading to the Future",
+      "name": "Super Saiyan Gohan (Future)/ Super Saiyan Trunks (Youth) (Future)",
       "trend": "down"
      },
      {
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-16T23:54:38.383Z"
+  "updated": "2026-12-17T00:58:40.174Z"
  },
  "events": {
   "items": [
@@ -5249,7 +5249,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-16T05:57:29.574Z"
  },
- "generated": "2026-12-16T23:54:39.057Z",
+ "generated": "2026-12-17T00:58:40.778Z",
  "summons": {
   "items": [
    {
