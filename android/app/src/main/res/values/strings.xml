@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DokkanBot</string>
+    <string name="servicio_nombre">DokkanBot</string>
+    <string name="servicio_descripcion">Permite que DokkanBot vea la pantalla y toque por ti para automatizar tareas en Dokkan Battle. Solo actúa cuando le pides una tarea desde su panel flotante. Las capturas se envían a la API de Claude (Anthropic) solo mientras el agente trabaja.</string>
+</resources>

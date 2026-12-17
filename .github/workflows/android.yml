@@ -1,0 +1,57 @@
+name: App DokkanBot (Android)
+# Compila el APK del bot y pasa las pruebas cuando cambia la carpeta android/.
+# Con una etiqueta "bot-v*" (p. ej. bot-v0.1.0) publica además el APK en Releases,
+# para descargarlo directamente desde el móvil.
+
+on:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml']
+    tags: ['bot-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Pruebas del agente y las rutinas
+        run: ./gradlew :core:test
+      - name: Preparar la firma (si está el secreto DOKKANBOT_KEYSTORE_B64)
+        env:
+          KS: ${{ secrets.DOKKANBOT_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/dokkanbot.keystore"
+            echo "DOKKANBOT_KEYSTORE=$RUNNER_TEMP/dokkanbot.keystore" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Sin el secreto DOKKANBOT_KEYSTORE_B64 el APK sale con una firma distinta en cada compilación."
+          fi
+      - name: Compilar APK
+        env:
+          DOKKANBOT_KEYSTORE_PASSWORD: ${{ secrets.DOKKANBOT_KEYSTORE_PASSWORD }}
+        run: ./gradlew :app:assembleDebug
+      - name: Renombrar
+        run: cp app/build/outputs/apk/debug/app-debug.apk DokkanBot.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DokkanBot-apk
+          path: android/DokkanBot.apk
+      - name: Publicar en Releases
+        if: startsWith(github.ref, 'refs/tags/bot-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" DokkanBot.apk \
+            --title "DokkanBot ${GITHUB_REF_NAME#bot-v}" \
+            --notes "APK del bot para Android 11 o superior. Instrucciones en android/README.md."

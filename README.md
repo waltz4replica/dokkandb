@@ -3,6 +3,12 @@
 App web instalable (PWA) para Android con la base de datos de **Dragon Ball Z Dokkan Battle**.
 Se actualiza sola y funciona sin conexión. Publicada en https://waltz4replica.github.io/dokkandb/
 
+## DokkanBot (app Android con agente)
+
+En [`android/`](android/README.md) está **DokkanBot**, una app para el móvil con un agente (Claude) que ve la
+pantalla y toca por ti dentro de Dokkan Battle, sin PC ni root. Puede repetir gratis las tareas que grabe.
+El APK lo compila la acción "App DokkanBot (Android)" (`.github/workflows/android.yml`).
+
 ## De dónde salen los datos
 
 | Datos | Fuente | Quién lo actualiza | Archivo |

@@ -51,9 +51,9 @@ jobs:
       - name: Montar la web
         run: |
           mkdir site
-          rsync -a --exclude .git --exclude .github --exclude node_modules --exclude logs stable/ site/
+          rsync -a --exclude .git --exclude .github --exclude node_modules --exclude logs --exclude android stable/ site/
           mkdir site/beta
-          rsync -a --exclude .git --exclude .github --exclude node_modules --exclude logs --exclude data beta/ site/beta/
+          rsync -a --exclude .git --exclude .github --exclude node_modules --exclude logs --exclude android --exclude data beta/ site/beta/
           # Las dos copias con los datos más recientes
           rm -rf site/data && cp -r latest/data site/data && cp -r latest/data site/beta/data
           # La beta se instala como otra app en el móvil
