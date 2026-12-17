@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 con colores dinámicos (Material You): en Android 12+ toma los colores del fondo de pantalla.
+         Los colores de abajo solo se usan si el móvil no tiene colores dinámicos. -->
+    <style name="Theme.DokkanBot" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
+        <item name="colorPrimary">#9A4600</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FFDBC9</item>
+        <item name="colorOnPrimaryContainer">#321200</item>
+        <item name="colorSecondaryContainer">#FFDBC9</item>
+        <item name="colorOnSecondaryContainer">#2B160A</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

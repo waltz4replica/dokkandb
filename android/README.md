@@ -3,6 +3,9 @@
 App para el móvil con un agente que **ve la pantalla y toca por ti** en Dragon Ball Z Dokkan Battle.
 Todo funciona en el propio móvil: no hace falta PC, root ni ADB.
 
+Hecha para **Android puro y actual**: compilada para **Android 17** (API 37), con diseño **Material 3 /
+Material You** (toma los colores de tu fondo de pantalla, con modo claro y oscuro). Funciona desde Android 11.
+
 ## Cómo funciona
 
 - **Ver y tocar:** usa el *servicio de accesibilidad* de Android (Android 11 o superior). Con él la app
@@ -14,7 +17,7 @@ Todo funciona en el propio móvil: no hace falta PC, root ni ADB.
   guarda un trocito de la pantalla alrededor de cada toque. Después repite la tarea buscando esos
   botones en la pantalla, **sin gastar API**. Si se atasca (p. ej. en un combate, que nunca sale igual),
   puede pedir ayuda a Claude, tocar un punto fijo o parar, según elijas.
-- **Panel flotante:** una bola naranja 🐉 encima del juego. Tócala para abrir el menú; mientras trabaja
+- **Panel flotante:** una burbuja 🐉 encima del juego. Tócala para abrir el menú; mientras trabaja
   se pone roja y muestra el número de pasos: tócala para parar. No sale en las capturas.
 
 ## Instalar
@@ -26,7 +29,9 @@ Todo funciona en el propio móvil: no hace falta PC, root ni ADB.
      menú ⋮ → **«Permitir ajustes restringidos»** y vuelve a activarlo.
 3. Pega tu **clave de la API de Claude** (se crea en <https://console.anthropic.com> → API Keys).
    Se guarda solo en el móvil.
-4. Pulsa **Abrir Dokkan Battle**, toca la bola 🐉 y escribe qué quieres que haga.
+4. Recomendado: **Quitar límites de batería** (Info de la app → Batería → *Sin restricciones*), para que
+   Android no cierre el servicio en sesiones largas.
+5. Pulsa **Abrir Dokkan Battle**, toca la burbuja 🐉 y escribe qué quieres que haga (o elige una sugerencia).
 
 ## Cuánto cuesta
 
@@ -56,7 +61,7 @@ cd android
 ./gradlew :app:assembleDebug   # APK en app/build/outputs/apk/debug/
 ```
 
-Necesita JDK 17+ y el SDK de Android (plataforma 36). Para publicar una versión: sube la etiqueta
+Necesita JDK 17+ y el SDK de Android (plataforma 37). Usa Gradle 9 y AGP 9 (que ya incluye Kotlin). Para publicar una versión: sube la etiqueta
 `bot-vX.Y.Z` y GitHub deja el APK en *Releases*.
 
 ### Firma del APK (para poder actualizar sin desinstalar)

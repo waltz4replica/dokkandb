@@ -2,34 +2,36 @@ package com.dokkanbot
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Color
+import android.content.res.ColorStateList
 import android.graphics.PixelFormat
-import android.graphics.drawable.GradientDrawable
-import android.text.InputType
-import android.util.TypedValue
+import android.view.ContextThemeWrapper
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
-import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
-import android.widget.Button
-import android.widget.CheckBox
-import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.ScrollView
 import android.widget.TextView
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.chip.Chip
+import com.google.android.material.color.DynamicColors
+import com.google.android.material.color.MaterialColors
+import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.textfield.TextInputEditText
 import kotlin.math.abs
 
 /**
- * Panel que flota encima del juego: una bola pequeña que se abre en un menú.
+ * Panel que flota encima del juego: una burbuja que se abre en un menú (Material 3).
  * Usa una ventana de accesibilidad, así que no necesita el permiso de "mostrar sobre otras apps".
  */
-@SuppressLint("ClickableViewAccessibility", "SetTextI18n")
+@SuppressLint("ClickableViewAccessibility", "SetTextI18n", "InflateParams")
 class PanelFlotante(private val servicio: BotService) {
 
-    private val ctx: Context = servicio
-    private val wm = ctx.getSystemService(WindowManager::class.java)
+    // Contexto con el tema de la app y los colores de Material You.
+    private val ctx: Context = DynamicColors.wrapContextIfAvailable(ContextThemeWrapper(servicio, R.style.Theme_DokkanBot))
+    private val wm = servicio.getSystemService(WindowManager::class.java)
     private val ajustes = Ajustes(ctx)
     private val almacen = Almacen(ctx)
 
@@ -42,129 +44,47 @@ class PanelFlotante(private val servicio: BotService) {
     ).apply {
         gravity = Gravity.TOP or Gravity.START
         x = 0
-        y = dp(160)
+        y = (160 * ctx.resources.displayMetrics.density).toInt()
     }
 
-    private val raiz = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-    private val bola = TextView(ctx)
-    private val menu = LinearLayout(ctx)
-    private val estado = TextView(ctx)
-    private val tarea = EditText(ctx)
-    private val grabar = CheckBox(ctx)
-    private val listaRutinas = LinearLayout(ctx)
+    private val raiz: View = LayoutInflater.from(ctx).inflate(R.layout.panel_flotante, null)
+    private val burbuja: MaterialCardView = raiz.findViewById(R.id.burbuja)
+    private val textoBurbuja: TextView = raiz.findViewById(R.id.textoBurbuja)
+    private val menu: View = raiz.findViewById(R.id.menu)
+    private val estado: TextView = raiz.findViewById(R.id.estado)
+    private val tarea: TextInputEditText = raiz.findViewById(R.id.tarea)
+    private val grabar: MaterialSwitch = raiz.findViewById(R.id.grabar)
+    private val listaRutinas: LinearLayout = raiz.findViewById(R.id.listaRutinas)
     private var abierto = false
     private var puesto = false
 
     private val alCambiar: () -> Unit = { refrescar() }
 
-    private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), ctx.resources.displayMetrics).toInt()
-
-    private fun fondo(color: Int, radio: Int) = GradientDrawable().apply {
-        setColor(color)
-        cornerRadius = dp(radio).toFloat()
-    }
-
-    private fun boton(texto: String, accion: () -> Unit) = Button(ctx).apply {
-        text = texto
-        isAllCaps = false
-        textSize = 14f
-        setOnClickListener { accion() }
-    }
+    private fun color(attr: Int) = MaterialColors.getColor(ctx, attr, 0)
 
     init {
-        // --- Bola (panel cerrado) ---
-        bola.apply {
-            text = "🐉"
-            textSize = 22f
-            gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
-            background = fondo(Color.argb(220, 255, 122, 0), 28)
-            layoutParams = LinearLayout.LayoutParams(dp(56), dp(56))
-        }
-        arrastrable(bola) {
-            if (Motor.ocupado) Motor.parar() else abrir(!abierto)
+        arrastrable(burbuja) { if (Motor.ocupado) Motor.parar() else abrir(!abierto) }
+
+        raiz.findViewById<MaterialButton>(R.id.btnCerrar).setOnClickListener { abrir(false) }
+        tarea.setText(ajustes.ultimaTarea)
+        tarea.setOnTouchListener { _, e ->
+            if (e.action == MotionEvent.ACTION_DOWN) teclado(true)
+            false
         }
 
-        // --- Menú (panel abierto) ---
-        menu.apply {
-            orientation = LinearLayout.VERTICAL
-            background = fondo(Color.argb(235, 25, 25, 35), 16)
-            setPadding(dp(12), dp(10), dp(12), dp(10))
-            layoutParams = LinearLayout.LayoutParams(dp(280), ViewGroup.LayoutParams.WRAP_CONTENT)
-            visibility = View.GONE
-        }
-        val titulo = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        titulo.addView(TextView(ctx).apply {
-            text = "DokkanBot"
-            setTextColor(Color.rgb(255, 170, 60))
-            textSize = 17f
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-        })
-        titulo.addView(boton("✕") { abrir(false) })
-        menu.addView(titulo)
+        val rapidas = mapOf(
+            R.id.chipFase to "Juega la fase que tengo seleccionada hasta terminarla (elige amigo, empieza, completa el tablero y los combates) y vuelve a la pantalla de elegir amigo.",
+            R.id.chipRegalos to "Ve a la bandeja de regalos (Regalos/Presents) y recoge todos los regalos. No gastes piedras.",
+            R.id.chipDialogos to "Pasa todos los diálogos y pantallas de recompensa que salgan hasta volver al menú.",
+        )
+        rapidas.forEach { (id, texto) -> raiz.findViewById<Chip>(id).setOnClickListener { tarea.setText(texto) } }
 
-        estado.apply {
-            setTextColor(Color.rgb(220, 220, 220))
-            textSize = 12f
-            maxLines = 5
-        }
-        menu.addView(estado)
-
-        tarea.apply {
-            hint = "¿Qué quieres que haga?"
-            setText(ajustes.ultimaTarea)
-            setTextColor(Color.WHITE)
-            setHintTextColor(Color.GRAY)
-            textSize = 14f
-            minLines = 2
-            maxLines = 4
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-            setOnTouchListener { _, e ->
-                if (e.action == MotionEvent.ACTION_DOWN) teclado(true)
-                false
-            }
-        }
-        menu.addView(tarea)
-
-        // Tareas rápidas: rellenan el cuadro de texto
-        val rapidas = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-        listOf(
-            "Fase" to "Juega la fase que tengo seleccionada hasta terminarla (elige amigo, empieza, completa el tablero y los combates) y vuelve a la pantalla de elegir amigo.",
-            "Regalos" to "Ve a la bandeja de regalos (Regalos/Presents) y recoge todos los regalos. No gastes piedras.",
-            "Diálogos" to "Pasa todos los diálogos y pantallas de recompensa que salgan hasta volver al menú.",
-        ).chunked(3).forEach { fila ->
-            val f = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
-            fila.forEach { (nombre, texto) ->
-                f.addView(boton(nombre) { tarea.setText(texto) }.apply {
-                    textSize = 12f
-                    layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-                })
-            }
-            rapidas.addView(f)
-        }
-        menu.addView(rapidas)
-
-        grabar.apply {
-            text = "Guardar como rutina (para repetirla gratis)"
-            setTextColor(Color.rgb(220, 220, 220))
-            textSize = 13f
-        }
-        menu.addView(grabar)
-
-        menu.addView(boton("▶ Hacerlo con Claude") { empezarTarea() })
-        menu.addView(boton("🔁 Repetir una rutina…") {
+        raiz.findViewById<MaterialButton>(R.id.btnClaude).setOnClickListener { empezarTarea() }
+        raiz.findViewById<MaterialButton>(R.id.btnRutinas).setOnClickListener {
             listaRutinas.visibility = if (listaRutinas.visibility == View.VISIBLE) View.GONE else View.VISIBLE
             refrescarRutinas()
-        })
-        listaRutinas.apply { orientation = LinearLayout.VERTICAL; visibility = View.GONE }
-        menu.addView(ScrollView(ctx).apply {
-            addView(listaRutinas)
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-        })
-        menu.addView(boton("■ Parar") { Motor.parar() })
-
-        raiz.addView(bola)
-        raiz.addView(menu)
+        }
+        raiz.findViewById<MaterialButton>(R.id.btnParar).setOnClickListener { Motor.parar() }
     }
 
     fun mostrar() {
@@ -208,11 +128,11 @@ class PanelFlotante(private val servicio: BotService) {
             params.flags or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
         }
         if (puesto) wm.updateViewLayout(raiz, params)
-        if (!si) ctx.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(tarea.windowToken, 0)
+        if (!si) servicio.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(tarea.windowToken, 0)
     }
 
     private fun empezarTarea() {
-        val t = tarea.text.toString().trim()
+        val t = tarea.text?.toString()?.trim().orEmpty()
         if (t.isEmpty()) {
             Motor.log("Escribe primero qué quieres que haga.")
             return
@@ -224,40 +144,51 @@ class PanelFlotante(private val servicio: BotService) {
     private fun refrescarRutinas() {
         listaRutinas.removeAllViews()
         val archivos = almacen.lista()
-        if (archivos.isEmpty()) {
-            listaRutinas.addView(TextView(ctx).apply {
-                text = "No hay rutinas. Marca «Guardar como rutina» y haz una tarea con Claude."
-                setTextColor(Color.LTGRAY)
-                textSize = 12f
-            })
-            return
+        val nota = TextView(ctx).apply {
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
+            setTextColor(color(com.google.android.material.R.attr.colorOnSurfaceVariant))
+            text = if (archivos.isEmpty()) {
+                "No hay rutinas. Activa «Guardar como rutina» y haz una tarea con Claude."
+            } else {
+                "Vueltas: ${ajustes.vueltas} (se cambia en la app)"
+            }
         }
-        listaRutinas.addView(TextView(ctx).apply {
-            text = "Vueltas: ${ajustes.vueltas} (cámbialo en la app)"
-            setTextColor(Color.LTGRAY)
-            textSize = 12f
-        })
+        listaRutinas.addView(nota)
         archivos.take(8).forEach { f ->
-            listaRutinas.addView(boton("▶ ${f.nameWithoutExtension}") {
-                val r = runCatching { almacen.cargar(f) }.getOrElse {
-                    Motor.log("No pude leer la rutina: ${it.message}")
-                    return@boton
+            val b = MaterialButton(ctx, null, androidx.appcompat.R.attr.borderlessButtonStyle).apply {
+                text = "▶  ${f.nameWithoutExtension}"
+                isAllCaps = false
+                textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+                maxLines = 2
+                setOnClickListener {
+                    val r = runCatching { almacen.cargar(f) }.getOrElse {
+                        Motor.log("No pude leer la rutina: ${it.message}")
+                        return@setOnClickListener
+                    }
+                    if (Motor.repetir(ctx, servicio.pantalla, r)) abrir(false)
                 }
-                if (Motor.repetir(ctx, servicio.pantalla, r)) abrir(false)
-            }.apply { textSize = 12f })
+            }
+            listaRutinas.addView(b)
         }
     }
 
     private fun refrescar() {
         val ocupado = Motor.ocupado
-        bola.text = if (ocupado) "■${Motor.pasoActual}" else "🐉"
-        bola.textSize = if (ocupado) 15f else 22f
-        bola.background = fondo(if (ocupado) Color.argb(230, 200, 30, 30) else Color.argb(220, 255, 122, 0), 28)
-        estado.text = Motor.registro().takeLast(5).joinToString("\n") { it.substringAfter(' ') }
+        textoBurbuja.text = if (ocupado) "■ ${Motor.pasoActual}" else "🐉"
+        textoBurbuja.textSize = if (ocupado) 15f else 24f
+        val (fondo, texto) = if (ocupado) {
+            color(androidx.appcompat.R.attr.colorError) to color(com.google.android.material.R.attr.colorOnError)
+        } else {
+            color(com.google.android.material.R.attr.colorPrimaryContainer) to color(com.google.android.material.R.attr.colorOnPrimaryContainer)
+        }
+        burbuja.setCardBackgroundColor(ColorStateList.valueOf(fondo))
+        textoBurbuja.setTextColor(texto)
+        estado.text = Motor.registro().takeLast(4).joinToString("\n") { it.substringAfter(' ') }
     }
 
-    /** Permite mover la bola arrastrándola; un toque corto ejecuta [alTocar]. */
+    /** Permite mover la burbuja arrastrándola; un toque corto ejecuta [alTocar]. */
     private fun arrastrable(v: View, alTocar: () -> Unit) {
+        val umbral = 6 * ctx.resources.displayMetrics.density
         var x0 = 0f
         var y0 = 0f
         var px = 0
@@ -271,7 +202,7 @@ class PanelFlotante(private val servicio: BotService) {
                 MotionEvent.ACTION_MOVE -> {
                     val dx = e.rawX - x0
                     val dy = e.rawY - y0
-                    if (abs(dx) > dp(6) || abs(dy) > dp(6)) movido = true
+                    if (abs(dx) > umbral || abs(dy) > umbral) movido = true
                     if (movido) {
                         params.x = px + dx.toInt()
                         params.y = py + dy.toInt()

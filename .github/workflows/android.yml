@@ -5,6 +5,8 @@ name: App DokkanBot (Android)
 
 on:
   push:
+    # Con solo "tags", GitHub ignoraría las ramas: hacen falta las dos listas.
+    branches: ['**']
     paths: ['android/**', '.github/workflows/android.yml']
     tags: ['bot-v*']
   workflow_dispatch:

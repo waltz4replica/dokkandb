@@ -10,10 +10,11 @@
     </queries>
 
     <application
+        android:name=".DokkanBotApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@android:style/Theme.DeviceDefault.DayNight"
+        android:theme="@style/Theme.DokkanBot"
         android:supportsRtl="false"
         android:networkSecurityConfig="@xml/red">
 

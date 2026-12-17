@@ -1,16 +1,15 @@
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    id("com.android.application") // AGP 9 ya incluye Kotlin
 }
 
 android {
     namespace = "com.dokkanbot"
-    compileSdk = 36
+    compileSdk = 37       // Android 17
 
     defaultConfig {
         applicationId = "com.dokkanbot"
         minSdk = 30          // Android 11: el servicio de accesibilidad puede hacer capturas
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
     }
@@ -60,4 +59,7 @@ kotlin {
 
 dependencies {
     implementation(project(":core"))
+    // Material 3 (Material You): el aspecto actual de Android, con colores sacados del fondo de pantalla
+    implementation("com.google.android.material:material:1.14.0")
+    implementation("androidx.appcompat:appcompat:1.8.0")
 }

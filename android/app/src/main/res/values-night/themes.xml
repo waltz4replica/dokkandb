@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DokkanBot" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
+        <item name="colorPrimary">#FFB68C</item>
+        <item name="colorOnPrimary">#532200</item>
+        <item name="colorPrimaryContainer">#753400</item>
+        <item name="colorOnPrimaryContainer">#FFDBC9</item>
+        <item name="colorSecondaryContainer">#5D4032</item>
+        <item name="colorOnSecondaryContainer">#FFDBC9</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

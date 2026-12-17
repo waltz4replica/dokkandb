@@ -1,192 +1,144 @@
 package com.dokkanbot
 
 import android.annotation.SuppressLint
-import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.Typeface
-import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
-import android.text.InputType
-import android.util.TypedValue
+import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import android.widget.Button
-import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.RadioButton
-import android.widget.RadioGroup
-import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import com.dokkanbot.core.Atasco
 import com.dokkanbot.core.ModeloClaude
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.button.MaterialButtonToggleGroup
+import com.google.android.material.chip.Chip
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.slider.Slider
+import com.google.android.material.textfield.TextInputEditText
 
 /** Pantalla principal: activar el servicio, clave de Claude, ajustes y rutinas guardadas. */
 @SuppressLint("SetTextI18n")
-class MainActivity : Activity() {
+class MainActivity : AppCompatActivity() {
 
     private lateinit var ajustes: Ajustes
     private lateinit var almacen: Almacen
-    private lateinit var estadoServicio: TextView
-    private lateinit var botonServicio: Button
-    private lateinit var rutinas: LinearLayout
-    private lateinit var registro: TextView
     private val alCambiar: () -> Unit = { refrescarRegistro() }
 
-    private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
-
-    private fun LinearLayout.titulo(t: String) = addView(TextView(context).apply {
-        text = t
-        textSize = 18f
-        setTypeface(typeface, Typeface.BOLD)
-        setPadding(0, dp(18), 0, dp(4))
-    })
-
-    private fun LinearLayout.texto(t: String, tam: Float = 14f) = TextView(context).apply {
-        text = t
-        textSize = tam
-    }.also { addView(it) }
-
-    private fun LinearLayout.boton(t: String, f: () -> Unit) = Button(context).apply {
-        text = t
-        isAllCaps = false
-        setOnClickListener { f() }
-    }.also { addView(it) }
-
-    private fun LinearLayout.numero(etiqueta: String, valor: Int, guardar: (Int) -> Unit) {
-        val fila = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
-        fila.addView(TextView(context).apply {
-            text = etiqueta
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-        })
-        fila.addView(EditText(context).apply {
-            setText(valor.toString())
-            inputType = InputType.TYPE_CLASS_NUMBER
-            minEms = 3
-            setOnFocusChangeListener { _, foco -> if (!foco) text.toString().toIntOrNull()?.let(guardar) }
-        })
-        addView(fila)
-    }
-
-    private fun <T> LinearLayout.opciones(valores: List<Pair<T, String>>, actual: T, guardar: (T) -> Unit) {
-        val g = RadioGroup(context)
-        valores.forEachIndexed { i, (v, t) ->
-            g.addView(RadioButton(context).apply {
-                id = View.generateViewId()
-                text = t
-                isChecked = v == actual
-                setOnClickListener { guardar(v) }
-            })
-        }
-        addView(g)
-    }
+    private fun <T : View> v(id: Int): T = findViewById(id)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
         ajustes = Ajustes(this)
         almacen = Almacen(this)
 
-        val c = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(18), dp(18), dp(40))
+        // Pantalla de borde a borde: deja sitio a la barra de estado y a la de navegación.
+        val contenido = v<View>(R.id.contenido)
+        ViewCompat.setOnApplyWindowInsetsListener(v(R.id.raiz)) { _, ins ->
+            val b = ins.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            contenido.updatePadding(top = b.top, bottom = b.bottom + (24 * resources.displayMetrics.density).toInt())
+            ins
         }
-        setContentView(ScrollView(this).apply { addView(c); fitsSystemWindows = true })
-
-        c.addView(TextView(this).apply {
-            text = "🐉 DokkanBot"
-            textSize = 26f
-            setTypeface(typeface, Typeface.BOLD)
-            setTextColor(Color.rgb(255, 122, 0))
-        })
-        c.texto("Un agente que ve tu pantalla y toca por ti en Dokkan Battle. Todo funciona en el móvil.")
 
         // 1. Servicio
-        c.titulo("1. Activar el servicio")
-        estadoServicio = c.texto("")
-        botonServicio = c.boton("Abrir ajustes de accesibilidad") {
+        v<MaterialButton>(R.id.btnServicio).setOnClickListener {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
-        c.texto(
-            "En Accesibilidad → Apps descargadas → DokkanBot → actívalo.\n" +
-                "Si sale «Ajuste restringido» (Android 13 o más): Ajustes → Apps → DokkanBot → menú ⋮ " +
-                "→ «Permitir ajustes restringidos», y vuelve a intentarlo.",
-            12f,
-        )
-        c.boton("Ver la app en Ajustes (para «ajustes restringidos»)") {
-            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        v<MaterialButton>(R.id.btnInfoApp).setOnClickListener {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
         }
 
         // 2. Claude
-        c.titulo("2. Clave de Claude")
-        c.texto("Crea una clave en console.anthropic.com → API Keys y pégala aquí. Se guarda solo en este móvil.", 12f)
-        val clave = EditText(this).apply {
-            hint = "sk-ant-…"
-            setText(ajustes.claveApi)
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-        }
-        c.addView(clave)
-        c.boton("Guardar clave") {
-            ajustes.claveApi = clave.text.toString()
+        val clave = v<TextInputEditText>(R.id.clave)
+        clave.setText(ajustes.claveApi)
+        v<MaterialButton>(R.id.btnGuardarClave).setOnClickListener {
+            ajustes.claveApi = clave.text?.toString().orEmpty()
+            clave.clearFocus()
             Toast.makeText(this, "Clave guardada", Toast.LENGTH_SHORT).show()
         }
-        c.texto("Modelo", 13f)
-        c.opciones(ModeloClaude.entries.map { it to it.nombre }, ajustes.modelo) { ajustes.modelo = it }
-        c.texto("Cuánto piensa antes de cada toque", 13f)
-        c.opciones(
-            listOf("low" to "Poco (más rápido y barato)", "medium" to "Normal", "high" to "Mucho (más lento)"),
-            ajustes.esfuerzo,
-        ) { ajustes.esfuerzo = it }
-        c.numero("Máximo de pasos por tarea", ajustes.maxPasos) { ajustes.maxPasos = it }
+
+        val modelos = mapOf(R.id.mOpus to ModeloClaude.OPUS, R.id.mSonnet to ModeloClaude.SONNET, R.id.mHaiku to ModeloClaude.HAIKU)
+        val textoModelo = v<TextView>(R.id.textoModelo)
+        segmentado(R.id.grupoModelo, modelos, ajustes.modelo) {
+            ajustes.modelo = it
+            textoModelo.text = it.nombre
+        }
+        textoModelo.text = ajustes.modelo.nombre
+
+        segmentado(R.id.grupoEsfuerzo, mapOf(R.id.eLow to "low", R.id.eMedium to "medium", R.id.eHigh to "high"), ajustes.esfuerzo) {
+            ajustes.esfuerzo = it
+        }
+
+        deslizador(R.id.sliderPasos, R.id.etiquetaPasos, ajustes.maxPasos, { "Máximo de pasos por tarea: $it" }) { ajustes.maxPasos = it }
 
         // 3. Rutinas
-        c.titulo("3. Rutinas (repetir gratis)")
-        c.texto(
-            "Marca «Guardar como rutina» al pedir una tarea. La app recuerda dónde tocó Claude y luego " +
-                "la repite reconociendo esos botones, sin gastar API.",
-            12f,
-        )
-        c.numero("Vueltas al repetir", ajustes.vueltas) { ajustes.vueltas = it }
-        c.numero("Segundos sin reconocer nada = atasco", ajustes.atascoSeg) { ajustes.atascoSeg = it }
-        c.texto("Si se atasca (por ejemplo, en un combate):", 13f)
-        c.opciones(
-            listOf(
-                Atasco.CLAUDE to "Pedir ayuda a Claude (gasta API)",
-                Atasco.TOCAR_PUNTO to "Tocar un punto fijo (gratis; útil en combates fáciles)",
-                Atasco.PARAR to "Parar",
-            ),
-            ajustes.siAtasco,
-        ) { ajustes.siAtasco = it }
-        c.numero("Punto fijo: % horizontal", ajustes.puntoXPct) { ajustes.puntoXPct = it }
-        c.numero("Punto fijo: % vertical", ajustes.puntoYPct) { ajustes.puntoYPct = it }
-        rutinas = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        c.addView(rutinas)
+        deslizador(R.id.sliderVueltas, R.id.etiquetaVueltas, ajustes.vueltas, { "Vueltas al repetir: $it" }) { ajustes.vueltas = it }
+        deslizador(R.id.sliderAtasco, R.id.etiquetaAtasco, ajustes.atascoSeg, { "Atasco si no reconoce nada en $it s" }) { ajustes.atascoSeg = it }
+
+        val textoAtasco = v<TextView>(R.id.textoAtasco)
+        val bloquePunto = v<View>(R.id.bloquePunto)
+        fun explicarAtasco(a: Atasco) {
+            textoAtasco.text = when (a) {
+                Atasco.CLAUDE -> "Claude termina el combate o cierra el aviso y la rutina sigue (gasta API)."
+                Atasco.TOCAR_PUNTO -> "Toca un punto fijo una y otra vez (gratis). Útil en combates fáciles."
+                Atasco.PARAR -> "La rutina se detiene."
+            }
+            bloquePunto.visibility = if (a == Atasco.TOCAR_PUNTO) View.VISIBLE else View.GONE
+        }
+        segmentado(R.id.grupoAtasco, mapOf(R.id.aClaude to Atasco.CLAUDE, R.id.aPunto to Atasco.TOCAR_PUNTO, R.id.aParar to Atasco.PARAR), ajustes.siAtasco) {
+            ajustes.siAtasco = it
+            explicarAtasco(it)
+        }
+        explicarAtasco(ajustes.siAtasco)
+
+        val etiquetaPunto = v<TextView>(R.id.etiquetaPunto)
+        fun textoPunto() { etiquetaPunto.text = "Punto fijo: ${ajustes.puntoXPct}% horizontal · ${ajustes.puntoYPct}% vertical" }
+        deslizador(R.id.sliderPuntoX, null, ajustes.puntoXPct, { "" }) { ajustes.puntoXPct = it; textoPunto() }
+        deslizador(R.id.sliderPuntoY, null, ajustes.puntoYPct, { "" }) { ajustes.puntoYPct = it; textoPunto() }
+        textoPunto()
 
         // 4. Jugar
-        c.titulo("4. Jugar")
-        c.boton("Abrir Dokkan Battle") { abrirDokkan() }
-        c.texto("Dentro del juego, toca la bola naranja 🐉 para pedir una tarea. Mientras trabaja, la bola se pone roja: tócala para parar.", 12f)
+        v<MaterialButton>(R.id.btnDokkan).setOnClickListener { abrirDokkan() }
+        v<MaterialButton>(R.id.btnBateria).setOnClickListener {
+            // Para que Android no cierre el servicio en segundo plano durante sesiones largas.
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
+            Toast.makeText(this, "Batería → «Sin restricciones»", Toast.LENGTH_LONG).show()
+        }
+    }
 
-        c.titulo("Registro")
-        registro = c.texto("", 12f).apply { setTextIsSelectable(true) }
+    private fun <T> segmentado(grupo: Int, opciones: Map<Int, T>, actual: T, guardar: (T) -> Unit) {
+        val g = v<MaterialButtonToggleGroup>(grupo)
+        opciones.entries.firstOrNull { it.value == actual }?.let { g.check(it.key) }
+        g.addOnButtonCheckedListener { _, id, marcado -> if (marcado) opciones[id]?.let(guardar) }
+    }
 
-        c.titulo("Aviso")
-        c.texto(
-            "Usar bots puede ir contra las condiciones de Bandai Namco y tu cuenta podría ser sancionada. " +
-                "Úsalo bajo tu responsabilidad. El bot tiene prohibido gastar Dragon Stones, invocar o vender cartas " +
-                "salvo que se lo pidas expresamente, pero vigílalo las primeras veces.",
-            12f,
-        )
+    private fun deslizador(id: Int, etiqueta: Int?, valor: Int, texto: (Int) -> String, guardar: (Int) -> Unit) {
+        val s = v<Slider>(id)
+        val e = etiqueta?.let { v<TextView>(it) }
+        s.value = valor.toFloat().coerceIn(s.valueFrom, s.valueTo).let { x ->
+            s.valueFrom + Math.round((x - s.valueFrom) / s.stepSize.coerceAtLeast(1f)) * s.stepSize.coerceAtLeast(1f)
+        }
+        e?.text = texto(s.value.toInt())
+        s.addOnChangeListener { _, x, _ ->
+            e?.text = texto(x.toInt())
+            guardar(x.toInt())
+        }
     }
 
     override fun onResume() {
         super.onResume()
         val activo = BotService.instancia != null
-        estadoServicio.text = if (activo) "✅ Servicio activo" else "❌ Servicio desactivado"
-        estadoServicio.setTextColor(if (activo) Color.rgb(30, 150, 60) else Color.rgb(200, 40, 40))
-        botonServicio.text = if (activo) "Ajustes de accesibilidad" else "Activar el servicio"
+        v<Chip>(R.id.estadoServicio).text = if (activo) "✅  Activo" else "⛔  Desactivado"
+        v<MaterialButton>(R.id.btnServicio).text = if (activo) "Ajustes de accesibilidad" else "Activar el servicio"
         refrescarRutinas()
         Motor.escuchar(alCambiar)
         refrescarRegistro()
@@ -194,40 +146,38 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         Motor.dejarDeEscuchar(alCambiar)
-        currentFocus?.clearFocus() // guarda los números que se estén editando
         super.onPause()
     }
 
     private fun refrescarRegistro() {
-        registro.text = Motor.registro().takeLast(40).joinToString("\n").ifEmpty { "(vacío)" }
+        v<TextView>(R.id.registro).text = Motor.registro().takeLast(40).joinToString("\n").ifEmpty { "(vacío)" }
     }
 
     private fun refrescarRutinas() {
-        rutinas.removeAllViews()
-        val lista = almacen.lista()
-        if (lista.isEmpty()) {
-            rutinas.addView(TextView(this).apply { text = "Todavía no hay rutinas guardadas."; textSize = 12f })
+        val lista = v<LinearLayout>(R.id.listaRutinas)
+        lista.removeAllViews()
+        val archivos = almacen.lista()
+        if (archivos.isEmpty()) {
+            lista.addView(TextView(this).apply {
+                text = "Todavía no hay rutinas guardadas."
+                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
+            })
         }
-        lista.forEach { f ->
-            val fila = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val inflador = LayoutInflater.from(this)
+        archivos.forEach { f ->
+            val fila = inflador.inflate(R.layout.fila_rutina, lista, false)
             val pasos = runCatching { almacen.cargar(f).pasos.size }.getOrDefault(0)
-            fila.addView(TextView(this).apply {
-                text = "${f.nameWithoutExtension} ($pasos pasos)"
-                textSize = 13f
-                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            })
-            fila.addView(Button(this).apply {
-                text = "Borrar"
-                isAllCaps = false
-                setOnClickListener {
-                    AlertDialog.Builder(this@MainActivity)
-                        .setMessage("¿Borrar la rutina «${f.nameWithoutExtension}»?")
-                        .setPositiveButton("Borrar") { _, _ -> almacen.borrar(f); refrescarRutinas() }
-                        .setNegativeButton("Cancelar", null)
-                        .show()
-                }
-            })
-            rutinas.addView(fila)
+            fila.findViewById<TextView>(R.id.nombreRutina).text = f.nameWithoutExtension
+            fila.findViewById<TextView>(R.id.detalleRutina).text = "$pasos pasos"
+            fila.findViewById<MaterialButton>(R.id.btnBorrar).setOnClickListener {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle("¿Borrar la rutina?")
+                    .setMessage(f.nameWithoutExtension)
+                    .setPositiveButton("Borrar") { _, _ -> almacen.borrar(f); refrescarRutinas() }
+                    .setNegativeButton("Cancelar", null)
+                    .show()
+            }
+            lista.addView(fila)
         }
     }
 
