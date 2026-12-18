@@ -79,11 +79,11 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <TextView style="@style/TituloTarjeta" android:text="2 · Claude" />
+                <TextView style="@style/TituloTarjeta" android:text="2 · Claude (opcional, de pago)" />
 
                 <TextView
                     style="@style/Ayuda"
-                    android:text="Crea una clave en console.anthropic.com → API Keys y pégala aquí. Se guarda solo en este móvil." />
+                    android:text="Solo hace falta para que el bot haga tareas que le escribes. La API de Claude se paga por uso (no es Claude Max): crea una clave en console.anthropic.com → API Keys y pégala aquí. Se guarda solo en este móvil. Sin clave puedes usar la grabación a mano, que es gratis." />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/capaClave"
@@ -161,7 +161,7 @@
 
                 <TextView
                     style="@style/Ayuda"
-                    android:text="Activa «Guardar como rutina» al pedir una tarea. La app recuerda dónde tocó Claude y luego la repite reconociendo esos botones, sin gastar API." />
+                    android:text="Dos formas de crear una rutina:\n• Gratis: en la burbuja, «Grabar a mano». Juega la fase una vez; la app apunta cada toque tuyo.\n• Con Claude: activa «Guardar como rutina» al pedirle una tarea.\nLuego la app la repite sola reconociendo los botones, sin gastar nada." />
 
                 <TextView android:id="@+id/etiquetaVueltas" style="@style/Etiqueta" />
 
@@ -262,6 +262,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Quitar límites de batería (recomendado)" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnApagar"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="🔌  Apagar DokkanBot y cerrar"
+                    android:textColor="?attr/colorError"
+                    app:strokeColor="?attr/colorError" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

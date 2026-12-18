@@ -58,6 +58,10 @@ object Motor {
             log("Ya hay una tarea en marcha. Párala antes.")
             return false
         }
+        if (BotService.instancia?.grabando == true) {
+            log("Estás grabando una rutina. Guárdala o cancélala antes.")
+            return false
+        }
         parada.reiniciar()
         pasoActual = 0
         hilo = Thread({

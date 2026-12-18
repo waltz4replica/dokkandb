@@ -186,4 +186,11 @@ class PruebasCore {
         assertTrue(r.startsWith("Parado: no reconozco"), r)
         assertTrue(pantalla.acciones.isEmpty())
     }
+
+    @Test
+    fun `los gestos del usuario se convierten en acciones`() {
+        assertEquals(Accion("tocar", 100, 200), Gestos.clasificar(100, 200, 104, 203, 120, 20))
+        assertEquals(Accion("deslizar", 100, 200, 100, 200, 900), Gestos.clasificar(100, 200, 102, 201, 900, 20))
+        assertEquals(Accion("deslizar", 100, 900, 100, 300, 350), Gestos.clasificar(100, 900, 100, 300, 350, 20))
+    }
 }

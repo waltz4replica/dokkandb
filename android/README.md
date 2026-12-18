@@ -13,6 +13,9 @@ Material You** (toma los colores de tu fondo de pantalla, con modo claro y oscur
 - **Pensar:** cada captura se envía a la API de Claude (Anthropic), que decide el siguiente toque.
   Así puede hacer tareas escritas con tus palabras: *"juega la fase que tengo seleccionada"*,
   *"recoge los regalos"*…
+- **Grabar a mano (gratis, sin Claude):** en la burbuja, *Grabar a mano*. Juegas normal y una capa invisible
+  apunta cada toque (con una captura de lo que había debajo) y se lo pasa al juego con un pequeño retraso.
+  *◀ Atrás* graba el botón Atrás; *Guardar* crea la rutina. No necesita clave de API.
 - **Repetir gratis (rutinas):** si marcas *Guardar como rutina*, la app apunta dónde tocó Claude y
   guarda un trocito de la pantalla alrededor de cada toque. Después repite la tarea buscando esos
   botones en la pantalla, **sin gastar API**. Si se atasca (p. ej. en un combate, que nunca sale igual),
@@ -27,11 +30,12 @@ Material You** (toma los colores de tu fondo de pantalla, con modo claro y oscur
 2. Abre DokkanBot → **Activar el servicio** → *Apps descargadas* → DokkanBot → activar.
    - En Android 13 o superior puede salir **«Ajuste restringido»**: ve a Ajustes → Apps → DokkanBot →
      menú ⋮ → **«Permitir ajustes restringidos»** y vuelve a activarlo.
-3. Pega tu **clave de la API de Claude** (se crea en <https://console.anthropic.com> → API Keys).
-   Se guarda solo en el móvil.
+3. (Opcional) Pega tu **clave de la API de Claude**. Sin clave puedes grabar a mano y repetir rutinas gratis.
+   La API se paga por uso y es independiente de Claude Pro/Max. La clave se crea en
+   <https://console.anthropic.com> → API Keys y se guarda solo en el móvil.
 4. Recomendado: **Quitar límites de batería** (Info de la app → Batería → *Sin restricciones*), para que
    Android no cierre el servicio en sesiones largas.
-5. Pulsa **Abrir Dokkan Battle**, toca la burbuja 🐉 y escribe qué quieres que haga (o elige una sugerencia).
+5. Pulsa **Abrir Dokkan Battle** y toca la burbuja 🐉: *Grabar a mano* (gratis) o escribe una tarea para Claude.
 
 ## Cuánto cuesta
 
@@ -45,7 +49,9 @@ guardadas no cuestan nada salvo cuando piden ayuda a Claude.
 - El agente tiene prohibido gastar **Dragon Stones**, invocar, comprar, vender o combinar cartas,
   o tocar ajustes de la cuenta, salvo que la tarea lo pida expresamente. Sus reglas están en
   `core/src/main/kotlin/com/dokkanbot/core/Conocimiento.kt`. Aun así, vigílalo las primeras veces.
-- Solo actúa cuando le pides una tarea, y para al tocar la bola roja o **■ Parar**.
+- Solo actúa cuando le pides una tarea, y para al tocar la burbuja roja o **■ Parar**.
+- **🔌 Apagar DokkanBot** (en la burbuja o en la app) para todo, quita la burbuja, desactiva el servicio
+  de accesibilidad y cierra la app. Para volver a usarla hay que activar el servicio otra vez.
 - ⚠️ Usar bots puede ir contra las condiciones de Bandai Namco y la cuenta podría ser sancionada. Bajo tu responsabilidad.
 
 ## Código

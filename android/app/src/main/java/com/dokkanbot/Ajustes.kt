@@ -34,7 +34,9 @@ class Ajustes(ctx: Context) {
         set(v) = p.edit().putInt("maxPasos", v.coerceIn(5, 500)).apply()
 
     var siAtasco: Atasco
-        get() = runCatching { Atasco.valueOf(p.getString("atasco", "CLAUDE")!!) }.getOrDefault(Atasco.CLAUDE)
+        // Sin elegir nada: Claude si hay clave; si no, el punto fijo (gratis).
+        get() = runCatching { Atasco.valueOf(p.getString("atasco", null)!!) }
+            .getOrDefault(if (claveApi.isBlank()) Atasco.TOCAR_PUNTO else Atasco.CLAUDE)
         set(v) = p.edit().putString("atasco", v.name).apply()
 
     /** Punto que se toca en los combates si se elige esa opción (porcentaje de la pantalla). */

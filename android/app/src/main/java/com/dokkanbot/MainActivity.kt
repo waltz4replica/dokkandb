@@ -108,6 +108,17 @@ class MainActivity : AppCompatActivity() {
 
         // 4. Jugar
         v<MaterialButton>(R.id.btnDokkan).setOnClickListener { abrirDokkan() }
+        v<MaterialButton>(R.id.btnApagar).setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle("¿Apagar DokkanBot?")
+                .setMessage("Para cualquier tarea o grabación, quita la burbuja, desactiva el servicio de accesibilidad y cierra la app. Para volver a usarla tendrás que activar el servicio otra vez.")
+                .setPositiveButton("Apagar") { _, _ ->
+                    val s = BotService.instancia
+                    if (s != null) s.apagar() else { Motor.parar(); finishAndRemoveTask() }
+                }
+                .setNegativeButton("Cancelar", null)
+                .show()
+        }
         v<MaterialButton>(R.id.btnBateria).setOnClickListener {
             // Para que Android no cierre el servicio en segundo plano durante sesiones largas.
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))

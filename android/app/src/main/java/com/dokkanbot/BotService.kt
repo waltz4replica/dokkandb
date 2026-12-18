@@ -12,10 +12,18 @@ import com.dokkanbot.core.Captura
 import com.dokkanbot.core.Gris
 import com.dokkanbot.core.Medidas
 import com.dokkanbot.core.Pantalla
+import android.app.ActivityManager
+import android.os.Process
 import java.io.ByteArrayOutputStream
+import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+
+/** Una ventana flotante que se esconde durante capturas y toques. */
+fun interface Ocultable {
+    fun esconder(si: Boolean)
+}
 
 /**
  * Servicio de accesibilidad: es lo que permite a la app ver la pantalla (capturas) y tocarla
@@ -32,12 +40,44 @@ class BotService : AccessibilityService() {
     private val main = Handler(Looper.getMainLooper())
     private val ejecutor = Executors.newSingleThreadExecutor()
     private var panel: PanelFlotante? = null
+    private var grabador: GrabadorManual? = null
+    private val ocultables = CopyOnWriteArraySet<Ocultable>()
     val pantalla: Pantalla = PantallaAndroid()
+
+    val grabando: Boolean get() = grabador != null
+
+    fun registrar(o: Ocultable) = ocultables.add(o)
+    fun olvidar(o: Ocultable) = ocultables.remove(o)
 
     override fun onServiceConnected() {
         instancia = this
-        panel = PanelFlotante(this).also { it.mostrar() }
-        Motor.log("Servicio activado. Toca la bola flotante para empezar.")
+        panel = PanelFlotante(this).also { registrar(it); it.mostrar() }
+        Motor.log("Servicio activado. Toca la burbuja flotante para empezar.")
+    }
+
+    /** Graba una rutina con los toques del propio usuario (gratis, sin Claude). */
+    fun empezarGrabacionManual() {
+        if (Motor.ocupado || grabador != null) {
+            Motor.log("Ya hay algo en marcha. Páralo antes.")
+            return
+        }
+        panel?.pausar(true)
+        grabador = GrabadorManual(this) {
+            grabador = null
+            panel?.pausar(false)
+        }.also { it.empezar() }
+    }
+
+    /** Para todo, quita el panel, apaga el servicio y cierra la app por completo. */
+    fun apagar() {
+        Motor.parar()
+        grabador?.cancelar()
+        panel?.quitar()
+        panel = null
+        Motor.log("🔌 DokkanBot apagado.")
+        getSystemService(ActivityManager::class.java).appTasks.forEach { runCatching { it.finishAndRemoveTask() } }
+        disableSelf() // desactiva el servicio de accesibilidad (hay que volver a activarlo para usarlo)
+        main.postDelayed({ Process.killProcess(Process.myPid()) }, 400)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
@@ -45,6 +85,7 @@ class BotService : AccessibilityService() {
 
     override fun onDestroy() {
         Motor.parar()
+        grabador?.cancelar()
         panel?.quitar()
         panel = null
         instancia = null
@@ -54,12 +95,12 @@ class BotService : AccessibilityService() {
 
     /** Ejecuta [bloque] con el panel escondido y sin recibir toques (para que no salga en capturas ni estorbe). */
     private fun <T> sinPanel(bloque: () -> T): T {
-        enPrincipal { panel?.esconder(true) }
+        enPrincipal { ocultables.forEach { it.esconder(true) } }
         Thread.sleep(90) // da tiempo a que se redibuje la pantalla
         try {
             return bloque()
         } finally {
-            enPrincipal { panel?.esconder(false) }
+            enPrincipal { ocultables.forEach { it.esconder(false) } }
         }
     }
 

@@ -62,7 +62,22 @@ class Rutina(val nombre: String, val tarea: String, val pasos: List<Paso>) {
     }
 }
 
-/** Va guardando lo que hace el agente para convertirlo en rutina. */
+/** Convierte un toque del usuario (inicio, fin y duración) en una acción. */
+object Gestos {
+    fun clasificar(x0: Int, y0: Int, x1: Int, y1: Int, ms: Long, umbralPx: Int, motivo: String = ""): Accion {
+        val dx = (x1 - x0).toDouble()
+        val dy = (y1 - y0).toDouble()
+        val quieto = Math.hypot(dx, dy) < umbralPx
+        return when {
+            quieto && ms < 500 -> Accion("tocar", x0, y0, motivo = motivo)
+            // Mantener pulsado = deslizar sin moverse, con la misma duración que hizo el usuario
+            quieto -> Accion("deslizar", x0, y0, x0, y0, ms.coerceIn(500, 3000), motivo)
+            else -> Accion("deslizar", x0, y0, x1, y1, ms.coerceIn(100, 3000), motivo)
+        }
+    }
+}
+
+/** Va guardando lo que hace el agente (o el usuario, en la grabación manual) para convertirlo en rutina. */
 class Grabadora(private val ladoParche: Int = 28) {
     private val pasos = mutableListOf<Paso>()
 
@@ -176,7 +191,7 @@ class Reproductor(
                         pantalla.tocar(x, y)
                     }
                     Atasco.CLAUDE -> {
-                        val ag = agente ?: return "Atascado y no hay clave de Claude para pedir ayuda."
+                        val ag = agente ?: return "Atascado y no hay clave de Claude. Elige «Punto fijo» en «Si se atasca» o añade una clave."
                         val siguiente = r.pasos.drop(idx).firstOrNull { it.accion.motivo.isNotBlank() }?.accion?.motivo ?: ""
                         registro.log("⚠ Atascado en el paso ${idx + 1}: pido ayuda a Claude")
                         val res = ag(

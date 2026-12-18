@@ -27,7 +27,7 @@ import kotlin.math.abs
  * Usa una ventana de accesibilidad, así que no necesita el permiso de "mostrar sobre otras apps".
  */
 @SuppressLint("ClickableViewAccessibility", "SetTextI18n", "InflateParams")
-class PanelFlotante(private val servicio: BotService) {
+class PanelFlotante(private val servicio: BotService) : Ocultable {
 
     // Contexto con el tema de la app y los colores de Material You.
     private val ctx: Context = DynamicColors.wrapContextIfAvailable(ContextThemeWrapper(servicio, R.style.Theme_DokkanBot))
@@ -55,8 +55,12 @@ class PanelFlotante(private val servicio: BotService) {
     private val tarea: TextInputEditText = raiz.findViewById(R.id.tarea)
     private val grabar: MaterialSwitch = raiz.findViewById(R.id.grabar)
     private val listaRutinas: LinearLayout = raiz.findViewById(R.id.listaRutinas)
+    private val desplazable: View = raiz.findViewById(R.id.desplazable)
+    private val contenidoMenu: View = raiz.findViewById(R.id.contenidoMenu)
     private var abierto = false
     private var puesto = false
+    private var pausado = false
+    private var confirmarApagado = false
 
     private val alCambiar: () -> Unit = { refrescar() }
 
@@ -83,8 +87,33 @@ class PanelFlotante(private val servicio: BotService) {
         raiz.findViewById<MaterialButton>(R.id.btnRutinas).setOnClickListener {
             listaRutinas.visibility = if (listaRutinas.visibility == View.VISIBLE) View.GONE else View.VISIBLE
             refrescarRutinas()
+            ajustarAltura()
         }
         raiz.findViewById<MaterialButton>(R.id.btnParar).setOnClickListener { Motor.parar() }
+        raiz.findViewById<MaterialButton>(R.id.btnGrabarMano).setOnClickListener {
+            abrir(false)
+            servicio.empezarGrabacionManual()
+        }
+        // Apagar pide un segundo toque para confirmar (en una ventana flotante no hay diálogos).
+        val apagar = raiz.findViewById<MaterialButton>(R.id.btnApagar)
+        apagar.setOnClickListener {
+            if (confirmarApagado) {
+                servicio.apagar()
+            } else {
+                confirmarApagado = true
+                apagar.text = "🔌  Toca otra vez para apagar y cerrar"
+                apagar.postDelayed({
+                    confirmarApagado = false
+                    apagar.text = "🔌  Apagar DokkanBot"
+                }, 4000)
+            }
+        }
+    }
+
+    /** Quita el panel de la vista mientras se graba a mano (para que no se grabe por error). */
+    fun pausar(si: Boolean) {
+        pausado = si
+        esconder(si)
     }
 
     fun mostrar() {
@@ -102,8 +131,9 @@ class PanelFlotante(private val servicio: BotService) {
     }
 
     /** Esconde el panel durante capturas y toques para que no salga en la imagen ni intercepte el dedo. */
-    fun esconder(si: Boolean) {
+    override fun esconder(si: Boolean) {
         if (!puesto) return
+        if (pausado && !si) return
         raiz.visibility = if (si) View.INVISIBLE else View.VISIBLE
         params.flags = if (si) {
             params.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
@@ -118,6 +148,20 @@ class PanelFlotante(private val servicio: BotService) {
         menu.visibility = if (si) View.VISIBLE else View.GONE
         if (!si) teclado(false)
         refrescar()
+        ajustarAltura()
+    }
+
+    /** Si el menú no cabe en la pantalla, limita su altura y se puede desplazar. */
+    private fun ajustarAltura() {
+        contenidoMenu.post {
+            val max = (servicio.resources.displayMetrics.heightPixels * 0.72).toInt() - params.y.coerceAtLeast(0) / 2
+            val lp = desplazable.layoutParams
+            val deseada = if (contenidoMenu.height > max) max else android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            if (lp.height != deseada) {
+                lp.height = deseada
+                desplazable.layoutParams = lp
+            }
+        }
     }
 
     /** El cuadro de texto necesita que la ventana pueda recibir el teclado; el resto del tiempo no. */
