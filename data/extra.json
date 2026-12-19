@@ -267,17 +267,17 @@
       "trend": "same"
      },
      {
-      "id": "1034221",
-      "cardId": "1034220",
-      "title": "Overwhelming Force of Destruction",
-      "name": "Beerus",
-      "trend": "down"
-     },
-     {
       "id": "1027621",
       "cardId": "1027620",
       "title": "Exploding Fist",
       "name": "Super Saiyan 3 Goku",
+      "trend": "same"
+     },
+     {
+      "id": "1034221",
+      "cardId": "1034220",
+      "title": "Overwhelming Force of Destruction",
+      "name": "Beerus",
       "trend": "down"
      },
      {
@@ -288,6 +288,13 @@
       "trend": "down"
      },
      {
+      "id": "1026251",
+      "cardId": "1026250",
+      "title": "Fighter Entrusted with Allies' Wishes",
+      "name": "Super Saiyan God Goku",
+      "trend": "same"
+     },
+     {
       "id": "1034381",
       "cardId": "1034380",
       "title": "Cataclysmic Calamity",
@@ -295,11 +302,11 @@
       "trend": "down"
      },
      {
-      "id": "1026251",
-      "cardId": "1026250",
-      "title": "Fighter Entrusted with Allies' Wishes",
-      "name": "Super Saiyan God Goku",
-      "trend": "down"
+      "id": "1028061",
+      "cardId": "1028060",
+      "title": "All-Out Ultimate Battle",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
+      "trend": "up"
      },
      {
       "id": "1024351",
@@ -307,13 +314,6 @@
       "title": "Universe-Shaking Strike",
       "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
       "trend": "up"
-     },
-     {
-      "id": "1028061",
-      "cardId": "1028060",
-      "title": "All-Out Ultimate Battle",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
-      "trend": "same"
      },
      {
       "id": "1032361",
@@ -364,24 +364,17 @@
       "trend": "down"
      },
      {
-      "id": "1009381",
-      "cardId": "1009380",
-      "title": "Reign of Terror",
-      "name": "Frieza (1st Form)",
-      "trend": "up"
-     },
-     {
       "id": "1031501",
       "cardId": "1031500",
       "title": "World Shrouded in Evil Power",
       "name": "Omega Shenron",
-      "trend": "same"
+      "trend": "up"
      },
      {
-      "id": "1020531",
-      "cardId": "1020530",
-      "title": "Power Taken From Others",
-      "name": "Majin Buu (Piccolo)",
+      "id": "1009381",
+      "cardId": "1009380",
+      "title": "Reign of Terror",
+      "name": "Frieza (1st Form)",
       "trend": "up"
      },
      {
@@ -392,10 +385,10 @@
       "trend": "down"
      },
      {
-      "id": "1025091",
-      "cardId": "1025090",
-      "title": "Battle Against the Fate of Annihilation",
-      "name": "Bardock",
+      "id": "1020531",
+      "cardId": "1020530",
+      "title": "Power Taken From Others",
+      "name": "Majin Buu (Piccolo)",
       "trend": "up"
      },
      {
@@ -410,6 +403,13 @@
       "cardId": "1034170",
       "title": "Unleashed Ferocity",
       "name": "Majin Buu (South Supreme Kai)",
+      "trend": "up"
+     },
+     {
+      "id": "1025091",
+      "cardId": "1025090",
+      "title": "Battle Against the Fate of Annihilation",
+      "name": "Bardock",
       "trend": "up"
      },
      {
@@ -503,11 +503,11 @@
       "trend": "down"
      },
      {
-      "id": "1021721",
-      "cardId": "1021720",
-      "title": "Counterattack of Light",
-      "name": "Super Saiyan Trunks (Teen)",
-      "trend": "down"
+      "id": "1022471",
+      "cardId": "1022470",
+      "title": "Eerie Sense of Despair",
+      "name": "Frieza (3rd Form)",
+      "trend": "same"
      }
     ]
    },
@@ -516,10 +516,10 @@
     "ranks": "67-78",
     "units": [
      {
-      "id": "1022471",
-      "cardId": "1022470",
-      "title": "Eerie Sense of Despair",
-      "name": "Frieza (3rd Form)",
+      "id": "1021721",
+      "cardId": "1021720",
+      "title": "Counterattack of Light",
+      "name": "Super Saiyan Trunks (Teen)",
       "trend": "down"
      },
      {
@@ -551,18 +551,18 @@
       "trend": "down"
      },
      {
+      "id": "1033761",
+      "cardId": "1033760",
+      "title": "Breakthrough Amidst Adversity",
+      "name": "Piccolo",
+      "trend": "up"
+     },
+     {
       "id": "1014371",
       "cardId": "1014370",
       "title": "Determined to Fight",
       "name": "Goku (Kaioken)",
       "trend": "down"
-     },
-     {
-      "id": "1033761",
-      "cardId": "1033760",
-      "title": "Breakthrough Amidst Adversity",
-      "name": "Piccolo",
-      "trend": "same"
      },
      {
       "id": "1022451",
@@ -620,6 +620,13 @@
       "trend": "up"
      },
      {
+      "id": "1032711",
+      "cardId": "1032710",
+      "title": "Luud Cult's God of Destruction",
+      "name": "Luud",
+      "trend": "down"
+     },
+     {
       "id": "1030941",
       "cardId": "1030940",
       "title": "Final Battle at the Highest Level",
@@ -648,13 +655,6 @@
       "trend": "up"
      },
      {
-      "id": "1032711",
-      "cardId": "1032710",
-      "title": "Luud Cult's God of Destruction",
-      "name": "Luud",
-      "trend": "down"
-     },
-     {
       "id": "1013771",
       "cardId": "1013770",
       "title": "Global Harmony Through Destruction",
@@ -669,13 +669,6 @@
       "trend": "down"
      },
      {
-      "id": "1027821",
-      "cardId": "1027820",
-      "title": "Long-Standing Mission",
-      "name": "Tapion",
-      "trend": "up"
-     },
-     {
       "id": "1023981",
       "cardId": "1023980",
       "title": "Brief Paternal Moment",
@@ -683,18 +676,25 @@
       "trend": "down"
      },
      {
-      "id": "1013391",
-      "cardId": "1013390",
-      "title": "Blazing Love and Burning Justice",
-      "name": "Great Saiyaman 1 & 2",
-      "trend": "down"
+      "id": "1027821",
+      "cardId": "1027820",
+      "title": "Long-Standing Mission",
+      "name": "Tapion",
+      "trend": "up"
+     },
+     {
+      "id": "1024141",
+      "cardId": "1024140",
+      "title": "Desperate Onslaught",
+      "name": "Goku & Piccolo/Piccolo",
+      "trend": "same"
      }
     ]
    }
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-19T19:29:07.769Z"
+  "updated": "2026-12-19T17:10:37.042Z"
  },
  "events": {
   "items": [
@@ -5241,7 +5241,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-16T05:57:29.574Z"
  },
- "generated": "2026-12-19T19:29:08.358Z",
+ "generated": "2026-12-19T17:10:37.928Z",
  "summons": {
   "items": [
    {
