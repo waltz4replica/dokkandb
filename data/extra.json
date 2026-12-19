@@ -392,6 +392,13 @@
       "trend": "up"
      },
      {
+      "id": "1034171",
+      "cardId": "1034170",
+      "title": "Unleashed Ferocity",
+      "name": "Majin Buu (South Supreme Kai)",
+      "trend": "up"
+     },
+     {
       "id": "1034411",
       "cardId": "1034410",
       "title": "Key Figure of the Demon Realm Journey",
@@ -399,10 +406,30 @@
       "trend": "down"
      },
      {
-      "id": "1034171",
-      "cardId": "1034170",
-      "title": "Unleashed Ferocity",
-      "name": "Majin Buu (South Supreme Kai)",
+      "id": "1027601",
+      "cardId": "1027600",
+      "title": "Unity Forged in Another World",
+      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
+      "trend": "down"
+     },
+     {
+      "id": "1020281",
+      "cardId": "1020280",
+      "title": "Risky Covering Fire",
+      "name": "Tien",
+      "trend": "up"
+     }
+    ]
+   },
+   {
+    "tier": "B+",
+    "ranks": "55-66",
+    "units": [
+     {
+      "id": "1020311",
+      "cardId": "1020310",
+      "title": "True Ultra Instinct",
+      "name": "Goku (Ultra Instinct)",
       "trend": "up"
      },
      {
@@ -413,31 +440,11 @@
       "trend": "up"
      },
      {
-      "id": "1027601",
-      "cardId": "1027600",
-      "title": "Unity Forged in Another World",
-      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
+      "id": "1028161",
+      "cardId": "1028160",
+      "title": "Terrifying Phantom Majin",
+      "name": "Hirudegarn",
       "trend": "down"
-     }
-    ]
-   },
-   {
-    "tier": "B+",
-    "ranks": "55-66",
-    "units": [
-     {
-      "id": "1020281",
-      "cardId": "1020280",
-      "title": "Risky Covering Fire",
-      "name": "Tien",
-      "trend": "up"
-     },
-     {
-      "id": "1020311",
-      "cardId": "1020310",
-      "title": "True Ultra Instinct",
-      "name": "Goku (Ultra Instinct)",
-      "trend": "up"
      },
      {
       "id": "1033551",
@@ -445,13 +452,6 @@
       "title": "Inconceivable Saiyan Power",
       "name": "Vegeta + Nappa",
       "trend": "up"
-     },
-     {
-      "id": "1028161",
-      "cardId": "1028160",
-      "title": "Terrifying Phantom Majin",
-      "name": "Hirudegarn",
-      "trend": "down"
      },
      {
       "id": "1030431",
@@ -475,17 +475,17 @@
       "trend": "down"
      },
      {
-      "id": "1034701",
-      "cardId": "1034700",
-      "title": "Force of Diverse Techniques",
-      "name": "Recoome + Guldo",
-      "trend": "down"
-     },
-     {
       "id": "1022421",
       "cardId": "1022420",
       "title": "Saiyan Warriors with Ultimate Power",
       "name": "Super Saiyan 4 Goku & Super Saiyan 4 Vegeta",
+      "trend": "same"
+     },
+     {
+      "id": "1034701",
+      "cardId": "1034700",
+      "title": "Force of Diverse Techniques",
+      "name": "Recoome + Guldo",
       "trend": "down"
      },
      {
@@ -496,18 +496,18 @@
       "trend": "up"
      },
      {
+      "id": "1022471",
+      "cardId": "1022470",
+      "title": "Eerie Sense of Despair",
+      "name": "Frieza (3rd Form)",
+      "trend": "up"
+     },
+     {
       "id": "1031591",
       "cardId": "1031590",
       "title": "Spirited New Generation",
       "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
       "trend": "down"
-     },
-     {
-      "id": "1022471",
-      "cardId": "1022470",
-      "title": "Eerie Sense of Despair",
-      "name": "Frieza (3rd Form)",
-      "trend": "same"
      }
     ]
    },
@@ -551,18 +551,18 @@
       "trend": "down"
      },
      {
-      "id": "1033761",
-      "cardId": "1033760",
-      "title": "Breakthrough Amidst Adversity",
-      "name": "Piccolo",
-      "trend": "up"
-     },
-     {
       "id": "1014371",
       "cardId": "1014370",
       "title": "Determined to Fight",
       "name": "Goku (Kaioken)",
       "trend": "down"
+     },
+     {
+      "id": "1033761",
+      "cardId": "1033760",
+      "title": "Breakthrough Amidst Adversity",
+      "name": "Piccolo",
+      "trend": "same"
      },
      {
       "id": "1022451",
@@ -613,13 +613,6 @@
       "trend": "up"
      },
      {
-      "id": "1034241",
-      "cardId": "1034240",
-      "title": "Solitary Duty",
-      "name": "Piccolo (Red Ribbon Army)",
-      "trend": "up"
-     },
-     {
       "id": "1032711",
       "cardId": "1032710",
       "title": "Luud Cult's God of Destruction",
@@ -627,11 +620,11 @@
       "trend": "down"
      },
      {
-      "id": "1030941",
-      "cardId": "1030940",
-      "title": "Final Battle at the Highest Level",
-      "name": "Cell (Perfect Form)",
-      "trend": "down"
+      "id": "1034241",
+      "cardId": "1034240",
+      "title": "Solitary Duty",
+      "name": "Piccolo (Red Ribbon Army)",
+      "trend": "up"
      },
      {
       "id": "1033731",
@@ -639,6 +632,13 @@
       "title": "Entrusted Trump Card",
       "name": "Chiaotzu & Captain Ginyu",
       "trend": "up"
+     },
+     {
+      "id": "1030941",
+      "cardId": "1030940",
+      "title": "Final Battle at the Highest Level",
+      "name": "Cell (Perfect Form)",
+      "trend": "down"
      },
      {
       "id": "1025591",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-19T17:10:37.042Z"
+  "updated": "2026-12-19T23:10:41.182Z"
  },
  "events": {
   "items": [
@@ -5241,7 +5241,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-16T05:57:29.574Z"
  },
- "generated": "2026-12-19T17:10:37.928Z",
+ "generated": "2026-12-19T23:10:42.016Z",
  "summons": {
   "items": [
    {
