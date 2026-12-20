@@ -5098,6 +5098,18 @@
  "news": {
   "items": [
    {
+    "id": "107562",
+    "title": "Information on Upcoming Content!",
+    "url": "https://dokkan.fyi/news/107562",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_notice_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 20, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-20T08:00:00.000Z"
+   },
+   {
     "id": "107613",
     "title": "Applications for the DOKKAN FAN MEETUP in New York are now open!",
     "url": "https://dokkan.fyi/news/107613",
@@ -5224,24 +5236,13 @@
     ],
     "date": "Dec 15, 2026, 5:00 AM GMT+0",
     "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "106853",
-    "title": "Seriously Serious! All-Out Battles 2!",
-    "url": "https://dokkan.fyi/news/106853",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1751_small_20260302042143.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-16T05:57:29.574Z"
+  "updated": "2026-12-20T12:11:06.537Z"
  },
- "generated": "2026-12-19T23:10:42.016Z",
+ "generated": "2026-12-20T12:11:06.541Z",
  "summons": {
   "items": [
    {
