@@ -5098,6 +5098,30 @@
  "news": {
   "items": [
    {
+    "id": "107615",
+    "title": "Regarding the Lineup of the Select Characters Dokkan Festival",
+    "url": "https://dokkan.fyi/news/107615",
+    "image": "",
+    "tags": [
+     "Other",
+     "Check"
+    ],
+    "date": "Dec 21, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-21T08:00:00.000Z"
+   },
+   {
+    "id": "107563",
+    "title": "12th Anniv. Is Approaching! Coin Collecting Campaign!",
+    "url": "https://dokkan.fyi/news/107563",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_12th_precoin_get_mission_small_2.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 21, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-21T08:00:00.000Z"
+   },
+   {
     "id": "107562",
     "title": "Information on Upcoming Content!",
     "url": "https://dokkan.fyi/news/107562",
@@ -5212,37 +5236,13 @@
     ],
     "date": "Dec 15, 2026, 5:00 AM GMT+0",
     "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "107548",
-    "title": "Divine Dragon Carnival Packs Up for Sale!",
-    "url": "https://dokkan.fyi/news/107548",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_spshop_divine_dragon_carnival_pack_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "107529",
-    "title": "Explosive Heat! Wintertime Campaign Baba's Shop!",
-    "url": "https://dokkan.fyi/news/107529",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_snow_20261127_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-20T12:11:06.537Z"
+  "updated": "2026-12-21T15:13:11.507Z"
  },
- "generated": "2026-12-20T12:32:55.198Z",
+ "generated": "2026-12-21T15:13:11.508Z",
  "summons": {
   "items": [
    {
