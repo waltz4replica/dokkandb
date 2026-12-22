@@ -5098,6 +5098,62 @@
  "news": {
   "items": [
    {
+    "id": "107568",
+    "title": "Burst Mode Renewal!",
+    "url": "https://dokkan.fyi/news/107568",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_burst_01_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 22, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-22T05:00:00.000Z"
+   },
+   {
+    "id": "107567",
+    "title": "Furious Charge! Breaking the Siege!",
+    "url": "https://dokkan.fyi/news/107567",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1787_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 22, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-22T05:00:00.000Z"
+   },
+   {
+    "id": "107566",
+    "title": "Explosive Heat! Wintertime Campaign!",
+    "url": "https://dokkan.fyi/news/107566",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20261215_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 22, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-22T05:00:00.000Z"
+   },
+   {
+    "id": "107565",
+    "title": "Intensive Training in the Super Gravity Chamber!",
+    "url": "https://dokkan.fyi/news/107565",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1233_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 22, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-22T05:00:00.000Z"
+   },
+   {
+    "id": "106469",
+    "title": "Union Master!",
+    "url": "https://dokkan.fyi/news/106469",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1728_small_20261216061903.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 22, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-22T05:00:00.000Z"
+   },
+   {
     "id": "107615",
     "title": "Regarding the Lineup of the Select Characters Dokkan Festival",
     "url": "https://dokkan.fyi/news/107615",
@@ -5178,71 +5234,13 @@
     ],
     "date": "Dec 15, 2026, 5:00 AM GMT+0",
     "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "107553",
-    "title": "12th Anniv. Is Approaching! Coin Collecting Campaign!",
-    "url": "https://dokkan.fyi/news/107553",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_12th_precoin_get_mission_small_1.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "107552",
-    "title": "Ultimate Red Zone: RE [Wicked Bloodline Edition]!",
-    "url": "https://dokkan.fyi/news/107552",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1785_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "107551",
-    "title": "Vanguard of the Space Pirate!",
-    "url": "https://dokkan.fyi/news/107551",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1235_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "107550",
-    "title": "Explosive Heat! Wintertime Campaign!",
-    "url": "https://dokkan.fyi/news/107550",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20261215_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "107549",
-    "title": "Divine Dragon Carnival!",
-    "url": "https://dokkan.fyi/news/107549",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_gasha_12660_small.png",
-    "tags": [
-     "Campaign",
-     "Summon"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-21T15:13:11.507Z"
+  "updated": "2026-12-22T06:43:37.531Z"
  },
- "generated": "2026-12-21T15:13:11.508Z",
+ "generated": "2026-12-22T06:43:37.533Z",
  "summons": {
   "items": [
    {
