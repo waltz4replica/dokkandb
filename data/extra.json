@@ -385,13 +385,6 @@
       "trend": "down"
      },
      {
-      "id": "1034411",
-      "cardId": "1034410",
-      "title": "Key Figure of the Demon Realm Journey",
-      "name": "Panzy",
-      "trend": "same"
-     },
-     {
       "id": "1020531",
       "cardId": "1020530",
       "title": "Power Taken From Others",
@@ -399,10 +392,10 @@
       "trend": "up"
      },
      {
-      "id": "1027601",
-      "cardId": "1027600",
-      "title": "Unity Forged in Another World",
-      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
+      "id": "1034411",
+      "cardId": "1034410",
+      "title": "Key Figure of the Demon Realm Journey",
+      "name": "Panzy",
       "trend": "down"
      },
      {
@@ -411,6 +404,13 @@
       "title": "Unleashed Ferocity",
       "name": "Majin Buu (South Supreme Kai)",
       "trend": "up"
+     },
+     {
+      "id": "1027601",
+      "cardId": "1027600",
+      "title": "Unity Forged in Another World",
+      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
+      "trend": "down"
      },
      {
       "id": "1025091",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-22T19:14:43.999Z"
+  "updated": "2026-12-23T23:06:18.253Z"
  },
  "events": {
   "items": [
@@ -5248,7 +5248,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-22T06:43:37.531Z"
  },
- "generated": "2026-12-22T19:14:46.789Z",
+ "generated": "2026-12-23T23:06:19.079Z",
  "summons": {
   "items": [
    {
