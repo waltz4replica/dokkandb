@@ -74,17 +74,17 @@
       "trend": "same"
      },
      {
-      "id": "1033841",
-      "cardId": "1033840",
-      "title": "Earth-Blanketing Army",
-      "name": "Metal Cooler Army",
-      "trend": "down"
-     },
-     {
       "id": "1033061",
       "cardId": "1033060",
       "title": "Fated Showdown",
       "name": "Majin Vegeta + Super Saiyan 2 Goku (Angel)",
+      "trend": "same"
+     },
+     {
+      "id": "1033841",
+      "cardId": "1033840",
+      "title": "Earth-Blanketing Army",
+      "name": "Metal Cooler Army",
       "trend": "down"
      },
      {
@@ -620,6 +620,13 @@
       "trend": "down"
      },
      {
+      "id": "1033731",
+      "cardId": "1033730",
+      "title": "Entrusted Trump Card",
+      "name": "Chiaotzu & Captain Ginyu",
+      "trend": "up"
+     },
+     {
       "id": "1030941",
       "cardId": "1030940",
       "title": "Final Battle at the Highest Level",
@@ -634,17 +641,17 @@
       "trend": "down"
      },
      {
-      "id": "1033731",
-      "cardId": "1033730",
-      "title": "Entrusted Trump Card",
-      "name": "Chiaotzu & Captain Ginyu",
-      "trend": "up"
-     },
-     {
       "id": "1034731",
       "cardId": "1034730",
       "title": "Magnificent Act of Justice",
       "name": "Great Saiyaman 2",
+      "trend": "down"
+     },
+     {
+      "id": "1023981",
+      "cardId": "1023980",
+      "title": "Brief Paternal Moment",
+      "name": "Majin Vegeta",
       "trend": "down"
      },
      {
@@ -666,20 +673,13 @@
       "cardId": "1034690",
       "title": "Chaos-Bringing Secret Technique",
       "name": "Ginyu (Goku)",
-      "trend": "up"
+      "trend": "same"
      },
      {
       "id": "1033871",
       "cardId": "1033870",
       "title": "Overhead Surprise Attack",
       "name": "King Cold",
-      "trend": "down"
-     },
-     {
-      "id": "1023981",
-      "cardId": "1023980",
-      "title": "Brief Paternal Moment",
-      "name": "Majin Vegeta",
       "trend": "down"
      },
      {
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-24T17:01:47.136Z"
+  "updated": "2026-12-24T20:10:21.290Z"
  },
  "events": {
   "items": [
@@ -5250,7 +5250,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-24T17:01:48.056Z"
  },
- "generated": "2026-12-24T17:01:48.058Z",
+ "generated": "2026-12-24T20:10:22.039Z",
  "summons": {
   "items": [
    {
