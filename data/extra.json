@@ -5106,6 +5106,30 @@
  "news": {
   "items": [
    {
+    "id": "107675",
+    "title": "Apology Regarding the Winner Notification for \"DOKKAN FAN MEETUP in NEW YORK\"",
+    "url": "https://dokkan.fyi/news/107675",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/DBDB_bnr_NY_Livestream_550x160_1224_1.png",
+    "tags": [
+     "Other",
+     "Check"
+    ],
+    "date": "Dec 24, 2026, 8:30 AM GMT+0",
+    "iso": "2026-12-24T08:30:00.000Z"
+   },
+   {
+    "id": "107639",
+    "title": "DOKKAN FAN MEETUP in NEW YORK Winner Notification!",
+    "url": "https://dokkan.fyi/news/107639",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/DBDB_bnr_NY_Livestream_550x160_1224.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 24, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-24T05:00:00.000Z"
+   },
+   {
     "id": "107568",
     "title": "Burst Mode Renewal!",
     "url": "https://dokkan.fyi/news/107568",
@@ -5219,36 +5243,13 @@
     ],
     "date": "Dec 15, 2026, 8:00 AM GMT+0",
     "iso": "2026-12-15T08:00:00.000Z"
-   },
-   {
-    "id": "107556",
-    "title": "Extreme Z-Battle Is On!",
-    "url": "https://dokkan.fyi/news/107556",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_zbattle_217_small_A.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
-   },
-   {
-    "id": "107554",
-    "title": "Limited-Time Character Boost Campaign!",
-    "url": "https://dokkan.fyi/news/107554",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20261028_strengthen_small_1.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 15, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-15T05:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-22T06:43:37.531Z"
+  "updated": "2026-12-24T10:19:06.722Z"
  },
- "generated": "2026-12-23T23:06:19.079Z",
+ "generated": "2026-12-24T10:19:06.724Z",
  "summons": {
   "items": [
    {
