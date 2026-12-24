@@ -385,6 +385,13 @@
       "trend": "down"
      },
      {
+      "id": "1025091",
+      "cardId": "1025090",
+      "title": "Battle Against the Fate of Annihilation",
+      "name": "Bardock",
+      "trend": "up"
+     },
+     {
       "id": "1020531",
       "cardId": "1020530",
       "title": "Power Taken From Others",
@@ -411,13 +418,6 @@
       "title": "Unity Forged in Another World",
       "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
       "trend": "down"
-     },
-     {
-      "id": "1025091",
-      "cardId": "1025090",
-      "title": "Battle Against the Fate of Annihilation",
-      "name": "Bardock",
-      "trend": "up"
      }
     ]
    },
@@ -593,10 +593,10 @@
       "trend": "up"
      },
      {
-      "id": "1022381",
-      "cardId": "1022380",
-      "title": "Divine Warriors with Infinite Power",
-      "name": "Super Saiyan God Goku & Super Saiyan God Vegeta",
+      "id": "1034241",
+      "cardId": "1034240",
+      "title": "Solitary Duty",
+      "name": "Piccolo (Red Ribbon Army)",
       "trend": "up"
      }
     ]
@@ -606,10 +606,10 @@
     "ranks": "79-90",
     "units": [
      {
-      "id": "1034241",
-      "cardId": "1034240",
-      "title": "Solitary Duty",
-      "name": "Piccolo (Red Ribbon Army)",
+      "id": "1022381",
+      "cardId": "1022380",
+      "title": "Divine Warriors with Infinite Power",
+      "name": "Super Saiyan God Goku & Super Saiyan God Vegeta",
       "trend": "up"
      },
      {
@@ -634,13 +634,6 @@
       "trend": "down"
      },
      {
-      "id": "1034731",
-      "cardId": "1034730",
-      "title": "Magnificent Act of Justice",
-      "name": "Great Saiyaman 2",
-      "trend": "down"
-     },
-     {
       "id": "1033731",
       "cardId": "1033730",
       "title": "Entrusted Trump Card",
@@ -648,11 +641,25 @@
       "trend": "up"
      },
      {
+      "id": "1034731",
+      "cardId": "1034730",
+      "title": "Magnificent Act of Justice",
+      "name": "Great Saiyaman 2",
+      "trend": "down"
+     },
+     {
       "id": "1013771",
       "cardId": "1013770",
       "title": "Global Harmony Through Destruction",
       "name": "Beerus & Whis",
       "trend": "down"
+     },
+     {
+      "id": "1027821",
+      "cardId": "1027820",
+      "title": "Long-Standing Mission",
+      "name": "Tapion",
+      "trend": "up"
      },
      {
       "id": "1034691",
@@ -676,25 +683,18 @@
       "trend": "down"
      },
      {
-      "id": "1027821",
-      "cardId": "1027820",
-      "title": "Long-Standing Mission",
-      "name": "Tapion",
-      "trend": "up"
-     },
-     {
-      "id": "1024991",
-      "cardId": "1024990",
-      "title": "Stamina to Attack Evil",
-      "name": "Pan (GT)",
-      "trend": "down"
+      "id": "1011351",
+      "cardId": "1011350",
+      "title": "Low-Class, High-Octane",
+      "name": "Bardock (Giant Ape)",
+      "trend": "same"
      }
     ]
    }
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-23T23:06:18.253Z"
+  "updated": "2026-12-24T17:01:47.136Z"
  },
  "events": {
   "items": [
@@ -5106,6 +5106,18 @@
  "news": {
   "items": [
    {
+    "id": "107674",
+    "title": "December Producer's Letter Broadcast Confirmed!",
+    "url": "https://dokkan.fyi/news/107674",
+    "image": "",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 24, 2026, 11:00 AM GMT+0",
+    "iso": "2026-12-24T11:00:00.000Z"
+   },
+   {
     "id": "107675",
     "title": "Apology Regarding the Winner Notification for \"DOKKAN FAN MEETUP in NEW YORK\"",
     "url": "https://dokkan.fyi/news/107675",
@@ -5232,24 +5244,13 @@
     ],
     "date": "Dec 16, 2026, 3:00 AM GMT+0",
     "iso": "2026-12-16T03:00:00.000Z"
-   },
-   {
-    "id": "107557",
-    "title": "The 110th Virtual Dokkan Ultimate Clash Ver. 3.0!",
-    "url": "https://dokkan.fyi/news/107557",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_dairansen_111_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 15, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-15T08:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-24T10:19:06.722Z"
+  "updated": "2026-12-24T17:01:48.056Z"
  },
- "generated": "2026-12-24T10:19:06.724Z",
+ "generated": "2026-12-24T17:01:48.058Z",
  "summons": {
   "items": [
    {
