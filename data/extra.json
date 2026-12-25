@@ -5106,6 +5106,54 @@
  "news": {
   "items": [
    {
+    "id": "107638",
+    "title": "Regarding the Event Period of Summon Point Ticket Summons",
+    "url": "https://dokkan.fyi/news/107638",
+    "image": "",
+    "tags": [
+     "Other",
+     "Check"
+    ],
+    "date": "Dec 25, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-25T05:00:00.000Z"
+   },
+   {
+    "id": "107587",
+    "title": "New Stage Coming Soon!",
+    "url": "https://dokkan.fyi/news/107587",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_562_2_C2.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 25, 2026, 4:00 AM GMT+0",
+    "iso": "2026-12-25T04:00:00.000Z"
+   },
+   {
+    "id": "107586",
+    "title": "New Stage Coming Soon!",
+    "url": "https://dokkan.fyi/news/107586",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_555_2_C2.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 25, 2026, 4:00 AM GMT+0",
+    "iso": "2026-12-25T04:00:00.000Z"
+   },
+   {
+    "id": "107585",
+    "title": "Information on Upcoming Content!",
+    "url": "https://dokkan.fyi/news/107585",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_notice_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 25, 2026, 3:30 AM GMT+0",
+    "iso": "2026-12-25T03:30:00.000Z"
+   },
+   {
     "id": "107674",
     "title": "December Producer's Letter Broadcast Confirmed!",
     "url": "https://dokkan.fyi/news/107674",
@@ -5196,61 +5244,13 @@
     ],
     "date": "Dec 22, 2026, 5:00 AM GMT+0",
     "iso": "2026-12-22T05:00:00.000Z"
-   },
-   {
-    "id": "107615",
-    "title": "Regarding the Lineup of the Select Characters Dokkan Festival",
-    "url": "https://dokkan.fyi/news/107615",
-    "image": "",
-    "tags": [
-     "Other",
-     "Check"
-    ],
-    "date": "Dec 21, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-21T08:00:00.000Z"
-   },
-   {
-    "id": "107563",
-    "title": "12th Anniv. Is Approaching! Coin Collecting Campaign!",
-    "url": "https://dokkan.fyi/news/107563",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_12th_precoin_get_mission_small_2.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 21, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-21T08:00:00.000Z"
-   },
-   {
-    "id": "107562",
-    "title": "Information on Upcoming Content!",
-    "url": "https://dokkan.fyi/news/107562",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_notice_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 20, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-20T08:00:00.000Z"
-   },
-   {
-    "id": "107613",
-    "title": "Applications for the DOKKAN FAN MEETUP in New York are now open!",
-    "url": "https://dokkan.fyi/news/107613",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/DBDB_bnr_NY_Livestream_550x160.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 16, 2026, 3:00 AM GMT+0",
-    "iso": "2026-12-16T03:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-24T17:01:48.056Z"
+  "updated": "2026-12-25T10:27:57.068Z"
  },
- "generated": "2026-12-24T20:10:22.039Z",
+ "generated": "2026-12-25T10:27:57.070Z",
  "summons": {
   "items": [
    {
