@@ -309,11 +309,18 @@
       "trend": "up"
      },
      {
+      "id": "1034961",
+      "cardId": "1034960",
+      "title": "Ambition-Driven Super Power",
+      "name": "Gohan (Youth)",
+      "trend": "same"
+     },
+     {
       "id": "1024351",
       "cardId": "1024350",
       "title": "Universe-Shaking Strike",
       "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
-      "trend": "up"
+      "trend": "same"
      },
      {
       "id": "1024891",
@@ -321,13 +328,6 @@
       "title": "Full-Power Final Showdown",
       "name": "Super Saiyan Goku & Super Saiyan Vegeta",
       "trend": "up"
-     },
-     {
-      "id": "1032361",
-      "cardId": "1032360",
-      "title": "Cooperation for Justice",
-      "name": "Ultimate Gohan + Gamma 1",
-      "trend": "down"
      }
     ]
    },
@@ -336,18 +336,18 @@
     "ranks": "43-54",
     "units": [
      {
+      "id": "1032361",
+      "cardId": "1032360",
+      "title": "Cooperation for Justice",
+      "name": "Ultimate Gohan + Gamma 1",
+      "trend": "down"
+     },
+     {
       "id": "1025771",
       "cardId": "1025770",
       "title": "Miracle-Making Final Showdown",
       "name": "Goku (GT) & Super Saiyan 4 Vegeta",
       "trend": "down"
-     },
-     {
-      "id": "1034961",
-      "cardId": "1034960",
-      "title": "Ambition-Driven Super Power",
-      "name": "Gohan (Youth)",
-      "trend": "same"
      },
      {
       "id": "1010901",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-27T17:10:28.313Z"
+  "updated": "2026-12-27T18:34:42.868Z"
  },
  "events": {
   "items": [
@@ -5250,7 +5250,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-25T10:27:57.068Z"
  },
- "generated": "2026-12-27T17:10:28.972Z",
+ "generated": "2026-12-27T18:34:43.863Z",
  "summons": {
   "items": [
    {
