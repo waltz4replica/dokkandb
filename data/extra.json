@@ -572,11 +572,18 @@
       "trend": "down"
      },
      {
+      "id": "1034991",
+      "cardId": "1034990",
+      "title": "Evil Thrust",
+      "name": "Full Power Boujack",
+      "trend": "same"
+     },
+     {
       "id": "1022701",
       "cardId": "1022700",
       "title": "Wicked Life Form's Superiority Complex",
       "name": "Cell (2nd Form)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1030481",
@@ -591,13 +598,6 @@
       "title": "Exceptional Wisdom",
       "name": "Piccolo",
       "trend": "down"
-     },
-     {
-      "id": "1034241",
-      "cardId": "1034240",
-      "title": "Solitary Duty",
-      "name": "Piccolo (Red Ribbon Army)",
-      "trend": "up"
      }
     ]
    },
@@ -606,11 +606,11 @@
     "ranks": "79-90",
     "units": [
      {
-      "id": "1034991",
-      "cardId": "1034990",
-      "title": "Evil Thrust",
-      "name": "Full Power Boujack",
-      "trend": "same"
+      "id": "1034241",
+      "cardId": "1034240",
+      "title": "Solitary Duty",
+      "name": "Piccolo (Red Ribbon Army)",
+      "trend": "up"
      },
      {
       "id": "1022381",
@@ -662,18 +662,18 @@
       "trend": "down"
      },
      {
-      "id": "1027821",
-      "cardId": "1027820",
-      "title": "Long-Standing Mission",
-      "name": "Tapion",
-      "trend": "up"
-     },
-     {
       "id": "1023981",
       "cardId": "1023980",
       "title": "Brief Paternal Moment",
       "name": "Majin Vegeta",
       "trend": "down"
+     },
+     {
+      "id": "1027821",
+      "cardId": "1027820",
+      "title": "Long-Standing Mission",
+      "name": "Tapion",
+      "trend": "up"
      },
      {
       "id": "1033731",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-27T18:34:42.868Z"
+  "updated": "2026-12-27T20:10:22.070Z"
  },
  "events": {
   "items": [
@@ -5250,7 +5250,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-25T10:27:57.068Z"
  },
- "generated": "2026-12-27T18:34:43.863Z",
+ "generated": "2026-12-27T20:10:22.838Z",
  "summons": {
   "items": [
    {
