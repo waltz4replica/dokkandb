@@ -343,18 +343,18 @@
       "trend": "down"
      },
      {
-      "id": "1010901",
-      "cardId": "1010900",
-      "title": "Extraordinary Friendship",
-      "name": "Hercule",
-      "trend": "same"
-     },
-     {
       "id": "1034961",
       "cardId": "1034960",
       "title": "Ambition-Driven Super Power",
       "name": "Gohan (Youth)",
       "trend": "same"
+     },
+     {
+      "id": "1010901",
+      "cardId": "1010900",
+      "title": "Extraordinary Friendship",
+      "name": "Hercule",
+      "trend": "down"
      },
      {
       "id": "1034431",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-27T16:31:06.355Z"
+  "updated": "2026-12-27T17:10:28.313Z"
  },
  "events": {
   "items": [
@@ -5250,7 +5250,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-25T10:27:57.068Z"
  },
- "generated": "2026-12-27T16:31:07.091Z",
+ "generated": "2026-12-27T17:10:28.972Z",
  "summons": {
   "items": [
    {
