@@ -288,6 +288,13 @@
       "trend": "down"
      },
      {
+      "id": "1034961",
+      "cardId": "1034960",
+      "title": "Ambition-Driven Super Power",
+      "name": "Gohan (Youth)",
+      "trend": "same"
+     },
+     {
       "id": "1034381",
       "cardId": "1034380",
       "title": "Cataclysmic Calamity",
@@ -306,13 +313,6 @@
       "cardId": "1028060",
       "title": "All-Out Ultimate Battle",
       "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
-      "trend": "up"
-     },
-     {
-      "id": "1034961",
-      "cardId": "1034960",
-      "title": "Ambition-Driven Super Power",
-      "name": "Gohan (Youth)",
       "trend": "same"
      },
      {
@@ -530,6 +530,13 @@
       "trend": "down"
      },
      {
+      "id": "1034991",
+      "cardId": "1034990",
+      "title": "Evil Thrust",
+      "name": "Full Power Boujack",
+      "trend": "same"
+     },
+     {
       "id": "1030341",
       "cardId": "1030340",
       "title": "Ultimate Saiyan Power Roar",
@@ -555,7 +562,7 @@
       "cardId": "1033760",
       "title": "Breakthrough Amidst Adversity",
       "name": "Piccolo",
-      "trend": "up"
+      "trend": "same"
      },
      {
       "id": "1031431",
@@ -570,13 +577,6 @@
       "title": "Determined to Fight",
       "name": "Goku (Kaioken)",
       "trend": "down"
-     },
-     {
-      "id": "1034991",
-      "cardId": "1034990",
-      "title": "Evil Thrust",
-      "name": "Full Power Boujack",
-      "trend": "same"
      },
      {
       "id": "1022701",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-27T20:10:22.070Z"
+  "updated": "2026-12-27T23:10:21.786Z"
  },
  "events": {
   "items": [
@@ -5250,7 +5250,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-25T10:27:57.068Z"
  },
- "generated": "2026-12-27T20:10:22.838Z",
+ "generated": "2026-12-27T23:10:22.518Z",
  "summons": {
   "items": [
    {
