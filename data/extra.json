@@ -150,18 +150,18 @@
       "trend": "down"
      },
      {
+      "id": "1031391",
+      "cardId": "1031390",
+      "title": "Furious Final Battle in the Future",
+      "name": "Super Saiyan God SS Goku + Super Saiyan God SS Vegeta",
+      "trend": "up"
+     },
+     {
       "id": "1024931",
       "cardId": "1024930",
       "title": "Infinite Terror",
       "name": "Metal Cooler",
       "trend": "down"
-     },
-     {
-      "id": "1031391",
-      "cardId": "1031390",
-      "title": "Furious Final Battle in the Future",
-      "name": "Super Saiyan God SS Goku + Super Saiyan God SS Vegeta",
-      "trend": "same"
      }
     ]
    },
@@ -274,6 +274,13 @@
       "trend": "down"
      },
      {
+      "id": "1034961",
+      "cardId": "1034960",
+      "title": "Ambition-Driven Super Power",
+      "name": "Gohan (Youth)",
+      "trend": "same"
+     },
+     {
       "id": "1027621",
       "cardId": "1027620",
       "title": "Exploding Fist",
@@ -288,18 +295,11 @@
       "trend": "down"
      },
      {
-      "id": "1034961",
-      "cardId": "1034960",
-      "title": "Ambition-Driven Super Power",
-      "name": "Gohan (Youth)",
-      "trend": "same"
-     },
-     {
-      "id": "1034381",
-      "cardId": "1034380",
-      "title": "Cataclysmic Calamity",
-      "name": "Cell Max",
-      "trend": "down"
+      "id": "1028061",
+      "cardId": "1028060",
+      "title": "All-Out Ultimate Battle",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
+      "trend": "up"
      },
      {
       "id": "1026251",
@@ -309,11 +309,11 @@
       "trend": "down"
      },
      {
-      "id": "1028061",
-      "cardId": "1028060",
-      "title": "All-Out Ultimate Battle",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta & Super Saiyan Trunks (Teen)",
-      "trend": "same"
+      "id": "1034381",
+      "cardId": "1034380",
+      "title": "Cataclysmic Calamity",
+      "name": "Cell Max",
+      "trend": "down"
      },
      {
       "id": "1024351",
@@ -475,6 +475,13 @@
       "trend": "down"
      },
      {
+      "id": "1034991",
+      "cardId": "1034990",
+      "title": "Evil Thrust",
+      "name": "Full Power Boujack",
+      "trend": "same"
+     },
+     {
       "id": "1034001",
       "cardId": "1034000",
       "title": "Devastating Strike to Hell",
@@ -496,13 +503,6 @@
       "trend": "down"
      },
      {
-      "id": "1031591",
-      "cardId": "1031590",
-      "title": "Spirited New Generation",
-      "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
-      "trend": "down"
-     },
-     {
       "id": "1032581",
       "cardId": "1032580",
       "title": "Earth-Shattering Climax",
@@ -515,6 +515,13 @@
     "tier": "B",
     "ranks": "67-78",
     "units": [
+     {
+      "id": "1031591",
+      "cardId": "1031590",
+      "title": "Spirited New Generation",
+      "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
+      "trend": "down"
+     },
      {
       "id": "1034861",
       "cardId": "1034860",
@@ -530,24 +537,17 @@
       "trend": "down"
      },
      {
-      "id": "1034991",
-      "cardId": "1034990",
-      "title": "Evil Thrust",
-      "name": "Full Power Boujack",
-      "trend": "same"
+      "id": "1021721",
+      "cardId": "1021720",
+      "title": "Counterattack of Light",
+      "name": "Super Saiyan Trunks (Teen)",
+      "trend": "down"
      },
      {
       "id": "1030341",
       "cardId": "1030340",
       "title": "Ultimate Saiyan Power Roar",
       "name": "Super Saiyan 3 Goku (GT) (Golden Giant Ape)",
-      "trend": "down"
-     },
-     {
-      "id": "1021721",
-      "cardId": "1021720",
-      "title": "Counterattack of Light",
-      "name": "Super Saiyan Trunks (Teen)",
       "trend": "down"
      },
      {
@@ -641,6 +641,13 @@
       "trend": "down"
      },
      {
+      "id": "1034731",
+      "cardId": "1034730",
+      "title": "Magnificent Act of Justice",
+      "name": "Great Saiyaman 2",
+      "trend": "down"
+     },
+     {
       "id": "1032711",
       "cardId": "1032710",
       "title": "Luud Cult's God of Destruction",
@@ -655,11 +662,11 @@
       "trend": "down"
      },
      {
-      "id": "1034731",
-      "cardId": "1034730",
-      "title": "Magnificent Act of Justice",
-      "name": "Great Saiyaman 2",
-      "trend": "down"
+      "id": "1027821",
+      "cardId": "1027820",
+      "title": "Long-Standing Mission",
+      "name": "Tapion",
+      "trend": "up"
      },
      {
       "id": "1023981",
@@ -667,13 +674,6 @@
       "title": "Brief Paternal Moment",
       "name": "Majin Vegeta",
       "trend": "down"
-     },
-     {
-      "id": "1027821",
-      "cardId": "1027820",
-      "title": "Long-Standing Mission",
-      "name": "Tapion",
-      "trend": "up"
      },
      {
       "id": "1033731",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-27T23:10:21.786Z"
+  "updated": "2026-12-28T02:10:22.324Z"
  },
  "events": {
   "items": [
@@ -5248,7 +5248,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-28T01:04:56.750Z"
  },
- "generated": "2026-12-28T01:04:56.752Z",
+ "generated": "2026-12-28T02:10:23.032Z",
  "summons": {
   "items": [
    {
