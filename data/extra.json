@@ -5106,6 +5106,30 @@
  "news": {
   "items": [
    {
+    "id": "107570",
+    "title": "12th Anniv. Is Approaching! Coin Collecting Campaign!",
+    "url": "https://dokkan.fyi/news/107570",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_12th_precoin_get_mission_small_3.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 28, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-28T08:00:00.000Z"
+   },
+   {
+    "id": "104389",
+    "title": "\"Mysterious Ritual\" Summon Is Now On!",
+    "url": "https://dokkan.fyi/news/104389",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_gasha_11128_small.png",
+    "tags": [
+     "Campaign",
+     "Summon"
+    ],
+    "date": "Dec 28, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-28T05:00:00.000Z"
+   },
+   {
     "id": "107616",
     "title": "200 Hours Only! Happy New Year 2027 Celebration Offer!",
     "url": "https://dokkan.fyi/news/107616",
@@ -5220,35 +5244,13 @@
     ],
     "date": "Dec 28, 2026, 1:00 AM GMT+0",
     "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "107239",
-    "title": "Dokkan Frontier \"Androids/Cell Saga\"!",
-    "url": "https://dokkan.fyi/news/107239",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_dokkan-frontier_2002_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "106853",
-    "title": "Seriously Serious! All-Out Battles 2!",
-    "url": "https://dokkan.fyi/news/106853",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1751_small_20260302042143.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-28T01:04:56.750Z"
+  "updated": "2026-12-28T11:26:02.655Z"
  },
- "generated": "2026-12-28T02:10:23.032Z",
+ "generated": "2026-12-28T11:26:02.658Z",
  "summons": {
   "items": [
    {
