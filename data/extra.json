@@ -233,11 +233,11 @@
       "trend": "down"
      },
      {
-      "id": "1031471",
-      "cardId": "1031470",
-      "title": "Fighter of Ultimate Radiance",
-      "name": "Super Saiyan 4 Gogeta",
-      "trend": "up"
+      "id": "1034961",
+      "cardId": "1034960",
+      "title": "Ambition-Driven Super Power",
+      "name": "Gohan (Youth)",
+      "trend": "same"
      }
     ]
    },
@@ -245,6 +245,13 @@
     "tier": "A",
     "ranks": "31-42",
     "units": [
+     {
+      "id": "1031471",
+      "cardId": "1031470",
+      "title": "Fighter of Ultimate Radiance",
+      "name": "Super Saiyan 4 Gogeta",
+      "trend": "same"
+     },
      {
       "id": "1026161",
       "cardId": "1026160",
@@ -257,14 +264,14 @@
       "cardId": "1024830",
       "title": "Planet-Crushing Blow",
       "name": "Cooler (Final Form)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1034091",
       "cardId": "1034090",
       "title": "Opportunity to Rebuild",
       "name": "Super Saiyan Trunks (Future)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1034221",
@@ -272,13 +279,6 @@
       "title": "Overwhelming Force of Destruction",
       "name": "Beerus",
       "trend": "down"
-     },
-     {
-      "id": "1034961",
-      "cardId": "1034960",
-      "title": "Ambition-Driven Super Power",
-      "name": "Gohan (Youth)",
-      "trend": "same"
      },
      {
       "id": "1027621",
@@ -336,6 +336,13 @@
     "ranks": "43-54",
     "units": [
      {
+      "id": "1034991",
+      "cardId": "1034990",
+      "title": "Evil Thrust",
+      "name": "Full Power Boujack",
+      "trend": "same"
+     },
+     {
       "id": "1032361",
       "cardId": "1032360",
       "title": "Cooperation for Justice",
@@ -375,14 +382,7 @@
       "cardId": "1031500",
       "title": "World Shrouded in Evil Power",
       "name": "Omega Shenron",
-      "trend": "same"
-     },
-     {
-      "id": "1025091",
-      "cardId": "1025090",
-      "title": "Battle Against the Fate of Annihilation",
-      "name": "Bardock",
-      "trend": "up"
+      "trend": "down"
      },
      {
       "id": "1009381",
@@ -392,6 +392,13 @@
       "trend": "down"
      },
      {
+      "id": "1025091",
+      "cardId": "1025090",
+      "title": "Battle Against the Fate of Annihilation",
+      "name": "Bardock",
+      "trend": "up"
+     },
+     {
       "id": "1031721",
       "cardId": "1031720",
       "title": "Stirred Battle Instincts",
@@ -399,24 +406,17 @@
       "trend": "down"
      },
      {
-      "id": "1020311",
-      "cardId": "1020310",
-      "title": "True Ultra Instinct",
-      "name": "Goku (Ultra Instinct)",
-      "trend": "up"
+      "id": "1027601",
+      "cardId": "1027600",
+      "title": "Unity Forged in Another World",
+      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
+      "trend": "down"
      },
      {
       "id": "1020531",
       "cardId": "1020530",
       "title": "Power Taken From Others",
       "name": "Majin Buu (Piccolo)",
-      "trend": "same"
-     },
-     {
-      "id": "1027601",
-      "cardId": "1027600",
-      "title": "Unity Forged in Another World",
-      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
       "trend": "down"
      }
     ]
@@ -447,6 +447,13 @@
       "trend": "up"
      },
      {
+      "id": "1020311",
+      "cardId": "1020310",
+      "title": "True Ultra Instinct",
+      "name": "Goku (Ultra Instinct)",
+      "trend": "up"
+     },
+     {
       "id": "1028161",
       "cardId": "1028160",
       "title": "Terrifying Phantom Majin",
@@ -465,7 +472,7 @@
       "cardId": "1030430",
       "title": "Incomparable Radiance",
       "name": "Super Saiyan Goku + Super Saiyan Vegeta (Angel)",
-      "trend": "up"
+      "trend": "same"
      },
      {
       "id": "1025561",
@@ -473,13 +480,6 @@
       "title": "Awakened Super Hero",
       "name": "Ultimate Gohan",
       "trend": "down"
-     },
-     {
-      "id": "1034991",
-      "cardId": "1034990",
-      "title": "Evil Thrust",
-      "name": "Full Power Boujack",
-      "trend": "same"
      },
      {
       "id": "1034001",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-28T02:10:22.324Z"
+  "updated": "2026-12-28T13:13:39.298Z"
  },
  "events": {
   "items": [
@@ -5250,7 +5250,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-28T11:26:02.655Z"
  },
- "generated": "2026-12-28T11:26:02.658Z",
+ "generated": "2026-12-28T13:13:39.896Z",
  "summons": {
   "items": [
    {
