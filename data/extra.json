@@ -5106,6 +5106,17 @@
  "news": {
   "items": [
    {
+    "id": "107609",
+    "title": "Clash Between Wisdom and Power!",
+    "url": "https://dokkan.fyi/news/107609",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_236_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 29, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-29T08:00:00.000Z"
+   },
+   {
     "id": "107570",
     "title": "12th Anniv. Is Approaching! Coin Collecting Campaign!",
     "url": "https://dokkan.fyi/news/107570",
@@ -5137,17 +5148,6 @@
     "tags": [
      "Campaign",
      "News"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "107609",
-    "title": "Clash Between Wisdom and Power!",
-    "url": "https://dokkan.fyi/news/107609",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_236_small.png",
-    "tags": [
-     "Event"
     ],
     "date": "Dec 28, 2026, 1:00 AM GMT+0",
     "iso": "2026-12-28T01:00:00.000Z"
@@ -5248,9 +5248,9 @@
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-28T11:26:02.655Z"
+  "updated": "2026-12-29T17:15:34.690Z"
  },
- "generated": "2026-12-28T13:13:39.896Z",
+ "generated": "2026-12-29T17:15:34.691Z",
  "summons": {
   "items": [
    {
