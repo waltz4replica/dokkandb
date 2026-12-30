@@ -58,6 +58,9 @@ function byRelease(a, b) {
   return (b.released || '9999').localeCompare(a.released || '9999') || b.page.localeCompare(a.page);
 }
 
+// "1 carta" / "2 cartas": number and word, singular or plural.
+const pl = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
 let toastTimer;
 function toast(msg) {
   let el = $('.toast');
@@ -495,7 +498,7 @@ views.cards = (params) => {
           : filters.wish && !wished.size
             ? 'Tu lista de deseos está vacía.<br>Entra en una carta y pulsa <b>♡ La quiero</b>.'
             : 'No hay cartas con esos filtros.'}</div>`;
-        $('#count', el).textContent = searchWasFuzzy ? `${list.length} parecidas a «${filters.q.trim()}»` : `${list.length} cartas`;
+        $('#count', el).textContent = searchWasFuzzy ? `${pl(list.length, 'parecida')} a «${filters.q.trim()}»` : pl(list.length, 'carta');
         paintRecent();
         renderMore(keep ? Math.max(60, listShown) : 60);
         if (!keep) saveFilters();
@@ -978,7 +981,7 @@ function bannerGroups(g, cardTile) {
   return block('main', '★ Principales', 'Las cartas protagonistas del banner.', g.main)
     + block('feat', 'Featured', 'SSR con probabilidad aumentada.', g.featured)
     + block('sec', 'Secundarios', 'SR y R con probabilidad aumentada: se usan para despertar o como relleno.', g.secondary)
-    + (g.unfeatured ? `<p class="muted small">Además pueden salir otras ${g.unfeatured} cartas con la probabilidad normal.</p>` : '');
+    + (g.unfeatured ? `<p class="muted small">Además ${g.unfeatured === 1 ? 'puede salir otra carta' : `pueden salir otras ${g.unfeatured} cartas`} con la probabilidad normal.</p>` : '');
 }
 
 views.banner = (params, id) => {
@@ -1134,7 +1137,7 @@ views.event = (params, id) => {
     mount(el) {
       mountMissionButtons(el);
       withEvent(el, id, (ev) => {
-        if (!item) $('#title').textContent = ev.title;
+        if (!item) setTitle(ev.title);
         // Only the Super 2+ stages (and only those difficulties).
         const stages = EV.hardStages(ev);
         const hidden = ev.stages.length - stages.length;
@@ -1217,7 +1220,7 @@ views.stage = (params, arg) => {
         const stage = EV.hardStages(ev).find((s) => ev.stages.some((o) => o.stage === s.stage && o.diffs.some((d) => d.id === diffId)));
         if (!stage) return '<div class="empty">Esta fase no tiene dificultad Super 2 o más, o ya no está en el evento.</div>';
         const d = stage.diffs.find((x) => x.id === diffId) || stage.diffs[stage.diffs.length - 1];
-        $('#title').textContent = `${stageLabel(stage)} · ${stage.name}`;
+        setTitle(`${stageLabel(stage)} · ${stage.name}`);
         const missions = missionsOf(ev, EV.stageNo(stage.stage));
         const battles = d.battles || [];
         // Few battles: show them one by one. Survival stages (dozens of battles): each enemy once, with ×N.
@@ -1445,7 +1448,7 @@ views.team = (params, which) => {
         <i class="${lv?.covered ? 'b-ok' : 'b-no'}">L ${lv?.covered ? lv.pct + '%' : '—'}</i>
         <i class="${fv?.covered ? 'b-ok' : 'b-no'}">A ${fv?.covered ? fv.pct + '%' : '—'}</i>
       </span>
-      <span class="fbadges">${hasFx ? `<i class="b-atk">ATK ${v.atk}%</i><i class="b-def">DEF ${v.def}%</i><i class="b-ki">Ki +${v.ki}</i>` : `<i class="b-lk">${v.names.length} links</i>`}</span>
+      <span class="fbadges">${hasFx ? `<i class="b-atk">ATK ${v.atk}%</i><i class="b-def">DEF ${v.def}%</i><i class="b-ki">Ki +${v.ki}</i>` : `<i class="b-lk">${pl(v.names.length, 'link')}</i>`}</span>
     </button>`;
   };
 
@@ -1488,7 +1491,7 @@ views.team = (params, which) => {
       return `<span class="rc"><img alt="" src="${esc(cardImg(u))}">${hasFx ? `<i class="b-atk">ATK ${t.atk}%</i><i class="b-def">DEF ${t.def}%</i><i class="b-ki">Ki +${t.ki}</i>` : `<i class="b-lk">${(c.active.get(u) || []).length}</i>`}</span>`;
     };
     const [a, m, b] = c.line;
-    return `<div class="box rot"><div class="rot-head"><b>Rotación ${c.rotation} · Floater ${c.floater}</b><span class="ok">${c.total} links</span></div>
+    return `<div class="box rot"><div class="rot-head"><b>Rotación ${c.rotation} · Floater ${c.floater}</b><span class="ok">${pl(c.total, 'link')}</span></div>
       <div class="rot-line">${unitBox(a)}${chip(a, m)}${unitBox(m)}${chip(m, b)}${unitBox(b)}</div></div>`;
   }).join('');
 
@@ -1524,7 +1527,7 @@ views.team = (params, which) => {
       <button class="reco-card" data-add="${esc(r.card.page)}"><img alt="" src="${esc(cardImg(r.card))}">
         <b>${esc(r.card.name)}</b>
         <span class="ok">+${r.lead?.covered ? r.lead.pct : r.friend?.pct || 0}%</span>
-        <span class="muted">${r.links} links${r.helps ? ' · ✓ pasiva' : ''}</span></button>`).join('')}</div>` : '';
+        <span class="muted">${pl(r.links, 'link')}${r.helps ? ' · ✓ pasiva' : ''}</span></button>`).join('')}</div>` : '';
   }
 
   return {
@@ -1657,7 +1660,7 @@ views.team = (params, which) => {
         snapshot();
         const [before, after] = optimize();
         if (after <= before) editing.history.pop(); // nothing changed: nothing to undo
-        toast(after > before ? `Formación mejorada: ${before} → ${after} links` : 'La formación ya era la mejor');
+        toast(after > before ? `Formación mejorada: ${before} → ${pl(after, 'link')}` : 'La formación ya era la mejor');
         route();
       });
       $('#rand', el).addEventListener('click', () => {
@@ -1739,7 +1742,7 @@ views['team-pick'] = (params, slotStr) => {
           <span class="info"><b>${esc(c.name)}</b><span class="muted small">${esc(c.title)}</span>
           <span class="small">${c.rarity} ${c.cls} ${c.type}
             ${l ? (l.covered ? ` · <span class="ok">Líder +${l.pct}%</span>` : ' · <span class="no">fuera del líder</span>') : ''}
-            ${others.some(Boolean) ? ` · ${links} links` : ''}
+            ${others.some(Boolean) ? ` · ${pl(links, 'link')}` : ''}
             ${lead ? ` · <span class="ok">Líder ${lead.pct}%</span>` : ''}${isOwned(c) ? ' · <span class="own">★ tuya</span>' : ''}</span></span></button>`;
       };
       const more = () => { box.insertAdjacentHTML('beforeend', list.slice(shown, shown + 40).map(rowHtml).join('')); shown += 40; };
@@ -1758,7 +1761,7 @@ views['team-pick'] = (params, slotStr) => {
             (lc && T.coverage(leader, c, lc).covered) || (fc && T.coverage(friend, c, fc).covered)));
         if (isLeaderSlot) list.sort((a, b) => leaderStrength(b) - leaderStrength(a) || byRelease(a, b));
         else { const s = new Map(list.map((c) => [c.page, score(c)])); list.sort((a, b) => s.get(b.page) - s.get(a.page) || byRelease(a, b)); }
-        $('#pcount', el).textContent = `${list.length} cartas${isLeaderSlot ? ' · ordenadas por fuerza del líder' : hasLeader ? ' · las que más links comparten con tu equipo, primero' : ''}`;
+        $('#pcount', el).textContent = `${pl(list.length, 'carta')}${isLeaderSlot ? ' · ordenadas por fuerza del líder' : hasLeader ? ' · las que más links comparten con tu equipo, primero' : ''}`;
         shown = 0; box.innerHTML = ''; more();
       };
       let t;
@@ -1845,7 +1848,7 @@ views.settings = () => ({
         const data = JSON.parse(text);
         if (data.app !== 'DokkanDB' || !Array.isArray(data.owned) || !Array.isArray(data.teams)) throw new Error('formato');
         const wish = Array.isArray(data.wish) ? data.wish : [];
-        if (!confirm(`La copia tiene ${data.owned.length} cartas tuyas, ${wish.length} deseadas y ${data.teams.length} equipos. Se añadirán a los que ya tienes. ¿Seguir?`)) return;
+        if (!confirm(`La copia tiene ${pl(data.owned.length, 'carta tuya', 'cartas tuyas')}, ${pl(wish.length, 'deseada')} y ${pl(data.teams.length, 'equipo')}. Se añadirán a los que ya tienes. ¿Seguir?`)) return;
         data.owned.forEach((p) => setOwned(String(p), true));
         wish.forEach((p) => { if (!owned.has(String(p))) setWished(String(p), true); });
         const have = new Set(T.loadTeams().map((t) => t.id));
@@ -1914,6 +1917,8 @@ function route() {
   paintCompareBar();
 }
 let shownHash = null;
+// A screen that learns its name later (after loading an event) updates the header and the tab title.
+function setTitle(text) { $('#title').textContent = text; document.title = `${text} · DokkanDB`; }
 function safeDecode(s) { try { return decodeURIComponent(s); } catch { return s; } }
 const errorView = () => ({ title: 'Error', back: true,
   html: '<div class="empty"><span class="empty-ic">⚠</span>Esta pantalla no se ha podido mostrar.<br><br><a class="btn" href="#/">Volver al inicio</a></div>' });

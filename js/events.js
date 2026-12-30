@@ -6,7 +6,6 @@
 // Type cycle: each type deals more damage to the next one and takes less from it.
 const BEATS = { AGL: 'STR', STR: 'PHY', PHY: 'INT', INT: 'TEQ', TEQ: 'AGL' };
 const BEATEN_BY = Object.fromEntries(Object.entries(BEATS).map(([a, b]) => [b, a]));
-export const TYPE_NAMES = Object.keys(BEATS);
 
 const IMMUNE = {
   'ATK down': ['bajar su ATK', 'enemy-atk'],
@@ -148,7 +147,7 @@ function whereEs(w) {
 const MODS = [
   [/ on (SUPER(?: \d+)?|Z-HARD|HARD|NORMAL|any difficulty)\b/i, (m) => DIFF_ES(m[1])],
   [/ once\b/i, () => ''],
-  [/ with (at least )?(\d+) "([^"]+)" Category characters on your team/i, (m) => ` con ${m[1] ? 'al menos ' : ''}${m[2]} cartas de «${m[3]}»`],
+  [/ with (at least )?(\d+) "([^"]+)" Category characters on your team/i, (m) => ` con ${m[1] ? 'al menos ' : ''}${m[2]} carta${m[2] === '1' ? '' : 's'} de «${m[3]}»`],
   [/ with a team that includes (\d+) "([^"]+)" Category characters of (\d+) Types/i, (m) => ` con ${m[1]} cartas de «${m[2]}» de ${m[3]} tipos distintos`],
   [/ with an? (Super |Extreme )?AGL Type character, an? (?:Super |Extreme )?TEQ Type character, an? (?:Super |Extreme )?INT Type character, an? (?:Super |Extreme )?STR Type character and an? (?:Super |Extreme )?PHY Type character on your team/i,
     (m) => ` con una carta ${m[1] ? `${CLS[m[1].trim()]} ` : ''}de cada tipo (AGL, TEQ, INT, STR y PHY)`],

@@ -1,7 +1,6 @@
 // Team builder logic (no screen code): leader coverage, links, rotations, suggestions.
 // A team is 7 card ids: [leader, unit 2, 3, 4, 5, 6, friend], plus a formation `order` that places
 // them in 2 rotations (2 units each, always together) and 3 floaters (see "formation" below).
-// The older 3-per-turn `rotation()` helpers are kept for reference but the screens use the formation.
 
 import { storageName } from './version.js';
 
@@ -34,7 +33,14 @@ export const leaderText = (card) => plain(card?.leader?.seza || card?.leader?.ez
  * Reads a Leader Skill into clauses: [{ extra, all, categories, types, cls, ki, pct, text }].
  * `extra` clauses ("plus an additional … for characters who also belong to …") stack on top.
  */
+const clauseCache = new WeakMap();
 export function leaderClauses(card) {
+  if (!card) return [];
+  let c = clauseCache.get(card);
+  if (!c) { c = readClauses(card); clauseCache.set(card, c); }
+  return c;
+}
+function readClauses(card) {
   const text = leaderText(card);
   if (!text) return [];
   const parts = [];
@@ -119,56 +125,10 @@ export function sharedLinks(a, b) {
   return a.links.filter((l) => set.has(l));
 }
 
-/**
- * The 7 turns of a full rotation: [{ units: [i, j, k], middle, links }] where `middle` is the
- * position that links best with the other two and `links` how many Link Skills activate.
- */
-export function rotation(team) {
-  const turns = [];
-  for (let t = 0; t < SLOTS; t++) {
-    const idx = [0, 1, 2].map((k) => (3 * t + k) % SLOTS);
-    const units = idx.map((i) => team[i]);
-    let best = { middle: idx[1], links: 0 };
-    for (let m = 0; m < 3; m++) {
-      if (!units[m]) continue;
-      const others = units.filter((_, k) => k !== m);
-      const n = others.reduce((s, o) => s + sharedLinks(units[m], o).length, 0);
-      if (n > best.links) best = { middle: idx[m], links: n };
-    }
-    turns.push({ units: idx, ...best });
-  }
-  return turns;
-}
-
-export const rotationScore = (team) => rotation(team).reduce((n, t) => n + t.links, 0);
-
-/** Reorders units 2-6 (leader and friend stay put) to activate the most Link Skills. */
-export function optimizeOrder(team) {
-  const fixed = [team[0], team[SLOTS - 1]];
-  const middle = team.slice(1, SLOTS - 1);
-  let best = { score: rotationScore(team), order: team };
-  const permute = (arr, k = 0) => {
-    if (k === arr.length) {
-      const order = [fixed[0], ...arr, fixed[1]];
-      const score = rotationScore(order);
-      if (score > best.score) best = { score, order: [...order] };
-      return;
-    }
-    for (let i = k; i < arr.length; i++) {
-      [arr[k], arr[i]] = [arr[i], arr[k]];
-      permute(arr, k + 1);
-      [arr[k], arr[i]] = [arr[i], arr[k]];
-    }
-  };
-  permute([...middle]);
-  return best;
-}
-
 // ---------- formation: 2 rotations of 2 units + 3 floaters ----------
 // As in the game: the two units of a rotation always attack together, and one of the three
 // floaters joins them each turn. `order` maps the 7 positions to team slots (0 = leader, 6 = friend).
 
-export const POSITIONS = ['Rotación 1', 'Rotación 1', 'Rotación 2', 'Rotación 2', 'Floater', 'Floater', 'Floater'];
 export const DEFAULT_ORDER = [0, 1, 2, 3, 4, 5, 6];
 export const arrange = (team, order = DEFAULT_ORDER) => order.map((i) => team[i] || null);
 
@@ -394,16 +354,13 @@ export function nameAllowed(team, slot, card) {
  * Why a card fits the team: { score, lead, friend, links, cats } — used to rank and to explain
  * recommendations ("+220% líder · 9 links · 5 categorías").
  */
-export function fit(team, card) {
-  const leader = team[0], friend = team[SLOTS - 1];
-  const lead = leader ? coverage(leader, card, undefined, team) : null;
-  const fr = friend ? coverage(friend, card, undefined, team) : null;
-  const members = team.filter((m) => m && m.page !== card.page);
+export function fit(team, card, ctx = fitContext(team)) {
+  const { leader, friend, lc, fc, leaderCats, wanted } = ctx;
+  const lead = leader ? coverage(leader, card, lc, team) : null;
+  const fr = friend ? coverage(friend, card, fc, team) : null;
+  const members = ctx.members.filter((m) => m.page !== card.page);
   const links = members.reduce((n, m) => n + sharedLinks(card, m).length, 0);
-  const leaderCats = new Set([...(leader ? leaderClauses(leader) : []), ...(friend ? leaderClauses(friend) : [])].flatMap((c) => c.categories));
   const cats = card.categories.filter((c) => leaderCats.has(c)).length;
-  // Categories the other units' passives ask allies for ("…another "Planet Namek Saga" Category ally").
-  const wanted = new Set(members.flatMap((m) => [...plain(m.passive?.seza || m.passive?.eza || m.passive?.base || '').matchAll(/"([^"]+)"/g)].map((x) => x[1])));
   const helps = card.categories.filter((c) => wanted.has(c)).length;
   let score = links * 10 + cats * 15 + helps * 30 + (card.rarity === 'LR' ? 20 : card.rarity === 'UR' ? 10 : 0) + (card.seza ? 15 : card.eza ? 8 : 0);
   if (lead?.covered) score += 1000 + lead.pct;
@@ -413,27 +370,59 @@ export function fit(team, card) {
   return { score, lead, friend: fr, links, cats, helps };
 }
 
+/** What `fit` needs to know about the team, worked out once for all the candidates. */
+export function fitContext(team) {
+  const leader = team[0], friend = team[SLOTS - 1];
+  const lc = leader ? leaderClauses(leader) : [], fc = friend ? leaderClauses(friend) : [];
+  const members = team.filter(Boolean);
+  // Categories the units' passives ask allies for ("…another "Planet Namek Saga" Category ally").
+  const wanted = new Set(members.flatMap((m) => [...plain(m.passive?.seza || m.passive?.eza || m.passive?.base || '').matchAll(/"([^"]+)"/g)].map((x) => x[1])));
+  return { leader, friend, lc, fc, members, wanted, leaderCats: new Set([...lc, ...fc].flatMap((c) => c.categories)) };
+}
+
 /** Best cards to add next, best first: [{ card, ...fit }]. */
 export function recommend(team, allCards, limit = 8, slot = team.findIndex((c, k) => !c && k > 0 && k < SLOTS - 1)) {
   if (slot < 0) return [];
   const taken = new Set(team.filter(Boolean).map((c) => c.page));
   const hasLeader = !!(team[0] || team[SLOTS - 1]);
   const out = [];
+  const ctx = fitContext(team);
   for (const card of allCards) {
     if (taken.has(card.page) || !nameAllowed(team, slot, card)) continue;
-    const f = fit(team, card);
+    const f = fit(team, card, ctx);
     if (hasLeader && !f.lead?.covered && !f.friend?.covered) continue;
     out.push({ card, ...f });
   }
   return out.sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
+/**
+ * The leader with the biggest boost that doesn't depend on the team and that at least 5 other
+ * characters can use (so a full team can be built); on a tie, the one that covers more, then the newest.
+ */
+export function strongestLeader(allCards) {
+  const atkOf = (card) => Math.max(0, ...leaderClauses(card).filter((c) => !c.extra && !c.needs && (c.categories.length || c.types.length)).map((c) => c.atk));
+  const ranked = allCards.filter((c) => c.rarity !== 'SSR' && isFighter(c)).map((card) => ({ card, atk: atkOf(card) }))
+    .filter((x) => x.atk > 0).sort((a, b) => b.atk - a.atk);
+  let best = null;
+  for (const x of ranked) {
+    if (best && x.atk < best.atk) break;
+    const clauses = leaderClauses(x.card);
+    const names = new Set(allCards.filter((u) => u.name !== x.card.name && isFighter(u) && coverage(x.card, u, clauses).atk >= x.atk).map((u) => u.name));
+    if (names.size < SLOTS - 2) continue;
+    const better = !best || names.size > best.n || (names.size === best.n && (x.card.released || '') > (best.card.released || ''));
+    if (better) best = { ...x, n: names.size };
+  }
+  return best?.card || null;
+}
+
 /** Fills every empty slot (best leader first if missing), then optimises the order. */
 export function autoFill(team, allCards) {
   const t = [...team];
   if (!t[0]) {
-    const best = suggestLeaders(t.slice(1, SLOTS - 1), allCards, 1)[0];
-    if (best) t[0] = best.card;
+    const members = t.slice(1, SLOTS - 1).filter(Boolean);
+    // Empty team: start from the friend if there is one, or else from the strongest leader.
+    t[0] = members.length ? suggestLeaders(members, allCards, 1)[0]?.card || null : t[SLOTS - 1] || strongestLeader(allCards);
   }
   if (!t[SLOTS - 1] && t[0]) t[SLOTS - 1] = t[0];
   for (let k = 1; k < SLOTS - 1; k++) {

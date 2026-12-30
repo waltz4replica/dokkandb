@@ -6,7 +6,6 @@
   "description": "App web instalable (PWA) con la base de datos de Dokkan Battle, con datos de DOKKAN.FYI y DokkanStats.",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "check": "node tests/live-check.mjs",
     "scrape": "node scripts/scrape.mjs"
   }
 }

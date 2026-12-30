@@ -1,7 +1,7 @@
 // Checks the team builder logic against the real card database.
 // Run: node tests/teams-check.mjs
 import { readFile } from 'node:fs/promises';
-import { leaderClauses, coverage, teamMeets, autoFill as fill7, sharedLinks, rotation, optimizeOrder, suggestLeaders, sharedCategories, encodeTeam, decodeTeam } from '../js/teams.js';
+import { leaderClauses, coverage, teamMeets, autoFill as fill7, sharedLinks, optimizeFormation, formationScore, arrange, DEFAULT_ORDER, suggestLeaders, sharedCategories, encodeTeam, decodeTeam } from '../js/teams.js';
 
 const { cards } = JSON.parse(await readFile(new URL('../data/cards.json', import.meta.url), 'utf8'));
 const byId = new Map(cards.map((c) => [c.page, c]));
@@ -30,15 +30,14 @@ console.log(`Leaders not read: ${unread.length}/${cards.filter((c) => c.rarity !
 unread.slice(0, 8).forEach((c) => console.log('   ', c.page, c.leader.base.replace(/<[^>]+>/g, '').slice(0, 120)));
 check('almost all leaders read', unread.length < 40);
 
-// Links, rotation, optimise
+// Links, formation, optimise
 const team = ['1034031', '1034201', '1034071', '1034121', '1034091', '1034761', '1034031'].map((id) => byId.get(id));
 check('shared links', sharedLinks(team[0], team[1]).length > 0);
-const rot = rotation(team);
-check('7 turns', rot.length === 7 && rot[2].units.join() === '6,0,1');
-const opt = optimizeOrder(team);
-console.log('rotation links:', rot.reduce((n, t) => n + t.links, 0), '-> optimised:', opt.score);
-check('optimise never worse', opt.score >= rot.reduce((n, t) => n + t.links, 0));
-check('leader & friend fixed', opt.order[0] === team[0] && opt.order[6] === team[6]);
+const base = formationScore(arrange(team, DEFAULT_ORDER));
+const opt = optimizeFormation(team);
+console.log('formation links:', base, '-> optimised:', opt.score);
+check('optimise never worse', opt.score >= base);
+check('formation keeps all 7', new Set(opt.order).size === 7 && opt.order.every((i) => i >= 0 && i < 7));
 
 const sug = suggestLeaders(team.slice(1, 6), cards, 5);
 console.log('suggested leaders:', sug.map((s) => `${s.card.name} (${s.covered}/5, ${s.pct}%)`).join(' | '));
