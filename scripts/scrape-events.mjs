@@ -8,6 +8,8 @@
 // MAX_PAGES pages (default 80, 1 per ~second); what's left is read in the next runs.
 // Event pages are read again once a week, in case new stages or missions were added.
 //   MAX_PAGES=1000 node scripts/scrape-events.mjs   -> read everything now (~10 min)
+// index.json says, for each event, how many stages it has, how many have boss data and how many
+// are Super 2 or harder ("hard"): the app's guide only shows those.
 
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +18,9 @@ import { parseDokkanStatsEventPage, parseDokkanStatsStage } from './scrapers.mjs
 const DIR = fileURLToPath(new URL('../data/events/', import.meta.url));
 const EXTRA = fileURLToPath(new URL('../data/extra.json', import.meta.url));
 const UA = 'DokkanDB-fan-app/1.0 (+https://github.com/waltz4replica/dokkandb)';
-const MAX_PAGES = Number(process.env.MAX_PAGES) || 80;
+const MAX_PAGES = process.env.MAX_PAGES ? Number(process.env.MAX_PAGES) : 80; // MAX_PAGES=0 only rebuilds index.json
+// Difficulties the app's guide shows: Super 2 and up (same rule as isHard in js/events.js).
+const HARD = /^Super ([2-9]|\d{2,})\b/i;
 const WEEK = 7 * 864e5;
 const GROUPS = new Set(['Challenge']);
 
@@ -78,7 +82,8 @@ for (const e of events) {
   }
   if (JSON.stringify(ev) !== before) { await save(file, ev); changed++; }
   const diffs = ev.stages.flatMap((s) => s.diffs);
-  index[e.id] = { title: e.title, stages: diffs.length, ready: diffs.filter((d) => d.battles?.length).length };
+  index[e.id] = { title: e.title, stages: diffs.length, ready: diffs.filter((d) => d.battles?.length).length,
+    hard: ev.stages.filter((s) => s.diffs.some((d) => HARD.test(d.diff))).length };
 }
 
 // Events that ended: remove their files.
