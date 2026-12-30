@@ -143,8 +143,8 @@ async function syncEventsIndex() {
   store.eventsIndex = index;
 }
 
-/** Whether an event has stage and boss details. */
-export const hasEventDetails = (id) => !!store.eventsIndex?.events?.[id];
+/** Whether an event has a guide: stage details with at least one Super 2+ stage. */
+export const hasEventDetails = (id) => { const x = store.eventsIndex?.events?.[id]; return !!x && (x.hard == null || x.hard > 0); };
 
 const eventCache = new Map();
 /**

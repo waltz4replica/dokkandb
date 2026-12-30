@@ -195,7 +195,7 @@ export function readMission(m) {
     text = mods == null ? null : `Derrota a ${mm[1] ? 'un total de ' : ''}${mm[2]}${mm[3] ? ' o más' : ''} «${mm[4]}»${mm[5] ? ` en la fase ${mm[5]}` : ''}${mods}`;
   } else if ((mm = /^Deal ([\d.]+) million or more damage to an enemy with a single attack((?: on [\w -]+)?)$/i.exec(d))) {
     text = `Haz ${mm[1].replace('.', ',')} millones de daño o más de un solo golpe${modsEs(mm[2]) ?? ''}`;
-  } else if ((mm = /^Complete all the missions related to Stage (\d+)$/i.exec(d))) text = `Completa todas las misiones de la fase ${mm[1]}`;
+  } else if ((mm = /^Complete all the missions related to Stages? (\d+)(?: to (\d+))?$/i.exec(d))) text = `Completa todas las misiones de ${mm[2] ? `las fases ${mm[1]} a ${mm[2]}` : `la fase ${mm[1]}`}`;
   else if ((mm = /^Set the Burst Mode conditions to reach a score of (\d+) or higher and clear (.+)$/i.exec(d))) { const c = clear(mm[2]); text = c && `Elige condiciones del modo Burst que sumen ${mm[1]} puntos o más y supera ${c}`; }
   else if ((mm = /^Select the Burst Mode condition "([^"]+)" and clear (.+)$/i.exec(d))) { const c = clear(mm[2]); text = c && `Elige la condición «${mm[1]}» del modo Burst y supera ${c}`; }
   if (text) {
@@ -348,4 +348,17 @@ export function stageSummary(diff) {
   const n = list.reduce((k, e) => k + e.times, 0);
   return [n > 1 && forms < n ? `${n} rivales` : '', forms > 1 ? `${forms} formas` : '', waves > 1 ? `${waves} oleadas` : '', hits ? `hasta ${hits} ataque${hits > 1 ? 's' : ''}` : '', dr ? `−${dr}% daño` : '']
     .filter(Boolean).join(' · ');
+}
+
+// ---------- which stages the guide shows ----------
+
+/** Super 2, Super 3… (the guide leaves out Normal, Hard, Z-Hard and plain Super). Same rule as HARD in scripts/scrape-events.mjs. */
+export const isHard = (diff) => /^Super ([2-9]|\d{2,})\b/i.test(diff?.diff || '');
+
+/** The event's stages that have a Super 2+ difficulty, keeping only those difficulties, in stage order. */
+export function hardStages(ev) {
+  return (ev?.stages || [])
+    .map((s) => ({ ...s, diffs: s.diffs.filter(isHard) }))
+    .filter((s) => s.diffs.length)
+    .sort((a, b) => stageNo(a.stage) - stageNo(b.stage));
 }

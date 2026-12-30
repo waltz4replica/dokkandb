@@ -30,6 +30,12 @@ check('Cooler: summary', EV.stageSummary(cooler) === '2 formas · hasta 8 ataque
 check('Skill in Spanish', EV.skillEs('Reduces damage received (Damage Reduction 70%)') === 'Recibe un 70% menos de daño');
 check('Behavior in Spanish', EV.behaviorEs('Up to 3 · 50% chance') === 'Hasta 3 · 50% de probabilidad');
 
+// Only Super 2+ in the guide
+check('Super 2 is hard', EV.isHard({ diff: 'Super 2' }) && EV.isHard({ diff: 'Super 3' }));
+check('Super, Z-Hard and Hard are not', !EV.isHard({ diff: 'Super' }) && !EV.isHard({ diff: 'Z-Hard' }) && !EV.isHard({ diff: 'Hard' }));
+const mixed = EV.hardStages({ stages: [{ stage: 'Stage 2', diffs: [{ diff: 'Z-Hard' }, { diff: 'Super 3' }] }, { stage: 'Stage 1', diffs: [{ diff: 'Super' }] }] });
+check('hardStages keeps only Super 2+ stages and difficulties', mixed.length === 1 && mixed[0].diffs.length === 1 && mixed[0].diffs[0].diff === 'Super 3');
+
 // Missions
 const m = (desc) => EV.readMission({ desc });
 check('Mission: category', m('Clear Stage 2 of the Challenge Event "X" once with 6 "Storied Figures" Category characters on your team!  * Friends do not count.').category === 'Storied Figures');

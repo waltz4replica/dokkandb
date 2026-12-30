@@ -1101,9 +1101,11 @@ views.event = (params, id) => {
       mountMissionButtons(el);
       withEvent(el, id, (ev) => {
         if (!item) $('#title').textContent = ev.title;
-        const stages = [...ev.stages].sort((a, b) => EV.stageNo(a.stage) - EV.stageNo(b.stage));
-        const stones = (ev.missions || []).reduce((n, m) => n + m.stones, 0);
+        // Only the Super 2+ stages (and only those difficulties).
+        const stages = EV.hardStages(ev);
+        const hidden = ev.stages.length - stages.length;
         const general = missionsOf(ev, null);
+        const stones = [...general, ...stages.flatMap((s) => missionsOf(ev, EV.stageNo(s.stage)))].reduce((n, m) => n + m.stones, 0);
         const pending = stages.filter((s) => s.diffs.every((d) => !d.battles?.length)).length;
         const row = (s) => {
           const d = s.diffs[s.diffs.length - 1]; // hardest difficulty
@@ -1116,8 +1118,9 @@ views.event = (params, id) => {
             ${st ? `<b class="stones">💎 ${st}</b>` : ''}</a>`;
         };
         return `${ev.image ? `<img alt="" src="${esc(ev.image)}" class="ev-hero">` : ''}
-          <p class="small">${stages.length} fase${stages.length > 1 ? 's' : ''}${stones ? ` · <b class="stones">💎 ${stones}</b> en misiones` : ''}.
+          <p class="small">${stages.length} fase${stages.length !== 1 ? 's' : ''} de dificultad Super 2 o más${stones ? ` · <b class="stones">💎 ${stones}</b> en sus misiones` : ''}.
             Toca una fase para ver cómo es el rival y qué necesitas para ganarle.</p>
+          ${hidden ? `<p class="muted small">No salen las ${hidden} fase${hidden > 1 ? 's' : ''} más fácil${hidden > 1 ? 'es' : ''} (Super, Z-Hard o menos).</p>` : ''}
           ${pending ? `<p class="muted small">De ${pending} fase${pending > 1 ? 's' : ''} no hay datos de los rivales: DokkanStats todavía no los tiene o el PC aún no los ha leído (lee unas pocas cada 3 horas).</p>` : ''}
           ${general.length ? `<h2>Misiones de todo el evento</h2><div class="box">${general.map(missionRow).join('')}</div>` : ''}
           <h2>Fases</h2>
@@ -1176,9 +1179,10 @@ views.stage = (params, arg) => {
     mount(el) {
       mountMissionButtons(el);
       withEvent(el, id, (ev) => {
-        const stage = ev.stages.find((s) => s.diffs.some((d) => d.id === diffId));
-        if (!stage) return '<div class="empty">Esta fase ya no está en el evento.</div>';
-        const d = stage.diffs.find((x) => x.id === diffId);
+        // Only Super 2+ difficulties; a link to an easier one shows the hardest of its stage.
+        const stage = EV.hardStages(ev).find((s) => ev.stages.some((o) => o.stage === s.stage && o.diffs.some((d) => d.id === diffId)));
+        if (!stage) return '<div class="empty">Esta fase no tiene dificultad Super 2 o más, o ya no está en el evento.</div>';
+        const d = stage.diffs.find((x) => x.id === diffId) || stage.diffs[stage.diffs.length - 1];
         $('#title').textContent = `${stageLabel(stage)} · ${stage.name}`;
         const missions = missionsOf(ev, EV.stageNo(stage.stage));
         const battles = d.battles || [];
