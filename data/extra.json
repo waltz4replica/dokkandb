@@ -5106,6 +5106,29 @@
  "news": {
   "items": [
    {
+    "id": "106497",
+    "title": "Today Is Dokkan Special Day!",
+    "url": "https://dokkan.fyi/news/106497",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_plain_camp_-20250515-_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 30, 2026, 12:00 AM GMT+0",
+    "iso": "2026-12-30T00:00:00.000Z"
+   },
+   {
+    "id": "105949",
+    "title": "Ultimate Leveling Up! Chamber of Spirit and Time!",
+    "url": "https://dokkan.fyi/news/105949",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_event_298_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Dec 30, 2026, 12:00 AM GMT+0",
+    "iso": "2026-12-30T00:00:00.000Z"
+   },
+   {
     "id": "107609",
     "title": "Clash Between Wisdom and Power!",
     "url": "https://dokkan.fyi/news/107609",
@@ -5221,36 +5244,13 @@
     ],
     "date": "Dec 28, 2026, 1:00 AM GMT+0",
     "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "107578",
-    "title": "Dokkan Festival Packs Up for Sale!",
-    "url": "https://dokkan.fyi/news/107578",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_spshop_dokkan_fes_pack_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "107391",
-    "title": "Ultimate Red Zone: RE [Dragon Ball Super: Beerus Edition]!",
-    "url": "https://dokkan.fyi/news/107391",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1784_A_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-29T17:15:34.690Z"
+  "updated": "2026-12-30T06:19:30.956Z"
  },
- "generated": "2026-12-29T17:15:34.691Z",
+ "generated": "2026-12-30T06:19:30.958Z",
  "summons": {
   "items": [
    {
