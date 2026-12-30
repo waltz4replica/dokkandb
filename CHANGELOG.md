@@ -9,6 +9,9 @@ Formato: **MAYOR.MENOR.CORRECCIÓN**
 Las actualizaciones automáticas de datos ("Datos actualizados") no cambian la versión: son contenido, no código.
 Las novedades que todavía están en la beta van en [NEXT.md](NEXT.md). Cómo se publica: [RELEASING.md](RELEASING.md).
 
+## 2.13.0 — 2026-12-30
+- **Calendario de grandes campañas**: en Banners → Calendario, las campañas del año (Aniversario, Día de los Saiyan, Día de Goku, Transcendent Dokkan Campaign, Global Dokkan Campaign, Black Friday, Divine Dragon Carnival y Año Nuevo) en una regla de 12 meses: cuáles están en marcha, cuál está anunciada y cuándo toca cada una, con qué suele traer y un consejo de piedras. Las fechas salen de las de 2025 y 2026; cuando los banners o noticias del juego confirman una campaña, se usan sus fechas reales. En Inicio, una tarjeta con la campaña en marcha y la próxima grande.
+
 ## 2.12.0 — 2026-12-30
 - **Marcar varias**: en la lista de Cartas, el botón «☑ Marcar varias» te deja tocar cartas seguidas para ponerles o quitarles la ★ sin entrar en cada una. Arriba ves cuántas llevas y al pulsar «Hecho» te dice cuántas has añadido o quitado.
 - **Nuevo aspecto, con el aire del juego**: cielo azul con rayos de luz, ventanas con borde, botones brillantes que se hunden al tocarlos, títulos inclinados sobre una cinta naranja y cada carta enmarcada en el color de su tipo.
