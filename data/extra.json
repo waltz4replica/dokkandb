@@ -40,18 +40,18 @@
       "trend": "same"
      },
      {
+      "id": "1034151",
+      "cardId": "1034150",
+      "title": "Transcendent Existence",
+      "name": "Buu (Kid)",
+      "trend": "same"
+     },
+     {
       "id": "1034071",
       "cardId": "1034070",
       "title": "Release of Mighty Power",
       "name": "Super Saiyan Gohan (Youth)",
       "trend": "up"
-     },
-     {
-      "id": "1034151",
-      "cardId": "1034150",
-      "title": "Transcendent Existence",
-      "name": "Buu (Kid)",
-      "trend": "down"
      }
     ]
    },
@@ -143,18 +143,18 @@
       "trend": "down"
      },
      {
+      "id": "1034961",
+      "cardId": "1034960",
+      "title": "Ambition-Driven Super Power",
+      "name": "Gohan (Youth)",
+      "trend": "same"
+     },
+     {
       "id": "1034301",
       "cardId": "1034300",
       "title": "Grand Assault Leading Allies",
       "name": "Super Saiyan 3 Goku (Mini) (DAIMA)",
       "trend": "down"
-     },
-     {
-      "id": "1031391",
-      "cardId": "1031390",
-      "title": "Furious Final Battle in the Future",
-      "name": "Super Saiyan God SS Goku + Super Saiyan God SS Vegeta",
-      "trend": "up"
      },
      {
       "id": "1024931",
@@ -177,17 +177,17 @@
       "trend": "up"
      },
      {
+      "id": "1031391",
+      "cardId": "1031390",
+      "title": "Furious Final Battle in the Future",
+      "name": "Super Saiyan God SS Goku + Super Saiyan God SS Vegeta",
+      "trend": "down"
+     },
+     {
       "id": "1024861",
       "cardId": "1024860",
       "title": "Extraordinary Super Warrior",
       "name": "Super Saiyan Goku",
-      "trend": "down"
-     },
-     {
-      "id": "1032121",
-      "cardId": "1032120",
-      "title": "Bonds Leading to the Future",
-      "name": "Super Saiyan Gohan (Future)/ Super Saiyan Trunks (Youth) (Future)",
       "trend": "down"
      },
      {
@@ -198,10 +198,10 @@
       "trend": "down"
      },
      {
-      "id": "1033011",
-      "cardId": "1033010",
-      "title": "Battle to Resurrect the Majin",
-      "name": "Dabura",
+      "id": "1032121",
+      "cardId": "1032120",
+      "title": "Bonds Leading to the Future",
+      "name": "Super Saiyan Gohan (Future)/ Super Saiyan Trunks (Youth) (Future)",
       "trend": "down"
      },
      {
@@ -212,11 +212,18 @@
       "trend": "same"
      },
      {
+      "id": "1033011",
+      "cardId": "1033010",
+      "title": "Battle to Resurrect the Majin",
+      "name": "Dabura",
+      "trend": "down"
+     },
+     {
       "id": "1026431",
       "cardId": "1026430",
       "title": "Destructive Scattershot Strike",
       "name": "Buu (Super)",
-      "trend": "up"
+      "trend": "same"
      },
      {
       "id": "1034341",
@@ -231,13 +238,6 @@
       "title": "Supreme Tree of Might",
       "name": "Turles",
       "trend": "down"
-     },
-     {
-      "id": "1034961",
-      "cardId": "1034960",
-      "title": "Ambition-Driven Super Power",
-      "name": "Gohan (Youth)",
-      "trend": "same"
      }
     ]
    },
@@ -250,6 +250,13 @@
       "cardId": "1031470",
       "title": "Fighter of Ultimate Radiance",
       "name": "Super Saiyan 4 Gogeta",
+      "trend": "same"
+     },
+     {
+      "id": "1034991",
+      "cardId": "1034990",
+      "title": "Evil Thrust",
+      "name": "Full Power Boujack",
       "trend": "same"
      },
      {
@@ -320,14 +327,7 @@
       "cardId": "1024350",
       "title": "Universe-Shaking Strike",
       "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
-      "trend": "same"
-     },
-     {
-      "id": "1024891",
-      "cardId": "1024890",
-      "title": "Full-Power Final Showdown",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
-      "trend": "up"
+      "trend": "down"
      }
     ]
    },
@@ -336,10 +336,10 @@
     "ranks": "43-54",
     "units": [
      {
-      "id": "1034991",
-      "cardId": "1034990",
-      "title": "Evil Thrust",
-      "name": "Full Power Boujack",
+      "id": "1024891",
+      "cardId": "1024890",
+      "title": "Full-Power Final Showdown",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
       "trend": "same"
      },
      {
@@ -392,18 +392,18 @@
       "trend": "down"
      },
      {
-      "id": "1025091",
-      "cardId": "1025090",
-      "title": "Battle Against the Fate of Annihilation",
-      "name": "Bardock",
-      "trend": "up"
-     },
-     {
       "id": "1031721",
       "cardId": "1031720",
       "title": "Stirred Battle Instincts",
       "name": "Golden Frieza + Gogeta",
       "trend": "down"
+     },
+     {
+      "id": "1025091",
+      "cardId": "1025090",
+      "title": "Battle Against the Fate of Annihilation",
+      "name": "Bardock",
+      "trend": "up"
      },
      {
       "id": "1027601",
@@ -413,10 +413,10 @@
       "trend": "down"
      },
      {
-      "id": "1020531",
-      "cardId": "1020530",
-      "title": "Power Taken From Others",
-      "name": "Majin Buu (Piccolo)",
+      "id": "1034411",
+      "cardId": "1034410",
+      "title": "Key Figure of the Demon Realm Journey",
+      "name": "Panzy",
       "trend": "down"
      }
     ]
@@ -426,11 +426,18 @@
     "ranks": "55-66",
     "units": [
      {
-      "id": "1034411",
-      "cardId": "1034410",
-      "title": "Key Figure of the Demon Realm Journey",
-      "name": "Panzy",
+      "id": "1020531",
+      "cardId": "1020530",
+      "title": "Power Taken From Others",
+      "name": "Majin Buu (Piccolo)",
       "trend": "down"
+     },
+     {
+      "id": "1020311",
+      "cardId": "1020310",
+      "title": "True Ultra Instinct",
+      "name": "Goku (Ultra Instinct)",
+      "trend": "up"
      },
      {
       "id": "1034171",
@@ -447,13 +454,6 @@
       "trend": "up"
      },
      {
-      "id": "1020311",
-      "cardId": "1020310",
-      "title": "True Ultra Instinct",
-      "name": "Goku (Ultra Instinct)",
-      "trend": "up"
-     },
-     {
       "id": "1028161",
       "cardId": "1028160",
       "title": "Terrifying Phantom Majin",
@@ -461,11 +461,11 @@
       "trend": "down"
      },
      {
-      "id": "1033551",
-      "cardId": "1033550",
-      "title": "Inconceivable Saiyan Power",
-      "name": "Vegeta + Nappa",
-      "trend": "up"
+      "id": "1025561",
+      "cardId": "1025560",
+      "title": "Awakened Super Hero",
+      "name": "Ultimate Gohan",
+      "trend": "down"
      },
      {
       "id": "1030431",
@@ -475,11 +475,11 @@
       "trend": "same"
      },
      {
-      "id": "1025561",
-      "cardId": "1025560",
-      "title": "Awakened Super Hero",
-      "name": "Ultimate Gohan",
-      "trend": "down"
+      "id": "1033551",
+      "cardId": "1033550",
+      "title": "Inconceivable Saiyan Power",
+      "name": "Vegeta + Nappa",
+      "trend": "up"
      },
      {
       "id": "1034001",
@@ -496,17 +496,17 @@
       "trend": "down"
      },
      {
-      "id": "1034701",
-      "cardId": "1034700",
-      "title": "Force of Diverse Techniques",
-      "name": "Recoome + Guldo",
-      "trend": "down"
-     },
-     {
       "id": "1032581",
       "cardId": "1032580",
       "title": "Earth-Shattering Climax",
       "name": "Super Saiyan 3 Vegeta (DAIMA)",
+      "trend": "down"
+     },
+     {
+      "id": "1031591",
+      "cardId": "1031590",
+      "title": "Spirited New Generation",
+      "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
       "trend": "down"
      }
     ]
@@ -516,17 +516,10 @@
     "ranks": "67-78",
     "units": [
      {
-      "id": "1031591",
-      "cardId": "1031590",
-      "title": "Spirited New Generation",
-      "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
-      "trend": "down"
-     },
-     {
-      "id": "1034861",
-      "cardId": "1034860",
-      "title": "Valor Etched into History",
-      "name": "Hercule",
+      "id": "1034701",
+      "cardId": "1034700",
+      "title": "Force of Diverse Techniques",
+      "name": "Recoome + Guldo",
       "trend": "down"
      },
      {
@@ -537,13 +530,6 @@
       "trend": "down"
      },
      {
-      "id": "1021721",
-      "cardId": "1021720",
-      "title": "Counterattack of Light",
-      "name": "Super Saiyan Trunks (Teen)",
-      "trend": "down"
-     },
-     {
       "id": "1030341",
       "cardId": "1030340",
       "title": "Ultimate Saiyan Power Roar",
@@ -551,10 +537,17 @@
       "trend": "down"
      },
      {
-      "id": "1022471",
-      "cardId": "1022470",
-      "title": "Eerie Sense of Despair",
-      "name": "Frieza (3rd Form)",
+      "id": "1034861",
+      "cardId": "1034860",
+      "title": "Valor Etched into History",
+      "name": "Hercule",
+      "trend": "down"
+     },
+     {
+      "id": "1021721",
+      "cardId": "1021720",
+      "title": "Counterattack of Light",
+      "name": "Super Saiyan Trunks (Teen)",
       "trend": "down"
      },
      {
@@ -562,7 +555,14 @@
       "cardId": "1033760",
       "title": "Breakthrough Amidst Adversity",
       "name": "Piccolo",
-      "trend": "same"
+      "trend": "up"
+     },
+     {
+      "id": "1022471",
+      "cardId": "1022470",
+      "title": "Eerie Sense of Despair",
+      "name": "Frieza (3rd Form)",
+      "trend": "down"
      },
      {
       "id": "1031431",
@@ -593,11 +593,11 @@
       "trend": "down"
      },
      {
-      "id": "1022451",
-      "cardId": "1022450",
-      "title": "Exceptional Wisdom",
-      "name": "Piccolo",
-      "trend": "down"
+      "id": "1007391",
+      "cardId": "1007390",
+      "title": "Fire of Vengeance",
+      "name": "Golden Frieza",
+      "trend": "same"
      }
     ]
    },
@@ -620,10 +620,10 @@
       "trend": "up"
      },
      {
-      "id": "1030941",
-      "cardId": "1030940",
-      "title": "Final Battle at the Highest Level",
-      "name": "Cell (Perfect Form)",
+      "id": "1022451",
+      "cardId": "1022450",
+      "title": "Exceptional Wisdom",
+      "name": "Piccolo",
       "trend": "down"
      },
      {
@@ -631,6 +631,27 @@
       "cardId": "1033590",
       "title": "Super Saiyan God of Successive Mutations",
       "name": "Super Saiyan God Vegeta (Ultra Supervillain)",
+      "trend": "up"
+     },
+     {
+      "id": "1030941",
+      "cardId": "1030940",
+      "title": "Final Battle at the Highest Level",
+      "name": "Cell (Perfect Form)",
+      "trend": "down"
+     },
+     {
+      "id": "1023981",
+      "cardId": "1023980",
+      "title": "Brief Paternal Moment",
+      "name": "Majin Vegeta",
+      "trend": "down"
+     },
+     {
+      "id": "1027821",
+      "cardId": "1027820",
+      "title": "Long-Standing Mission",
+      "name": "Tapion",
       "trend": "up"
      },
      {
@@ -648,13 +669,6 @@
       "trend": "down"
      },
      {
-      "id": "1032711",
-      "cardId": "1032710",
-      "title": "Luud Cult's God of Destruction",
-      "name": "Luud",
-      "trend": "down"
-     },
-     {
       "id": "1025591",
       "cardId": "1025590",
       "title": "Exploding Latent Power",
@@ -662,25 +676,11 @@
       "trend": "down"
      },
      {
-      "id": "1027821",
-      "cardId": "1027820",
-      "title": "Long-Standing Mission",
-      "name": "Tapion",
-      "trend": "up"
-     },
-     {
-      "id": "1023981",
-      "cardId": "1023980",
-      "title": "Brief Paternal Moment",
-      "name": "Majin Vegeta",
+      "id": "1032711",
+      "cardId": "1032710",
+      "title": "Luud Cult's God of Destruction",
+      "name": "Luud",
       "trend": "down"
-     },
-     {
-      "id": "1033731",
-      "cardId": "1033730",
-      "title": "Entrusted Trump Card",
-      "name": "Chiaotzu & Captain Ginyu",
-      "trend": "same"
      },
      {
       "id": "1033871",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-28T13:13:39.298Z"
+  "updated": "2026-12-30T15:13:21.023Z"
  },
  "events": {
   "items": [
@@ -5250,7 +5250,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-30T06:19:30.956Z"
  },
- "generated": "2026-12-30T06:19:30.958Z",
+ "generated": "2026-12-30T15:13:21.713Z",
  "summons": {
   "items": [
    {
