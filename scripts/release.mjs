@@ -146,7 +146,7 @@ function checks(opts) {
   if (opts.skipChecks) return console.log('Comprobaciones saltadas (--skip-checks)');
   console.log('== Comprobaciones');
   testVersions();
-  for (const t of ['tests/teams-check.mjs', 'tests/effects-check.mjs', 'tests/advice-check.mjs']) {
+  for (const t of ['tests/teams-check.mjs', 'tests/effects-check.mjs', 'tests/advice-check.mjs', 'tests/events-check.mjs']) {
     run(process.execPath, [t], { quiet: true });
   }
   // Solo si están las páginas de ejemplo guardadas (el sistema puede vaciar la carpeta temporal).

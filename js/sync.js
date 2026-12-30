@@ -4,13 +4,15 @@
 //                   The app checks the small data/cards-meta.json first and only downloads the
 //                   big file when it has changed.
 //   Banners, tier list, events, news -> data/extra.json (fan sites, collected by scripts/scrape.mjs).
+//   Hard events' stages and bosses -> data/events/index.json (which events have them) and
+//                   data/events/<id>.json, downloaded only when you open that event (scripts/scrape-events.mjs).
 
 import * as db from './db.js';
 
 const SCHEMA = 3; // bump to force a fresh download on every phone (2 = cards from DOKKAN.FYI)
 
 // In-memory copy used by the screens.
-export const store = { cards: new Map(), extra: null, linkFx: {}, lastSync: null, cardsVersion: null, loaded: false };
+export const store = { cards: new Map(), extra: null, eventsIndex: null, linkFx: {}, lastSync: null, cardsVersion: null, loaded: false };
 
 let byId = null, byEarlier = null, byName = null;
 const nameKey = (title, name) => `${title}|${name}`.toLowerCase().replace(/[^a-z0-9|]+/g, '');
@@ -46,9 +48,10 @@ export async function loadLocal() {
     await Promise.all([db.clear('cards'), db.clear('banners'), db.setMeta('lastSync', null), db.setMeta('cardsVersion', null)]);
     await db.setMeta('schema', SCHEMA);
   }
-  const [cards, lastSync, extra, cardsVersion, linkFx] = await Promise.all([
-    db.getAll('cards'), db.getMeta('lastSync'), db.getMeta('extra'), db.getMeta('cardsVersion'), db.getMeta('linkFx'),
+  const [cards, lastSync, extra, cardsVersion, linkFx, eventsIndex] = await Promise.all([
+    db.getAll('cards'), db.getMeta('lastSync'), db.getMeta('extra'), db.getMeta('cardsVersion'), db.getMeta('linkFx'), db.getMeta('eventsIndex'),
   ]);
+  store.eventsIndex = eventsIndex || null;
   store.linkFx = linkFx || {};
   store.cards = new Map(cards.map((c) => [c.page, c]));
   store.extra = extra;
@@ -80,6 +83,7 @@ async function doSync({ full = false, onProgress = () => {} }) {
     // Banners now come with data/extra.json (DokkanStats); the wiki's were months behind.
     const before = new Set((store.extra?.summons?.items || []).map((b) => b.id));
     result.newNews = await syncExtra().catch((err) => { console.warn('extra data:', err); return []; });
+    await syncEventsIndex().catch((err) => console.warn('event details:', err));
     if (before.size) result.newBanners = (store.extra?.summons?.items || []).filter((b) => !before.has(b.id));
     await db.setMeta('lastSync', startedAt);
     store.lastSync = startedAt;
@@ -128,4 +132,29 @@ async function syncExtra() {
   await db.setMeta('extra', extra);
   store.extra = extra;
   return fresh;
+}
+
+// ---------- hard events' stages and bosses (data/events/) ----------
+
+async function syncEventsIndex() {
+  const index = await getJson('data/events/index.json');
+  if (index.generated !== store.eventsIndex?.generated) eventCache.clear();
+  await db.setMeta('eventsIndex', index);
+  store.eventsIndex = index;
+}
+
+/** Whether an event has stage and boss details. */
+export const hasEventDetails = (id) => !!store.eventsIndex?.events?.[id];
+
+const eventCache = new Map();
+/**
+ * One event's stages, bosses and missions (data/events/<id>.json). Downloaded when you open it;
+ * the service worker keeps a copy, so events you have opened also work offline.
+ */
+export function loadEvent(id) {
+  if (!eventCache.has(id)) {
+    eventCache.set(id, getJson(`data/events/${encodeURIComponent(id)}.json`)
+      .catch((err) => { eventCache.delete(id); throw err; }));
+  }
+  return eventCache.get(id);
 }

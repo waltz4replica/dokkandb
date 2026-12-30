@@ -43,6 +43,7 @@ Hay dos canales: **estable** (https://waltz4replica.github.io/dokkandb/, rama `m
 | `js/sync.js` | Sincronización en el móvil (cartas, banners, extra) |
 | `js/wiki.js`, `js/parse.js` | API de la wiki y lector de banners |
 | `js/db.js` | Base de datos local del móvil (IndexedDB) |
+| `js/events.js` | Guía de eventos difíciles: lee los datos de cada rival (`data/events/`) y saca «Qué necesitas para ganar», misiones y habilidades en español (pruebas en `tests/events-check.mjs`) |
 | `js/teams.js` | Lógica del creador de equipos: habilidad de líder, links, rotación, sugerencias (pruebas en `tests/teams-check.mjs`) |
 | `sw.js` | Modo sin conexión y caché de imágenes. Su `VERSION` la pone `scripts/release.mjs`. |
 | `scripts/release.mjs`, `NEXT.md` | Publicar versiones (ver [RELEASING.md](RELEASING.md)) |

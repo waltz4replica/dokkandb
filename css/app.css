@@ -786,3 +786,39 @@ main > h2 > a, h2 > a { font-family: system-ui, -apple-system, "Segoe UI", Robot
 /* Card page: the same card at other rarities */
 .versions { margin: -4px 0 12px; }
 .versions .subtabs { margin: 2px 0 0; }
+
+/* ───────── Hard events: stages, bosses, what you need to win ───────── */
+.ev-guide { color: var(--accent2); }
+.ev-hero { width: 100%; border-radius: 12px; background: var(--bg2); }
+.stage-row .info b { white-space: normal; }
+.boss-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: var(--bg2); flex: none; }
+.boss { margin-top: 10px; border-left: 3px solid var(--line); }
+.boss.k-agl { border-left-color: var(--agl); } .boss.k-teq { border-left-color: var(--teq); } .boss.k-int { border-left-color: var(--int); }
+.boss.k-str { border-left-color: var(--str); } .boss.k-phy { border-left-color: var(--phy); }
+.boss-head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.boss-head .badges { margin-top: 4px; }
+.boss-name { font-family: var(--display); font-size: 20px; font-weight: 700; line-height: 1.1; }
+.boss h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin: 14px 0 6px; }
+.boss-kv span { text-align: right; font-variant-numeric: tabular-nums; }
+.tags.immune span { font-size: 12.5px; padding: 4px 9px; border-radius: 999px; background: rgba(255,77,77,.12); border: 1px solid rgba(255,77,77,.35); color: #ffb3b3; }
+.boss-skills { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; }
+.boss-skills li + li { margin-top: 3px; }
+.stats.beh { font-size: 12.5px; }
+.stats.beh th, .stats.beh td { text-align: left; vertical-align: top; padding: 5px 6px 5px 0; }
+.stats.beh th { color: var(--muted); font-weight: 600; }
+.stats.beh td:first-child { color: var(--text); }
+.win-list { list-style: none; padding: 0; margin: 8px 0; }
+.win-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; padding: 7px 0; border-top: 1px solid var(--hair); }
+.win-list li:first-child { border-top: 0; }
+.adv-i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin-top: 1px; }
+.adv-i.good { background: rgba(57,194,122,.18); color: var(--ok); }
+.adv-i.bad { background: rgba(255,77,77,.16); color: #ff8a8a; }
+.adv-i.info { background: rgba(255,200,74,.14); color: var(--accent2); }
+.win-list .fx-tags { margin-top: 6px; }
+.mission { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--hair); font-size: 14px; }
+.mission:first-child { border-top: 0; padding-top: 0; }
+.mission .m-text { flex: 1; min-width: 0; }
+.mission .stones { color: #7fd4ff; font-weight: 800; white-space: nowrap; }
+.m-btns { width: 100%; margin-top: 4px; }
+.btn.small-btn { min-height: 36px; font-size: 13px; padding: 6px 12px; }
+.stage-row .stones { color: #7fd4ff; font-weight: 800; white-space: nowrap; }

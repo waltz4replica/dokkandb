@@ -2,12 +2,13 @@
 // and can optionally return a `mount(el)` function to wire up interactions.
 // To add a new feature: add a view, a route in ROUTES and (optionally) a tab in index.html.
 
-import { store, loadLocal, sync, onChange, isSyncing, cardById } from './sync.js';
+import { store, loadLocal, sync, onChange, isSyncing, cardById, hasEventDetails, loadEvent } from './sync.js';
 import { cardThumb } from './wiki.js';
 import { APP_VERSION, CHANGELOG_URL, RELEASES_URL, CHANNEL, storageName, STABLE_URL, BETA_URL } from './version.js';
 import * as T from './teams.js';
 import * as FX from './effects.js';
 import * as ADV from './advice.js';
+import * as EV from './events.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1004,10 +1005,13 @@ views.events = (params) => {
   const groups = [...present, ...others];
   const tabs = subTabs([['#/events', 'Eventos activos'], ['#/events?tab=news', 'Noticias del juego']], tab === 'news' ? '#/events?tab=news' : '#/events');
   const withStones = items.filter((e) => e.stones > 0);
+  const withGuide = items.filter((e) => hasEventDetails(eventId(e)));
   const eventsHtml = !items.length ? noExtra() : `
     <input class="search" type="search" id="evq" placeholder="Buscar evento…" autocomplete="off">
-    <div class="chips">${groups.map((g, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-g="${esc(g)}">${esc(groupName(g))} (${items.filter((e) => e.group === g).length})</button>`).join('')}
-      ${withStones.length ? '<button class="chip" data-g="__stones">💎 Más piedras</button>' : ''}</div>
+    <div class="chips">${withGuide.length ? `<button class="chip" data-g="__guide">🛡 Con guía (${withGuide.length})</button>` : ''}${groups.map((g, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-g="${esc(g)}">${esc(groupName(g))} (${items.filter((e) => e.group === g).length})</button>`).join('')}
+      ${withStones.length ? '<button class="chip" data-g="__stones">💎 Más piedras</button>' : ''}
+</div>
+    ${withGuide.length ? '<p class="muted small">🛡 = evento difícil con guía: sus fases, cómo es cada rival y qué cartas sirven.</p>' : ''}
     <div class="ev-grid" id="ev"></div>
     <p class="muted small">Fuente: <a href="${esc(ex.events.url)}" target="_blank" rel="noopener">${esc(ex.events.source)}</a>${ex.events.updated ? ' · cambios detectados ' + ago(ex.events.updated) : ''}</p>`;
   const news = ex?.news?.items || [];
@@ -1024,10 +1028,14 @@ views.events = (params) => {
       const show = () => {
         const words = ($('#evq', el).value || '').toLowerCase().split(/\s+/).filter(Boolean);
         const list = words.length ? items.filter((e) => words.every((w) => e.title.toLowerCase().includes(w)))
-          : group === '__stones' ? withStones.slice().sort((a, b) => b.stones - a.stones) : items.filter((e) => e.group === group);
-        box.innerHTML = list.length ? list.map((e) => `
-          <a class="ev" href="${esc(e.url)}" target="_blank" rel="noopener" title="${esc(e.title)}">
-            <img loading="lazy" alt="" src="${esc(e.image)}"><span>${esc(e.title)}${e.stones ? ` <b class="stones">💎 ${e.stones}</b>` : ''}${words.length ? ` <i class="muted">· ${esc(groupName(e.group))}</i>` : ''}</span></a>`).join('')
+          : group === '__stones' ? withStones.slice().sort((a, b) => b.stones - a.stones)
+          : group === '__guide' ? withGuide : items.filter((e) => e.group === group);
+        // Events with a guide open inside the app; the rest go to DokkanStats.
+        box.innerHTML = list.length ? list.map((e) => {
+          const guide = hasEventDetails(eventId(e));
+          return `<a class="ev" href="${esc(guide ? `#/event/${eventId(e)}` : e.url)}" ${guide ? '' : 'target="_blank" rel="noopener"'} title="${esc(e.title)}">
+            <img loading="lazy" alt="" src="${esc(e.image)}"><span>${guide ? '<b class="ev-guide">🛡</b> ' : ''}${esc(e.title)}${e.stones ? ` <b class="stones">💎 ${e.stones}</b>` : ''}${words.length ? ` <i class="muted">· ${esc(groupName(e.group))}</i>` : ''}</span></a>`;
+        }).join('')
           : '<div class="empty">No hay eventos con ese nombre.</div>';
       };
       el.querySelector('.chips').addEventListener('click', (e) => {
@@ -1041,6 +1049,155 @@ views.events = (params) => {
       let t;
       $('#evq', el).addEventListener('input', () => { clearTimeout(t); t = setTimeout(show, 150); });
       show();
+    },
+  };
+};
+
+// ----- Hard events: stages, bosses and what you need to win (data/events/<id>.json) -----
+
+const eventId = (e) => /\/events\/[^/]+\/(\d+)/.exec(e?.url || '')?.[1] || '';
+const bossImg = (id) => (id ? `https://assets.dokkanstats.com/assets/global/en/character/thumb/card_${id}_thumb/card_${id}_thumb.png` : '');
+const fmtN = (n) => (n ? Number(n).toLocaleString('es-ES') : '–');
+const stageLabel = (s) => (s.stage || '').replace(/^Stage\b/i, 'Fase');
+const missionsOf = (ev, no) => (ev.missions || []).map((m) => ({ ...m, ...EV.readMission(m) })).filter((m) => m.stage === no);
+
+// Draws an event screen once its data has downloaded (or a message if it can't).
+function withEvent(el, id, render) {
+  const box = $('#evd', el);
+  loadEvent(id).then((ev) => {
+    if (!box.isConnected) return;
+    box.innerHTML = render(ev);
+  }).catch(() => {
+    if (box.isConnected) box.innerHTML = '<div class="empty">No se han podido descargar los datos de este evento.<br>Comprueba la conexión y vuelve a intentarlo.</div>';
+  });
+}
+
+function missionRow(m) {
+  const cat = m.category ? `<div class="btns m-btns"><button class="btn small-btn" data-cat-team="${esc(m.category)}">Montar equipo «${esc(m.category)}»</button>
+    <a class="btn small-btn" href="#/cards?category=${enc(m.category)}">Ver cartas</a></div>` : '';
+  return `<div class="mission"><div class="m-text">${m.text ? esc(m.text) : `<span lang="en">${esc(m.desc || m.name)}</span>`}</div>
+    ${m.stones ? `<b class="stones">💎 ${m.stones}</b>` : ''}${cat}</div>`;
+}
+
+// "Montar equipo «categoría»" buttons: same as Equipos → Equipo por categoría, with your cards if you have marked any.
+function mountMissionButtons(el) {
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cat-team]');
+    if (!b) return;
+    const r = categoryTeam(b.dataset.catTeam, owned.size > 0);
+    if (r.error) { toast(r.error); return; }
+    toast(r.note);
+    location.hash = '#/team/new';
+  });
+}
+
+views.event = (params, id) => {
+  const item = (store.extra?.events?.items || []).find((e) => eventId(e) === id);
+  return {
+    title: esc(item?.title || 'Evento'),
+    back: true,
+    html: '<div id="evd"><div class="empty">Cargando el evento…</div></div>',
+    mount(el) {
+      mountMissionButtons(el);
+      withEvent(el, id, (ev) => {
+        if (!item) $('#title').textContent = ev.title;
+        const stages = [...ev.stages].sort((a, b) => EV.stageNo(a.stage) - EV.stageNo(b.stage));
+        const stones = (ev.missions || []).reduce((n, m) => n + m.stones, 0);
+        const general = missionsOf(ev, null);
+        const pending = stages.filter((s) => s.diffs.every((d) => !d.battles?.length)).length;
+        const row = (s) => {
+          const d = s.diffs[s.diffs.length - 1]; // hardest difficulty
+          const boss = EV.mainBoss(d);
+          const st = missionsOf(ev, EV.stageNo(s.stage)).reduce((n, m) => n + m.stones, 0);
+          return `<a class="row stage-row" href="#/stage/${esc(id)}/${esc(d.id)}" data-name="${esc(fold(`${s.stage} ${s.name} ${boss?.name || ''}`))}">
+            ${boss?.card ? `<img class="boss-thumb" loading="lazy" alt="" src="${esc(bossImg(boss.card))}">` : '<span class="boss-thumb"></span>'}
+            <div class="info"><b>${esc(stageLabel(s))} · ${esc(s.name)}</b>
+              <span class="muted small">${s.diffs.map((x) => esc(x.diff)).join(' / ')}${boss ? ` · ${esc(EV.stageSummary(d))}` : ' · sin datos del rival'}</span></div>
+            ${st ? `<b class="stones">💎 ${st}</b>` : ''}</a>`;
+        };
+        return `${ev.image ? `<img alt="" src="${esc(ev.image)}" class="ev-hero">` : ''}
+          <p class="small">${stages.length} fase${stages.length > 1 ? 's' : ''}${stones ? ` · <b class="stones">💎 ${stones}</b> en misiones` : ''}.
+            Toca una fase para ver cómo es el rival y qué necesitas para ganarle.</p>
+          ${pending ? `<p class="muted small">De ${pending} fase${pending > 1 ? 's' : ''} no hay datos de los rivales: DokkanStats todavía no los tiene o el PC aún no los ha leído (lee unas pocas cada 3 horas).</p>` : ''}
+          ${general.length ? `<h2>Misiones de todo el evento</h2><div class="box">${general.map(missionRow).join('')}</div>` : ''}
+          <h2>Fases</h2>
+          ${stages.length > 12 ? '<input class="search" type="search" id="stq" placeholder="Buscar fase o rival…" autocomplete="off">' : ''}
+          <div id="stages">${stages.map(row).join('')}</div>
+          <p class="muted small" style="margin-top:20px">Datos de <a href="${esc(ev.url)}" target="_blank" rel="noopener">DokkanStats ↗</a></p>`;
+      });
+      el.addEventListener('input', (e) => {
+        if (e.target.id !== 'stq') return;
+        const words = queryTerms(e.target.value);
+        el.querySelectorAll('.stage-row').forEach((r) => { r.hidden = !words.every((w) => r.dataset.name.includes(w)); });
+      });
+    },
+  };
+};
+
+function enemyBox(e) {
+  const { cls, type } = EV.bossType(e.type);
+  const t = type.toLowerCase();
+  const beh = e.behavior?.rows?.length ? `<table class="stats beh"><tr>${e.behavior.head.map((h) => `<th>${esc(EV.behaviorEs(h))}</th>`).join('')}</tr>
+    ${e.behavior.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(EV.behaviorEs(c))}</td>`).join('')}</tr>`).join('')}</table>` : '';
+  return `<div class="box boss k-${esc(t)}">
+    <div class="boss-head">${e.card ? `<img class="boss-thumb" loading="lazy" alt="" src="${esc(bossImg(e.card))}">` : ''}
+      <div><b class="boss-name">${esc(e.name)}</b>${e.times > 1 ? ` <span class="muted">×${e.times}</span>` : ''}
+        <div class="badges">${type ? `<span class="badge t-${esc(t)}">${esc(cls === 'Extreme' ? 'Extremo' : cls)} ${esc(type)}</span>` : ''}${e.phase ? `<span class="badge">${esc(EV.phaseName(e.phase))}</span>` : ''}</div></div></div>
+    <div class="kv boss-kv"><b>Vida</b><span>${fmtN(e.hp)}</span>
+      <b>ATK</b><span>${fmtN(e.atk)}${e.atkBase && e.atkBase !== e.atk ? ` <span class="muted small">(${fmtN(e.atkBase)} sin mejoras)</span>` : ''}</span>
+      <b>DEF</b><span>${fmtN(e.def)}</span>
+      ${e.dr ? `<b>Reduce el daño</b><span>${e.dr}%</span>` : ''}
+      ${e.attacks ? `<b>Ataques por turno</b><span>${esc(EV.behaviorEs(e.attacks))}</span>` : ''}</div>
+    ${e.immune.length ? `<h3>Inmune a</h3><div class="tags immune">${e.immune.map((x) => `<span>${esc(EV.immuneName(x))}</span>`).join('')}</div>` : ''}
+    ${e.skills.length ? `<h3>Habilidades</h3><ul class="boss-skills">${e.skills.map((x) => { const es = EV.skillEs(x); return `<li>${es ? esc(es) : `<span lang="en">${esc(x)}</span>`}</li>`; }).join('')}</ul>` : ''}
+    ${e.supers.length || e.normal ? `<h3>Cuánto pega <span class="muted small">(antes de tu defensa)</span></h3><div class="kv boss-kv">
+      ${e.supers.map((x) => `<b>${esc(x.name || 'Súper ataque')}</b><span>${fmtN(x.dmg)}${x.pct ? ` <span class="muted small">(${x.pct}% de su ATK)</span>` : ''}</span>`).join('')}
+      ${e.normal ? `<b>Ataque normal</b><span>${fmtN(e.normal)}</span>` : ''}</div>` : ''}
+    ${beh ? `<h3>Qué hace cada turno</h3>${beh}` : ''}
+  </div>`;
+}
+
+function adviceBox(diff) {
+  const list = EV.stageAdvice(diff);
+  if (!list.length) return '';
+  const icon = { good: '<span class="adv-i good">✓</span>', bad: '<span class="adv-i bad">✗</span>', info: '<span class="adv-i info">•</span>' };
+  const fxTags = (a) => (a.kind !== 'bad' && a.fx.length ? `<div class="tags fx-tags">${a.fx.map((f) => `<a href="#/cards?fx=${enc(f)}">${esc(FX.EFFECT_LABEL[f] || f)}</a>`).join('')}</div>` : '');
+  return `<div class="box guide win-guide"><div class="g-head"><h2>Qué necesitas para ganar</h2></div>
+    <ul class="win-list">${list.map((a) => `<li class="${a.kind}">${icon[a.kind]}<div>${a.text}${fxTags(a)}</div></li>`).join('')}</ul>
+    <p class="muted small">Sale de los datos del rival. Toca un efecto para ver las cartas que lo tienen (con «★ Mis cartas», solo las tuyas).</p></div>`;
+}
+
+views.stage = (params, arg) => {
+  const [id, diffId] = arg.split('/');
+  return {
+    title: 'Fase',
+    back: true,
+    html: '<div id="evd"><div class="empty">Cargando la fase…</div></div>',
+    mount(el) {
+      mountMissionButtons(el);
+      withEvent(el, id, (ev) => {
+        const stage = ev.stages.find((s) => s.diffs.some((d) => d.id === diffId));
+        if (!stage) return '<div class="empty">Esta fase ya no está en el evento.</div>';
+        const d = stage.diffs.find((x) => x.id === diffId);
+        $('#title').textContent = `${stageLabel(stage)} · ${stage.name}`;
+        const missions = missionsOf(ev, EV.stageNo(stage.stage));
+        const battles = d.battles || [];
+        // Few battles: show them one by one. Survival stages (dozens of battles): each enemy once, with ×N.
+        const rivals = !battles.length ? '<div class="empty">No hay datos de los rivales de esta fase: DokkanStats todavía no los tiene o el PC aún no los ha leído.</div>'
+          : battles.length <= 6 ? battles.map((b, i) => `${battles.length > 1 ? `<h2>Combate ${i + 1}</h2>` : ''}${EV.enemiesOf({ battles: [b] }).map(enemyBox).join('')}`).join('')
+          : EV.enemiesOf(d).map(enemyBox).join('');
+        return `<p class="small muted" style="margin-top:0"><a href="#/event/${esc(id)}">${esc(ev.title)}</a></p>
+          ${stage.diffs.length > 1 ? `<div class="seg" id="diffs">${stage.diffs.map((x) => `<button data-d="${esc(x.id)}" class="${x.id === diffId ? 'on' : ''}">${esc(x.diff)}</button>`).join('')}</div>`
+            : `<p><span class="badge">${esc(d.diff)}</span></p>`}
+          ${adviceBox(d)}
+          ${missions.length ? `<h2>Misiones de esta fase</h2><div class="box">${missions.map(missionRow).join('')}</div>` : ''}
+          <h2>Rivales</h2>${rivals}
+          <p class="muted small" style="margin-top:20px"><a href="${esc(d.url)}" target="_blank" rel="noopener">Ver en DokkanStats ↗</a> (con su simulador de combate)</p>`;
+      });
+      el.addEventListener('click', (e) => {
+        const b = e.target.closest('#diffs [data-d]');
+        if (b && !b.classList.contains('on')) location.replace(`#/stage/${id}/${b.dataset.d}`);
+      });
     },
   };
 };
@@ -1667,6 +1824,8 @@ const ROUTES = [
   [/^#\/team\/(.+)$/, 'team', 'teams'],
   [/^#\/team-pick\/(\d)$/, 'team-pick', 'teams'],
   [/^#\/events$/, 'events', 'events'],
+  [/^#\/event\/(\d+)$/, 'event', 'events'],
+  [/^#\/stage\/(\d+\/\d+)$/, 'stage', 'events'],
   [/^#\/tierlist$/, 'tierlist', 'cards'],
   [/^#\/settings$/, 'settings', 'settings'],
 ];
