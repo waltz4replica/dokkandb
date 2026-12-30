@@ -9,6 +9,7 @@ import * as T from './teams.js';
 import * as FX from './effects.js';
 import * as ADV from './advice.js';
 import * as EV from './events.js';
+import * as CP from './campaigns.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -107,6 +108,7 @@ views.home = () => {
         <a href="#/teams"><b>${T.loadTeams().length}</b><span>Equipos</span></a>
       </div>
       ${active.length ? `<h2>Se puede invocar ahora <a href="#/banners">Todos</a></h2><div class="rail">${active.map(bannerCard).join('')}<a class="rail-more" href="#/banners?v=cal"><b>Calendario</b><span>Qué termina y qué viene</span></a></div>` : ''}
+      ${campaignsHome()}
       ${wishHome()}
       <h2>Cartas nuevas <a href="#/cards">Todas</a></h2>
       ${groupByDate(latest, (c) => c.released, tile)}
@@ -930,7 +932,7 @@ views.banners = (params) => {
   return {
     title: 'Banners',
     html: `${subTabs([['#/banners', 'Lista'], ['#/banners?v=cal', 'Calendario']], cal ? '#/banners?v=cal' : '#/banners')}
-      ${cal ? bannerCalendar() : `${groups.map(([title, list], i) => `<h2>${title} <span class="muted small">${list.length}</span></h2>${list.map(bannerRow).join('')}${i === 0 ? stonesBox() : ''}`).join('')}`}
+      ${cal ? `${campaignsSection()}<h2>Banners de las próximas semanas</h2>${bannerCalendar()}` : `${groups.map(([title, list], i) => `<h2>${title} <span class="muted small">${list.length}</span></h2>${list.map(bannerRow).join('')}${i === 0 ? stonesBox() : ''}`).join('')}`}
       <p class="muted small">Fuente: <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.source)}</a>. Los banners anteriores se van guardando desde que la app empezó a recogerlos.</p>`,
     mount(el) {
       mountStones(el);
@@ -970,6 +972,69 @@ function bannerCalendar(now = Date.now()) {
       ${rows}
     </div>
     <p class="muted small"><span class="cal-key live"></span> Activo · <span class="cal-key soon"></span> Próximamente · <span class="cal-key now"></span> Hoy. Los banners permanentes (tickets y puntos) no salen. Los eventos no traen fechas en los datos, por eso no aparecen aquí.</p>`;
+}
+
+// ----- Big yearly campaigns (anniversary, GDC…): js/campaigns.js -----
+const campaignPlanNow = (now = Date.now()) => CP.campaignPlan({ banners: bannerList(), news: store.extra?.news?.items || [] }, now);
+const dayMonth = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+const dayMonthYear = (t) => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const CAMP_STATUS = { live: ['En marcha', 'live'], 'estimate-live': ['Debería estar en marcha', 'est'], soon: ['Anunciada', 'soon'], estimate: ['Estimada', 'est'] };
+function campaignWhen(p) {
+  if (p.status === 'live') return `${dayMonth(p.start)} – ${dayMonth(p.end)} · ${p.daysLeft <= 1 ? 'termina hoy o mañana' : `quedan ${p.daysLeft} días`}`;
+  if (p.status === 'estimate-live') return `Sus fechas habituales son ${dayMonth(p.start)} – ${dayMonth(p.end)}, pero el juego aún no la ha anunciado`;
+  return `Hacia el ${dayMonth(p.start)} – ${dayMonth(p.end)} · ${p.daysTo <= 1 ? 'muy pronto' : `en unos ${p.daysTo} días`}`;
+}
+
+function campaignsSection(now = Date.now()) {
+  const plan = campaignPlanNow(now);
+  // The next 12 months, from the 1st of this month.
+  const d = new Date(now), from = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+  const to = new Date(d.getFullYear() + 1, d.getMonth(), 1).getTime();
+  const pct = (t) => Math.min(100, Math.max(0, ((t - from) / (to - from)) * 100));
+  const ticks = [];
+  for (let m = 0; m < 12; m++) {
+    const t = new Date(d.getFullYear(), d.getMonth() + m, 1).getTime();
+    ticks.push(`<i style="left:${pct(t)}%"><span>${MONTHS[new Date(t).getMonth()]}</span></i>`);
+  }
+  const nowLine = `<b class="cal-now" style="left:${pct(now)}%"></b>`;
+  const year = plan.filter((p) => p.start < to);
+  const rows = year.map((p) => {
+    const [label, cls] = CAMP_STATUS[p.status];
+    const left = pct(p.start), right = pct(p.end);
+    return `<button class="cal-row camp" data-camp="${esc(p.campaign.id)}">
+      <span class="cal-name">${p.campaign.big ? '★ ' : ''}${esc(p.name)} <span class="camp-st ${cls}">${label}</span></span>
+      <span class="cal-track">${nowLine}<i class="cal-bar camp-${p.campaign.color} ${cls}" style="left:${left}%;width:${Math.max(1.5, right - left)}%"></i></span></button>`;
+  }).join('');
+  const next = CP.nextBig(plan);
+  const card = (p) => {
+    const c = p.campaign;
+    const [label, cls] = CAMP_STATUS[p.status];
+    const seen = c.seen.map((x) => `${dayMonth(Date.parse(x.start))} – ${dayMonthYear(Date.parse(x.end))}${x.note ? ` (${esc(x.note)})` : ''}`).join('; ');
+    return `<div class="box camp-card camp-${c.color}" id="camp-${esc(c.id)}">
+      <div class="camp-head"><b>${c.big ? '★ ' : ''}${esc(p.name)}</b><span class="camp-st ${cls}">${label}</span></div>
+      <p class="small" style="margin:4px 0 6px">${campaignWhen(p)}</p>
+      <ul class="camp-what">${c.what.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>
+      <p class="small camp-tip">💎 ${esc(c.tip)}</p>
+      <p class="muted small" style="margin-bottom:0">Las últimas veces: ${seen}.</p></div>`;
+  };
+  return `<h2>Grandes campañas del año</h2>
+    ${next ? `<div class="box camp-next">Próxima campaña grande: <b>${esc(next.name)}</b>, ${next.status === 'soon' ? 'ya anunciada, ' : ''}hacia el ${dayMonth(next.start)} (en unos ${next.daysTo} días). <span class="muted">Es buen momento para ir guardando piedras.</span></div>` : ''}
+    <div class="cal camp-cal"><div class="cal-ticks">${ticks.join('')}${nowLine.replace('cal-now', 'cal-now lbl')}</div>${rows}</div>
+    <p class="muted small"><span class="cal-key live"></span> En marcha · <span class="cal-key soon"></span> Anunciada · <span class="cal-key est"></span> Estimada con las fechas de los años anteriores. ★ = de las más grandes. Bandai Namco no publica el calendario: las fechas pueden moverse (en 2026 la TDC y la GDC cambiaron de mes).</p>
+    ${year.map(card).join('')}`;
+}
+
+// Home: the campaign on now and the next big one, in one line each.
+function campaignsHome() {
+  const plan = campaignPlanNow();
+  const live = plan.filter((p) => p.status === 'live');
+  const next = CP.nextBig(plan);
+  if (!live.length && !next) return '';
+  return `<a class="box camp-home" href="#/banners?v=cal">
+    ${live.map((p) => `<span>🎉 <b>${esc(p.name)}</b> · ${p.daysLeft <= 1 ? 'termina ya' : `quedan ${p.daysLeft} días`}</span>`).join('')}
+    ${next ? `<span>⏳ Próxima grande: <b>${esc(next.name)}</b> ${next.status === 'soon' ? '(anunciada)' : '(estimada)'} · en unos ${next.daysTo} días</span>` : ''}
+    <span class="muted small">Ver el calendario de campañas →</span></a>`;
 }
 
 // A banner's cards in three blocks: headline units, other rate-up SSRs, rate-up SR/R.
@@ -1929,6 +1994,11 @@ document.addEventListener('click', (e) => {
   if (!a) return;
   e.preventDefault();
   if (!a.classList.contains('on')) location.replace(a.getAttribute('href'));
+});
+// Calendar: tapping a campaign's bar scrolls to its details below.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-camp]');
+  if (b) document.getElementById(`camp-${b.dataset.camp}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 // Tapping the tab you are already on goes back to the top of the list.
 document.querySelector('.nav').addEventListener('click', (e) => {

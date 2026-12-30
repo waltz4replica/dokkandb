@@ -47,6 +47,7 @@ Hay dos canales: **estable** (https://waltz4replica.github.io/dokkandb/, rama `m
 | `js/version.js` | Versión de la app y canal (estable o beta) |
 | `js/db.js` | Base de datos local del móvil (IndexedDB) |
 | `js/events.js` | Guía de eventos difíciles: lee los datos de cada rival (`data/events/`) y saca «Qué necesitas para ganar», misiones y habilidades en español (pruebas en `tests/events-check.mjs`) |
+| `js/campaigns.js` | Grandes campañas del año (aniversario, GDC, TDC, Black Friday…): sus fechas de años anteriores, cuándo toca la próxima y si los banners o noticias ya la muestran (pruebas en `tests/campaigns-check.mjs`). Las fechas se revisan a mano cada año. |
 | `js/teams.js` | Lógica del creador de equipos: habilidad de líder, links, rotación, sugerencias (pruebas en `tests/teams-check.mjs`) |
 | `sw.js` | Modo sin conexión y caché de imágenes. Su `VERSION` la pone `scripts/release.mjs`. |
 | `scripts/release.mjs`, `NEXT.md` | Publicar versiones (ver [RELEASING.md](RELEASING.md)) |

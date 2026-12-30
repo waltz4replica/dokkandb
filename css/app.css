@@ -889,3 +889,30 @@ main h2 > .hint { font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
 /* Team formation board: the same blue window with a gold rim */
 .board-wrap { background: radial-gradient(90% 50% at 50% 0%, rgba(255,175,40,.14), transparent 70%), linear-gradient(180deg, #13277a, #0a1650) padding-box, var(--gold-edge) border-box; border: 2px solid transparent; box-shadow: 0 3px 0 rgba(0,0,0,.4); }
 .blabel { color: #ffe17a; text-shadow: 0 1px 0 #000; }
+
+/* ----- Big yearly campaigns (calendar and Home) ----- */
+.camp-next { margin-bottom: 4px; font-size: 14px; }
+.camp-cal .cal-row { padding: 7px 10px 8px; }
+.camp-st { display: inline-block; margin-left: 4px; padding: 0 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
+.camp-st.live { background: #39c27a; color: #042012; }
+.camp-st.soon { background: #ffb12a; color: #3a1500; }
+.camp-st.est { background: rgba(255,255,255,.14); color: #dfe6ff; }
+.cal-bar.camp-gold { background: linear-gradient(90deg, #ffd43a, #ff9a12); }
+.cal-bar.camp-orange { background: linear-gradient(90deg, #ffb24d, #ff7a1a); }
+.cal-bar.camp-red { background: linear-gradient(90deg, #ff6b6b, #e3260c); }
+.cal-bar.camp-blue { background: linear-gradient(90deg, #6fb0ff, #2f5ae0); }
+.cal-bar.camp-purple { background: linear-gradient(90deg, #c39bff, #7b45e8); }
+.cal-bar.camp-green { background: linear-gradient(90deg, #7be0a6, #23a85c); }
+.cal-bar.est { opacity: .55; background-size: auto; outline: 1px dashed rgba(255,255,255,.55); outline-offset: -1px; }
+.cal-key.est { background: rgba(255,255,255,.3); outline: 1px dashed rgba(255,255,255,.7); outline-offset: -1px; }
+.camp-card { margin-top: 10px; border-left-width: 5px; }
+.camp-card.camp-gold { border-left-color: #ffd43a; } .camp-card.camp-orange { border-left-color: #ff9a2a; } .camp-card.camp-red { border-left-color: #ff5a4a; }
+.camp-card.camp-blue { border-left-color: #4f86ff; } .camp-card.camp-purple { border-left-color: #a77bff; } .camp-card.camp-green { border-left-color: #39c27a; }
+.camp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--display); font-size: 19px; font-style: italic; }
+.camp-what { margin: 0 0 6px; padding-left: 18px; font-size: 13.5px; line-height: 1.45; }
+.camp-tip { margin: 0 0 6px; color: #ffe17a; }
+.camp-home { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; color: var(--text); font-size: 14px; }
+button.cal-row { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.camp-card { scroll-margin-top: 80px; }
+.camp-cal .cal-ticks i:last-of-type span { left: -2px; right: auto; }
+.camp-cal .cal-ticks i span { font-size: 10px; }
