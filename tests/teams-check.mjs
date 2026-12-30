@@ -1,7 +1,7 @@
 // Checks the team builder logic against the real card database.
 // Run: node tests/teams-check.mjs
 import { readFile } from 'node:fs/promises';
-import { leaderClauses, coverage, sharedLinks, rotation, optimizeOrder, suggestLeaders, sharedCategories, encodeTeam, decodeTeam } from '../js/teams.js';
+import { leaderClauses, coverage, teamMeets, autoFill as fill7, sharedLinks, optimizeFormation, formationScore, arrange, DEFAULT_ORDER, suggestLeaders, sharedCategories, encodeTeam, decodeTeam } from '../js/teams.js';
 
 const { cards } = JSON.parse(await readFile(new URL('../data/cards.json', import.meta.url), 'utf8'));
 const byId = new Map(cards.map((c) => [c.page, c]));
@@ -30,15 +30,14 @@ console.log(`Leaders not read: ${unread.length}/${cards.filter((c) => c.rarity !
 unread.slice(0, 8).forEach((c) => console.log('   ', c.page, c.leader.base.replace(/<[^>]+>/g, '').slice(0, 120)));
 check('almost all leaders read', unread.length < 40);
 
-// Links, rotation, optimise
+// Links, formation, optimise
 const team = ['1034031', '1034201', '1034071', '1034121', '1034091', '1034761', '1034031'].map((id) => byId.get(id));
 check('shared links', sharedLinks(team[0], team[1]).length > 0);
-const rot = rotation(team);
-check('7 turns', rot.length === 7 && rot[2].units.join() === '6,0,1');
-const opt = optimizeOrder(team);
-console.log('rotation links:', rot.reduce((n, t) => n + t.links, 0), '-> optimised:', opt.score);
-check('optimise never worse', opt.score >= rot.reduce((n, t) => n + t.links, 0));
-check('leader & friend fixed', opt.order[0] === team[0] && opt.order[6] === team[6]);
+const base = formationScore(arrange(team, DEFAULT_ORDER));
+const opt = optimizeFormation(team);
+console.log('formation links:', base, '-> optimised:', opt.score);
+check('optimise never worse', opt.score >= base);
+check('formation keeps all 7', new Set(opt.order).size === 7 && opt.order.every((i) => i >= 0 && i < 7));
 
 const sug = suggestLeaders(team.slice(1, 6), cards, 5);
 console.log('suggested leaders:', sug.map((s) => `${s.card.name} (${s.covered}/5, ${s.pct}%)`).join(' | '));
@@ -64,5 +63,31 @@ const known = new Set(cards.flatMap((c) => c.categories));
 console.log('passive checks (Goku):', JSON.stringify(passiveCategoryChecks(full, goku, known)));
 console.log('support (Goku):', supportLines(goku));
 check('support lines', supportLines(goku).length > 0);
+
+
+// Leaders that need a certain team ("when team includes Super & Extreme Classes / all five Types")
+const rainbow = cards.find((c) => /All allies' Ki \+2, HP \+150% and ATK & DEF \+100% when team includes Super & Extreme Classes/.test(leaderClauses(c).map((x) => x.text).join('; ')) || /All allies' Ki \+2, HP \+150% and ATK & DEF \+100% when team includes Super & Extreme/.test(c.leader?.base || ''));
+check('rainbow leader found', !!rainbow);
+if (rainbow) {
+  const rc = leaderClauses(rainbow);
+  check('rainbow clauses carry their condition', rc[0].needs?.classes && rc.some((x) => x.extra && x.needs?.types5));
+  check('ATK is read apart from HP', rc[0].atk === 100 && rc[0].pct === 150);
+  const pick = (pred) => cards.filter((c) => !c.leader?.base?.includes('Super Attack to level up') && pred(c));
+  const oneType = [rainbow, ...pick((c) => c.name !== rainbow.name && c.cls === rainbow.cls).filter((c, k, a) => a.findIndex((x) => x.name === c.name) === k).slice(0, 5), rainbow];
+  check('condition fails on a one-class team', !teamMeets(rc[0].needs, oneType) && !coverage(rainbow, oneType[1], rc, oneType).covered);
+  const mixed = [rainbow];
+  for (const t of ['AGL', 'TEQ', 'INT', 'STR', 'PHY']) for (const cls of ['Super', 'Extreme']) {
+    const c = cards.find((x) => x.type === t && x.cls === cls && !mixed.some((m) => m.name === x.name));
+    if (c && mixed.length < 6) mixed.push(c);
+  }
+  mixed.push(rainbow);
+  const types = new Set(mixed.map((c) => c.type)), classes = new Set(mixed.map((c) => c.cls));
+  if (types.size === 5 && classes.size === 2) check('rainbow team gets the full boost', coverage(rainbow, mixed[1], rc, mixed).atk === 170 && coverage(rainbow, mixed[1], rc, mixed).ki === 3);
+  check('half-built team still counts', coverage(rainbow, oneType[1], rc, [rainbow, oneType[1], null, null, null, null, null]).covered);
+}
+// Category team: the best leader of a category is a leader of that category, not a "rainbow" one
+const ebf = cards.filter((c) => c.categories.includes('Earth-Bred Fighters') && !c.leader?.base?.includes('Super Attack to level up'));
+const ebfLead = suggestLeaders(ebf, ebf, 1)[0]?.card;
+check('category team leader names the category', leaderClauses(ebfLead).some((x) => x.categories.includes('Earth-Bred Fighters')));
 
 process.exit(fail ? 1 : 0);

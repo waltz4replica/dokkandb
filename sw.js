@@ -58,12 +58,26 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // App files: network first (to get updates), cache as fallback when offline.
+  // App files: network first (to get updates), cache as fallback when offline. On a slow
+  // connection the app files don't wait more than 3 s: the saved copy opens the app and the
+  // download still finishes in the background for next time. Data files (data/) always wait,
+  // so the app never says "todo está al día" from an old copy.
   if (url.origin === location.origin) {
-    e.respondWith(fetch(req).then((res) => {
-      if (res.ok) caches.open(SHELL).then((c) => c.put(req, res.clone()));
+    const net = fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(SHELL).then((c) => c.put(req, copy))); }
       return res;
-    }).catch(() => caches.match(req).then((hit) => hit || caches.match('index.html'))));
+    });
+    const saved = () => caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match('index.html') : undefined));
+    const isData = url.pathname.includes('/data/');
+    e.respondWith(isData
+      ? net.catch(() => saved().then((hit) => hit || Response.error()))
+      : new Promise((resolve) => {
+        let done = false;
+        const finish = (res) => { if (!done && res) { done = true; resolve(res); } };
+        const timer = setTimeout(() => saved().then(finish), 3000);
+        net.then((res) => { clearTimeout(timer); finish(res); })
+          .catch(() => { clearTimeout(timer); saved().then((hit) => { finish(hit || Response.error()); }); });
+      }));
   }
 });
 

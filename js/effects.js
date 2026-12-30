@@ -41,20 +41,6 @@ const statLine = (stat) => new RegExp(`\\b${stat}\\b[^▲▼%]*?\\d+%`);
 // Sections that repeat during the battle ("For every attack performed", "At the start of each turn").
 const REPEATS = /for every|each turn|whenever|every time|each time|(?:after|when) (?:evading|receiving|delivering|guarding|performing) an? (?:attack|super|final)/i;
 
-/** Own stat that keeps going down during the battle (e.g. "For every turn passed - ATK & DEF 60% ▼"). */
-export function passiveDecay(c) {
-  const out = [];
-  for (const { head, lines } of passiveSections(c)) {
-    for (const l of lines) {
-      if (!own(l) || !/▼/.test(l) || !/(?:ATK|DEF|damage reduction|evading)/i.test(l)) continue;
-      const when = `${head} ${l}`;
-      if (/for every (?:\d+ )?turns? passed/i.test(when)) out.push({ by: 'turn', line: l });
-      else if (/permanente/.test(l) && REPEATS.test(head)) out.push({ by: 'action', head, line: l });
-    }
-  }
-  return out;
-}
-
 // A super attack's "raises" part ends at "causes ..." / "and ...", and a duration found there applies to all of it:
 // "Greatly raises ATK, raises DEF for 1 turn and causes ..." raises both for 1 turn only.
 function saStacks(text, stat) {

@@ -395,7 +395,8 @@ export function cardAdvice(c, cards, opts = {}) {
   const groups = new Map();
   for (const L of cards) {
     if (L.rarity === 'SSR') continue;
-    const cl = clausesOf(L);
+    // Leaders that only work with a certain team (all five Types…) are no "team for this card".
+    const cl = clausesOf(L).filter((x) => !x.needs);
     if (!cl.length) continue;
     const cov = coverage(L, c, cl);
     if (!cov.covered || cov.pct < 120) continue;

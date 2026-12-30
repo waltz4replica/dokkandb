@@ -42,7 +42,9 @@ Hay dos canales: **estable** (https://waltz4replica.github.io/dokkandb/, rama `m
 | `index.html`, `css/app.css` | Interfaz |
 | `js/app.js` | Pantallas y navegación. Para añadir una función nueva: crea una vista en `views`, añade su ruta en `ROUTES` y, si quieres, una pestaña en `index.html`. |
 | `js/sync.js` | Sincronización en el móvil (cartas, banners, extra) |
-| `js/wiki.js`, `js/parse.js` | API de la wiki y lector de banners |
+| `js/wiki.js` | Foto de reserva de cada carta (la de la wiki), por si falla la principal |
+| `js/effects.js`, `js/advice.js` | Leen la pasiva de cada carta: sus efectos («Qué hace») y la «Guía rápida» (pruebas en `tests/effects-check.mjs` y `tests/advice-check.mjs`) |
+| `js/version.js` | Versión de la app y canal (estable o beta) |
 | `js/db.js` | Base de datos local del móvil (IndexedDB) |
 | `js/events.js` | Guía de eventos difíciles: lee los datos de cada rival (`data/events/`) y saca «Qué necesitas para ganar», misiones y habilidades en español (pruebas en `tests/events-check.mjs`) |
 | `js/teams.js` | Lógica del creador de equipos: habilidad de líder, links, rotación, sugerencias (pruebas en `tests/teams-check.mjs`) |
