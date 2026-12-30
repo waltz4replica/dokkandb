@@ -45,7 +45,7 @@ function rtTag(c) {
 
 function tile(c) {
   const isNew = c.firstSeen && Date.now() - Date.parse(c.firstSeen) < 7 * 864e5;
-  return `<a class="tile k-${esc((c.type || '').toLowerCase())}" href="#/card/${enc(c.page)}">
+  return `<a class="tile k-${esc((c.type || '').toLowerCase())}${isOwned(c) ? ' is-own' : ''}" href="#/card/${enc(c.page)}" data-page="${esc(c.page)}">
     <span class="pic">${thumbTag(c)}${rtTag(c)}</span>
     ${isNew ? '<span class="flag">NUEVA</span>' : ''}
     ${c.seza ? '<span class="flag eza">SEZA</span>' : c.eza ? '<span class="flag eza">EZA</span>' : ''}
@@ -425,6 +425,7 @@ views.cards = (params) => {
         <div id="adv-body">${advancedFiltersHtml()}</div>
       </details>
       <div class="toolbar"><span id="count"></span>
+        <button class="btn small-btn mark-btn" id="mark" aria-pressed="false">☑ Marcar varias</button>
         <select id="sort">
           <option value="new">Más recientes</option>
           <option value="old">Más antiguas</option>
@@ -433,11 +434,44 @@ views.cards = (params) => {
           <option value="def">Mayor DEF</option>
           <option value="name">Nombre</option>
         </select></div>
+      <div class="mark-bar" id="mark-bar" hidden><span id="mark-n"></span><button class="btn small-btn" id="mark-done">Hecho</button></div>
       <div class="grid" id="grid"></div><div class="sentinel" id="more"></div>`,
     mount(el) {
       $('#sort', el).value = filters.sort;
-      let list = [], shown = 0;
       const grid = $('#grid', el);
+      // "Marcar varias": while on, tapping a card adds or removes its ★ instead of opening it.
+      let marking = false, added = 0, removed = 0;
+      const paintMarkBar = () => {
+        $('#mark-n', el).innerHTML = added || removed
+          ? `<b>${owned.size}</b> tuyas · ${[added && `+${added}`, removed && `−${removed}`].filter(Boolean).join(' ')}`
+          : 'Toca las cartas que tienes';
+      };
+      const setMarking = (on) => {
+        marking = on;
+        grid.classList.toggle('marking', on);
+        $('#mark-bar', el).hidden = !on;
+        $('#mark', el).classList.toggle('on', on);
+        $('#mark', el).setAttribute('aria-pressed', on);
+        if (on) { added = removed = 0; paintMarkBar(); }
+        else if (added || removed) toast(`Mis cartas: ${owned.size}${added ? ` · ${added} añadidas` : ''}${removed ? ` · ${removed} quitadas` : ''}`);
+      };
+      $('#mark', el).addEventListener('click', () => setMarking(!marking));
+      $('#mark-done', el).addEventListener('click', () => setMarking(false));
+      grid.addEventListener('click', (e) => {
+        if (!marking) return;
+        const a = e.target.closest('a.tile');
+        const c = a && store.cards.get(a.dataset.page);
+        if (!c) return;
+        e.preventDefault();
+        const on = !isOwned(c);
+        setOwned(c.page, on);
+        // Once you have it, it leaves the wish list.
+        if (on && isWished(c)) setWished(c.page, false);
+        if (on) removed ? removed-- : added++; else added ? added-- : removed++;
+        a.outerHTML = tile(c);
+        paintMarkBar();
+      });
+      let list = [], shown = 0;
       // When sorted by date, a heading marks each release day.
       let lastDate = null;
       const renderMore = (n = 60) => {
@@ -513,7 +547,7 @@ views.cards = (params) => {
       const io = new IntersectionObserver((entries) => { if (entries[0].isIntersecting && shown < list.length) renderMore(); }, { rootMargin: '600px' });
       io.observe($('#more', el));
       refresh(true);
-      return () => io.disconnect();
+      return () => { io.disconnect(); if (marking) setMarking(false); };
     },
   };
 };

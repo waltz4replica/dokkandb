@@ -822,3 +822,110 @@ main > h2 > a, h2 > a { font-family: system-ui, -apple-system, "Segoe UI", Robot
 .m-btns { width: 100%; margin-top: 4px; }
 .btn.small-btn { min-height: 36px; font-size: 13px; padding: 6px 12px; }
 .stage-row .stones { color: #7fd4ff; font-weight: 800; white-space: nowrap; }
+
+/* ----- "Marcar varias": tap cards in the list to add or remove the ★ ----- */
+.toolbar .mark-btn { min-height: 32px; padding: 4px 10px; font-size: 12.5px; margin-left: auto; }
+.toolbar .mark-btn.on { background: var(--accent2); border-color: var(--accent2); color: #2a1d00; }
+.mark-bar { position: sticky; top: calc(60px + env(safe-area-inset-top)); z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; padding: 8px 10px 8px 14px; border-radius: 12px; background: rgba(16,30,92,.94); border: 2px solid var(--accent2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 13.5px; }
+.mark-bar[hidden] { display: none; }
+.grid.marking .tile { -webkit-tap-highlight-color: transparent; }
+.grid.marking .tile:not(.is-own) .pic { opacity: .45; }
+.grid.marking .tile.is-own .thumb { box-shadow: 0 0 0 3px var(--accent2); }
+.grid.marking .tile.is-own .pic::after { content: '★'; position: absolute; right: 4px; bottom: 4px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--accent2); color: #2a1d00; font-size: 15px; font-weight: 900; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+
+/* ───────── Look v6: the feel of the game ─────────
+   Deep blue sky with light rays, gold-framed panels, chunky glossy buttons that
+   press down, slanted titles on an orange ribbon. Colours and shapes only: no art
+   or logos from the game. */
+:root {
+  --bg: #071038; --bg2: #0d1c58; --card: #112366; --card2: #183084; --line: #2c4bb0;
+  --text: #fff; --muted: #b9c7f2;
+  --hair: rgba(130,165,255,.3);
+  --gold: linear-gradient(180deg, #fff7b8 0%, #ffd43a 48%, #f08c00 100%);
+  --gold-edge: linear-gradient(180deg, #fff0a8, #d08a14 45%, #ffe17a 70%, #a8650a);
+  --blue-btn: linear-gradient(180deg, #5c8bff 0%, #2f5ae0 50%, #1c3cae 51%, #2446c4 100%);
+  --orange-btn: linear-gradient(180deg, #ffe98c 0%, #ffb12a 50%, #ff8a00 51%, #f07a00 100%);
+  --ink: #06103a;
+}
+body::before { background:
+  repeating-conic-gradient(from -90deg at 50% -10%, rgba(255,255,255,.045) 0 5deg, transparent 5deg 11deg),
+  radial-gradient(90% 38% at 50% -6%, rgba(255,175,40,.3), transparent 70%),
+  radial-gradient(120% 60% at 50% 115%, rgba(40,110,255,.35), transparent 70%),
+  linear-gradient(180deg, #0b1a5c, var(--bg) 60%); }
+
+/* Header: blue bar with a gold rim, gold slanted title */
+.top { background: linear-gradient(180deg, rgba(28,60,170,.96), rgba(9,22,80,.96)); border-bottom: 0; box-shadow: 0 2px 0 #c98a1c, 0 3px 0 #ffe17a, 0 6px 14px rgba(0,0,0,.45); }
+.top h1 { font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; padding-right: 4px;
+  background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #3a1700); }
+.top h1 .logo { color: inherit; background: none; }
+.sync-pill { background: rgba(0,0,0,.3); border: 1px solid var(--hair); }
+.back { color: #fff; }
+
+/* Section titles: slanted orange ribbon with a gold edge */
+main h2:not(.box h2, .row h2, .modal h2, .guide h2, .boss h2) { position: relative; z-index: 0; font-style: italic; text-transform: uppercase; letter-spacing: .4px; padding: 5px 4px 5px 14px; margin-left: -4px;
+  text-shadow: 0 2px 0 #2a0d00, 0 0 10px rgba(255,140,0,.35); }
+main h2:not(.box h2, .row h2, .modal h2, .guide h2, .boss h2)::before { content: ''; display: block; position: absolute; z-index: -1; inset: 0 8% 0 0; width: auto; height: auto; margin: 0; transform: skewX(-14deg); border-radius: 4px;
+  background: linear-gradient(90deg, #ff9a12, rgba(255,120,0,.55) 55%, rgba(255,120,0,0)); box-shadow: inset 4px 0 0 #ffe17a; }
+main > h2 > a, h2 > a { font-style: normal; text-transform: none; letter-spacing: 0; text-shadow: 0 1px 0 #000; }
+
+/* Panels: deep blue with a light-blue rim, like the game's windows */
+.box, .row, .bgroup, .unit, .reco-card, .cal-row, .bcard, .adv {
+  background: linear-gradient(180deg, #1a3390, #0e1f63) padding-box, linear-gradient(180deg, #9cb8ff, #2f50c0 40%, #1b2f86 70%, #6e8fff) border-box;
+  border: 2px solid transparent; box-shadow: 0 3px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.12); }
+.guide, .bcard:first-child { background: linear-gradient(180deg, #2a3a96, #121f63) padding-box, var(--gold-edge) border-box; }
+.bc-time, .rail-more b, .hero .n { font-style: italic; background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 #3a1700); }
+.bc-time.soon { background: linear-gradient(180deg, #ffd0c0, #ff4a2a); -webkit-background-clip: text; background-clip: text; }
+.rail-more { border: 2px dashed #4f6fd6; background: rgba(10,25,90,.6); }
+.empty { background: rgba(10,25,90,.6); border-color: #3f5fc8; }
+
+/* Buttons: glossy, dark outline, they press down when tapped */
+.btn { background: var(--blue-btn); border: 2px solid var(--ink); border-radius: 12px; color: #fff; font-weight: 800;
+  text-shadow: 0 1px 0 rgba(0,0,0,.55); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 3px 0 #030a2a; transition: transform .06s, box-shadow .06s; }
+.btn:active { transform: translateY(2px); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 1px 0 #030a2a; }
+.btn.primary, .own-btn.on, .toolbar .mark-btn.on { background: var(--orange-btn); border-color: #4a1d00; color: #3a1500; text-shadow: 0 1px 0 rgba(255,255,255,.45); box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 3px 0 #5a2400; }
+.wish-btn.on { background: linear-gradient(180deg, #ffb3d6, #ff4f9a 50%, #e8247a 51%, #f03a8a); border-color: #4a0025; color: #fff; }
+.icon-btn, .tbtn { background: var(--blue-btn); border: 2px solid var(--ink); box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 2px 0 #030a2a; }
+
+/* Filters */
+.chip { background: linear-gradient(180deg, #24409e, #142a72); border: 1.5px solid #4565d0; color: #e6ecff; box-shadow: inset 0 1px 0 rgba(255,255,255,.18); font-weight: 700; }
+.chip.on, .seg button.on { background: var(--orange-btn); border-color: #5a2400; color: #3a1500; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 #5a2400; }
+.chip.mine.on { background: var(--gold); border-color: #5a2400; color: #3a1500; }
+.chip.t-agl.on, .chip.t-teq.on, .chip.t-int.on, .chip.t-str.on, .chip.t-phy.on { border-color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 0 rgba(0,0,0,.45); text-shadow: 0 1px 0 rgba(0,0,0,.4); }
+.seg { background: rgba(4,12,50,.7); border: 2px solid #2f4cb0; }
+.search, .toolbar select, .adv-sec select { background-color: rgba(4,12,50,.75); border: 2px solid #3a5bc8; box-shadow: inset 0 2px 6px rgba(0,0,0,.45); }
+.search:focus { background-color: rgba(4,12,50,.9); border-color: #ffc84a; box-shadow: 0 0 0 3px rgba(255,200,74,.25); }
+.subtabs { border-bottom-color: #2f4cb0; }
+.subtabs a.on { color: #ffe17a; }
+.subtabs a.on::after { height: 4px; background: var(--gold); box-shadow: 0 0 8px rgba(255,190,40,.6); }
+
+/* Card tiles: a frame in the card's type colour, like the box in the game */
+.tile .pic { border-radius: 10px; background: radial-gradient(circle at 50% 38%, rgba(var(--k),.6), rgba(var(--k),.14) 72%), #081446;
+  box-shadow: 0 0 0 2px rgb(var(--k)), 0 0 0 3.5px var(--ink), 0 4px 0 2px rgba(0,0,0,.35), inset 0 0 14px rgba(0,0,0,.5); }
+.tile .nm { font-weight: 600; text-shadow: 0 1px 0 rgba(0,0,0,.6); }
+.tile .flag { font-style: italic; font-weight: 900; color: #fff; background: linear-gradient(180deg, #ff8a4a, #e3260c); border: 1px solid #4a0a00; text-shadow: 0 1px 0 rgba(0,0,0,.4); }
+.tile .flag.eza { background: linear-gradient(180deg, #f4ecff, #b99cff); color: #2a0d6a; text-shadow: none; }
+.tile .flag.item { background: linear-gradient(180deg, #8af0b4, #23a85c); color: #032311; text-shadow: none; }
+.rt i { border: 1px solid rgba(0,0,0,.6); }
+.rt .r-lr { background: linear-gradient(90deg, #ff5a7a, #ffb52a, #74f07a, #45c8ff, #b77bff); color: #1a0d00; }
+.rt .r-ur { background: var(--gold); color: #3a1500; }
+.rt .r-ssr { background: linear-gradient(180deg, #ffffff, #b9bfd4 55%, #8a90a8); color: #1b1b24; }
+
+/* Bottom bar: blue with a gold rim; the current section on a glossy orange plate */
+.nav { background: linear-gradient(180deg, #17318e, #081548); border-top: 0; box-shadow: 0 -2px 0 #c98a1c, 0 -3px 0 #ffe17a, 0 -6px 14px rgba(0,0,0,.45); }
+.nav a { color: #b9c7f2; text-shadow: 0 1px 0 rgba(0,0,0,.6); }
+.nav a::before { box-sizing: border-box; background: var(--orange-btn); border: 2px solid #4a1d00; box-shadow: inset 0 2px 0 rgba(255,255,255,.55), 0 2px 0 #4a1d00; border-radius: 12px; }
+.nav a.on { color: #ffe17a; }
+
+/* Home shortcuts: small gold-rimmed plates */
+.quick a, .quick a:nth-child(2), .quick a:nth-child(3) { background: linear-gradient(180deg, #1f3a9c, #0e1f63) padding-box, var(--gold-edge) border-box; border: 2px solid transparent; box-shadow: 0 3px 0 rgba(0,0,0,.4); }
+.quick b { font-style: italic; color: #ffe17a; text-shadow: 0 2px 0 #3a1700; }
+.quick span { color: #dfe6ff; }
+
+/* Windows and notices */
+.modal { background: linear-gradient(180deg, #1d3896, #0d1c5c) padding-box, var(--gold-edge) border-box; border: 3px solid transparent; }
+.toast { background: linear-gradient(180deg, #1d3896, #0d1c5c); border: 2px solid #ffc84a; color: #fff; }
+.boss { border-left-width: 5px; }
+.boss-name { font-style: italic; text-shadow: 0 2px 0 #000; }
+.date-head { color: #dfe6ff; font-weight: 700; }
+.nav a { justify-content: flex-start; padding-top: 9px; gap: 7px; }
+.nav a::before { top: 5px; height: 32px; }
