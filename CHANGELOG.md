@@ -10,7 +10,7 @@ Las actualizaciones automáticas de datos ("Datos actualizados") no cambian la v
 Las novedades que todavía están en la beta van en [NEXT.md](NEXT.md). Cómo se publica: [RELEASING.md](RELEASING.md).
 
 ## 2.11.0 — 2026-12-30
-- **🛡 Guía de eventos difíciles** (Zona Roja, Supreme Magnificent Battle, Super Battle Road y demás eventos de desafío):
+- **🛡 Guía de eventos difíciles** (Zona Roja, Supreme Magnificent Battle, Extreme Super Battle Road y demás eventos de desafío con fases de Super 2 o más):
   - En **Eventos**, los que tienen guía llevan un 🛡 y se abren dentro de la app (botón «🛡 Con guía» para verlos todos).
   - Cada evento muestra sus **fases** con el rival, la dificultad, un resumen («2 formas · hasta 8 ataques · −70% daño») y las Dragon Stones de sus misiones.
   - En cada fase, **«Qué necesitas para ganar»**, sacado de los datos del rival: qué tipo le pega más y cuál evitar, a qué es inmune (y qué cartas no sirven por eso), si anula la esquiva, cuánto daño reduce, cuántas veces ataca, si anula los golpes flojos, si se hace más fuerte con los turnos o los golpes… Cada consejo lleva el efecto que ayuda (Reduce el daño, Guardia, Acumula ATK…): al tocarlo salen las cartas que lo tienen.
