@@ -40,18 +40,18 @@
       "trend": "same"
      },
      {
-      "id": "1034121",
-      "cardId": "1034120",
-      "title": "Mastery of Perfected Power",
-      "name": "Perfect Cell",
-      "trend": "up"
-     },
-     {
       "id": "1034151",
       "cardId": "1034150",
       "title": "Transcendent Existence",
       "name": "Buu (Kid)",
-      "trend": "down"
+      "trend": "same"
+     },
+     {
+      "id": "1034071",
+      "cardId": "1034070",
+      "title": "Release of Mighty Power",
+      "name": "Super Saiyan Gohan (Youth)",
+      "trend": "up"
      }
     ]
    },
@@ -60,17 +60,17 @@
     "ranks": "7-12",
     "units": [
      {
-      "id": "1034071",
-      "cardId": "1034070",
-      "title": "Release of Mighty Power",
-      "name": "Super Saiyan Gohan (Youth)",
-      "trend": "same"
+      "id": "1034121",
+      "cardId": "1034120",
+      "title": "Mastery of Perfected Power",
+      "name": "Perfect Cell",
+      "trend": "down"
      },
      {
-      "id": "1033841",
-      "cardId": "1033840",
-      "title": "Earth-Blanketing Army",
-      "name": "Metal Cooler Army",
+      "id": "1034901",
+      "cardId": "1034900",
+      "title": "Raging Golden Power",
+      "name": "Super Saiyan Bardock",
       "trend": "same"
      },
      {
@@ -81,25 +81,25 @@
       "trend": "same"
      },
      {
+      "id": "1033841",
+      "cardId": "1033840",
+      "title": "Earth-Blanketing Army",
+      "name": "Metal Cooler Army",
+      "trend": "down"
+     },
+     {
       "id": "1012931",
       "cardId": "1012930",
       "title": "Fused Fighting Force",
       "name": "Super Saiyan Goku (Angel) & Super Saiyan Vegeta (Angel)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1034591",
       "cardId": "1034590",
       "title": "Shifting Fate",
       "name": "Super Saiyan Trunks (Teen)",
-      "trend": "same"
-     },
-     {
-      "id": "1026611",
-      "cardId": "1026610",
-      "title": "A Quest That Makes Wishes Come True",
-      "name": "Bulma (Youth)",
-      "trend": "same"
+      "trend": "down"
      }
     ]
    },
@@ -108,25 +108,25 @@
     "ranks": "13-20",
     "units": [
      {
+      "id": "1026611",
+      "cardId": "1026610",
+      "title": "A Quest That Makes Wishes Come True",
+      "name": "Bulma (Youth)",
+      "trend": "down"
+     },
+     {
       "id": "1032311",
       "cardId": "1032310",
       "title": "Threat of the Third Eye",
       "name": "Third Eye Gomah",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1032551",
       "cardId": "1032550",
       "title": "Maximum-Power Battle",
       "name": "Super Saiyan 4 Goku (DAIMA)",
-      "trend": "same"
-     },
-     {
-      "id": "1012901",
-      "cardId": "1012900",
-      "title": "Fused Super Power",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1032881",
@@ -136,32 +136,32 @@
       "trend": "same"
      },
      {
+      "id": "1012901",
+      "cardId": "1012900",
+      "title": "Fused Super Power",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
+      "trend": "down"
+     },
+     {
+      "id": "1034961",
+      "cardId": "1034960",
+      "title": "Ambition-Driven Super Power",
+      "name": "Gohan (Youth)",
+      "trend": "same"
+     },
+     {
       "id": "1034301",
       "cardId": "1034300",
       "title": "Grand Assault Leading Allies",
       "name": "Super Saiyan 3 Goku (Mini) (DAIMA)",
-      "trend": "same"
+      "trend": "down"
      },
      {
       "id": "1024931",
       "cardId": "1024930",
       "title": "Infinite Terror",
       "name": "Metal Cooler",
-      "trend": "same"
-     },
-     {
-      "id": "1031391",
-      "cardId": "1031390",
-      "title": "Furious Final Battle in the Future",
-      "name": "Super Saiyan God SS Goku + Super Saiyan God SS Vegeta",
-      "trend": "up"
-     },
-     {
-      "id": "1027001",
-      "cardId": "1027000",
-      "title": "Super Power Counterattack",
-      "name": "Super Saiyan Trunks (Teen)",
-      "trend": "up"
+      "trend": "down"
      }
     ]
    },
@@ -170,10 +170,31 @@
     "ranks": "21-30",
     "units": [
      {
+      "id": "1027001",
+      "cardId": "1027000",
+      "title": "Super Power Counterattack",
+      "name": "Super Saiyan Trunks (Teen)",
+      "trend": "up"
+     },
+     {
+      "id": "1031391",
+      "cardId": "1031390",
+      "title": "Furious Final Battle in the Future",
+      "name": "Super Saiyan God SS Goku + Super Saiyan God SS Vegeta",
+      "trend": "down"
+     },
+     {
       "id": "1024861",
       "cardId": "1024860",
       "title": "Extraordinary Super Warrior",
       "name": "Super Saiyan Goku",
+      "trend": "down"
+     },
+     {
+      "id": "1033821",
+      "cardId": "1033820",
+      "title": "Epic Battle of Divine Scale",
+      "name": "Super Saiyan God Goku",
       "trend": "down"
      },
      {
@@ -184,27 +205,6 @@
       "trend": "down"
      },
      {
-      "id": "1033011",
-      "cardId": "1033010",
-      "title": "Battle to Resurrect the Majin",
-      "name": "Dabura",
-      "trend": "same"
-     },
-     {
-      "id": "1033821",
-      "cardId": "1033820",
-      "title": "Epic Battle of Divine Scale",
-      "name": "Super Saiyan God Goku",
-      "trend": "down"
-     },
-     {
-      "id": "1026431",
-      "cardId": "1026430",
-      "title": "Destructive Scattershot Strike",
-      "name": "Buu (Super)",
-      "trend": "up"
-     },
-     {
       "id": "1025731",
       "cardId": "1025730",
       "title": "Universe's Last Hope",
@@ -212,11 +212,18 @@
       "trend": "same"
      },
      {
-      "id": "1033941",
-      "cardId": "1033940",
-      "title": "Supreme Tree of Might",
-      "name": "Turles",
+      "id": "1033011",
+      "cardId": "1033010",
+      "title": "Battle to Resurrect the Majin",
+      "name": "Dabura",
       "trend": "down"
+     },
+     {
+      "id": "1026431",
+      "cardId": "1026430",
+      "title": "Destructive Scattershot Strike",
+      "name": "Buu (Super)",
+      "trend": "same"
      },
      {
       "id": "1034341",
@@ -226,17 +233,10 @@
       "trend": "down"
      },
      {
-      "id": "1031471",
-      "cardId": "1031470",
-      "title": "Fighter of Ultimate Radiance",
-      "name": "Super Saiyan 4 Gogeta",
-      "trend": "up"
-     },
-     {
-      "id": "1026161",
-      "cardId": "1026160",
-      "title": "A Soul Pumped Up in Battle",
-      "name": "Goku",
+      "id": "1033941",
+      "cardId": "1033940",
+      "title": "Supreme Tree of Might",
+      "name": "Turles",
       "trend": "down"
      }
     ]
@@ -246,18 +246,39 @@
     "ranks": "31-42",
     "units": [
      {
-      "id": "1034091",
-      "cardId": "1034090",
-      "title": "Opportunity to Rebuild",
-      "name": "Super Saiyan Trunks (Future)",
-      "trend": "up"
+      "id": "1031471",
+      "cardId": "1031470",
+      "title": "Fighter of Ultimate Radiance",
+      "name": "Super Saiyan 4 Gogeta",
+      "trend": "same"
+     },
+     {
+      "id": "1034991",
+      "cardId": "1034990",
+      "title": "Evil Thrust",
+      "name": "Full Power Boujack",
+      "trend": "same"
+     },
+     {
+      "id": "1026161",
+      "cardId": "1026160",
+      "title": "A Soul Pumped Up in Battle",
+      "name": "Goku",
+      "trend": "down"
      },
      {
       "id": "1024831",
       "cardId": "1024830",
       "title": "Planet-Crushing Blow",
       "name": "Cooler (Final Form)",
-      "trend": "same"
+      "trend": "down"
+     },
+     {
+      "id": "1034091",
+      "cardId": "1034090",
+      "title": "Opportunity to Rebuild",
+      "name": "Super Saiyan Trunks (Future)",
+      "trend": "down"
      },
      {
       "id": "1034221",
@@ -271,34 +292,13 @@
       "cardId": "1027620",
       "title": "Exploding Fist",
       "name": "Super Saiyan 3 Goku",
-      "trend": "same"
-     },
-     {
-      "id": "1034381",
-      "cardId": "1034380",
-      "title": "Cataclysmic Calamity",
-      "name": "Cell Max",
-      "trend": "up"
+      "trend": "down"
      },
      {
       "id": "1013541",
       "cardId": "1013540",
       "title": "Transdimensional Instinct",
       "name": "Goku (Ultra Instinct -Sign-)",
-      "trend": "down"
-     },
-     {
-      "id": "1024351",
-      "cardId": "1024350",
-      "title": "Universe-Shaking Strike",
-      "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
-      "trend": "up"
-     },
-     {
-      "id": "1026251",
-      "cardId": "1026250",
-      "title": "Fighter Entrusted with Allies' Wishes",
-      "name": "Super Saiyan God Goku",
       "trend": "down"
      },
      {
@@ -309,25 +309,25 @@
       "trend": "up"
      },
      {
-      "id": "1032361",
-      "cardId": "1032360",
-      "title": "Cooperation for Justice",
-      "name": "Ultimate Gohan + Gamma 1",
+      "id": "1026251",
+      "cardId": "1026250",
+      "title": "Fighter Entrusted with Allies' Wishes",
+      "name": "Super Saiyan God Goku",
       "trend": "down"
      },
      {
-      "id": "1010901",
-      "cardId": "1010900",
-      "title": "Extraordinary Friendship",
-      "name": "Hercule",
-      "trend": "up"
+      "id": "1034381",
+      "cardId": "1034380",
+      "title": "Cataclysmic Calamity",
+      "name": "Cell Max",
+      "trend": "down"
      },
      {
-      "id": "1024891",
-      "cardId": "1024890",
-      "title": "Full-Power Final Showdown",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
-      "trend": "up"
+      "id": "1024351",
+      "cardId": "1024350",
+      "title": "Universe-Shaking Strike",
+      "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
+      "trend": "down"
      }
     ]
    },
@@ -336,10 +336,31 @@
     "ranks": "43-54",
     "units": [
      {
+      "id": "1024891",
+      "cardId": "1024890",
+      "title": "Full-Power Final Showdown",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
+      "trend": "same"
+     },
+     {
+      "id": "1032361",
+      "cardId": "1032360",
+      "title": "Cooperation for Justice",
+      "name": "Ultimate Gohan + Gamma 1",
+      "trend": "down"
+     },
+     {
       "id": "1025771",
       "cardId": "1025770",
       "title": "Miracle-Making Final Showdown",
       "name": "Goku (GT) & Super Saiyan 4 Vegeta",
+      "trend": "down"
+     },
+     {
+      "id": "1010901",
+      "cardId": "1010900",
+      "title": "Extraordinary Friendship",
+      "name": "Hercule",
       "trend": "down"
      },
      {
@@ -354,34 +375,20 @@
       "cardId": "1032260",
       "title": "Spirited Showdown",
       "name": "Super Saiyan 4 Goku (Mini) (DAIMA)",
-      "trend": "same"
+      "trend": "down"
+     },
+     {
+      "id": "1031501",
+      "cardId": "1031500",
+      "title": "World Shrouded in Evil Power",
+      "name": "Omega Shenron",
+      "trend": "down"
      },
      {
       "id": "1009381",
       "cardId": "1009380",
       "title": "Reign of Terror",
       "name": "Frieza (1st Form)",
-      "trend": "up"
-     },
-     {
-      "id": "1020531",
-      "cardId": "1020530",
-      "title": "Power Taken From Others",
-      "name": "Majin Buu (Piccolo)",
-      "trend": "up"
-     },
-     {
-      "id": "1034171",
-      "cardId": "1034170",
-      "title": "Unleashed Ferocity",
-      "name": "Majin Buu (South Supreme Kai)",
-      "trend": "up"
-     },
-     {
-      "id": "1027601",
-      "cardId": "1027600",
-      "title": "Unity Forged in Another World",
-      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
       "trend": "down"
      },
      {
@@ -392,10 +399,51 @@
       "trend": "down"
      },
      {
-      "id": "1031501",
-      "cardId": "1031500",
-      "title": "World Shrouded in Evil Power",
-      "name": "Omega Shenron",
+      "id": "1025091",
+      "cardId": "1025090",
+      "title": "Battle Against the Fate of Annihilation",
+      "name": "Bardock",
+      "trend": "up"
+     },
+     {
+      "id": "1027601",
+      "cardId": "1027600",
+      "title": "Unity Forged in Another World",
+      "name": "Super Saiyan Trunks (Teen) & Super Saiyan Broly",
+      "trend": "down"
+     },
+     {
+      "id": "1034411",
+      "cardId": "1034410",
+      "title": "Key Figure of the Demon Realm Journey",
+      "name": "Panzy",
+      "trend": "down"
+     }
+    ]
+   },
+   {
+    "tier": "B+",
+    "ranks": "55-66",
+    "units": [
+     {
+      "id": "1020531",
+      "cardId": "1020530",
+      "title": "Power Taken From Others",
+      "name": "Majin Buu (Piccolo)",
+      "trend": "down"
+     },
+     {
+      "id": "1020311",
+      "cardId": "1020310",
+      "title": "True Ultra Instinct",
+      "name": "Goku (Ultra Instinct)",
+      "trend": "up"
+     },
+     {
+      "id": "1034171",
+      "cardId": "1034170",
+      "title": "Unleashed Ferocity",
+      "name": "Majin Buu (South Supreme Kai)",
       "trend": "down"
      },
      {
@@ -413,24 +461,18 @@
       "trend": "down"
      },
      {
-      "id": "1034411",
-      "cardId": "1034410",
-      "title": "Key Figure of the Demon Realm Journey",
-      "name": "Panzy",
+      "id": "1025561",
+      "cardId": "1025560",
+      "title": "Awakened Super Hero",
+      "name": "Ultimate Gohan",
       "trend": "down"
-     }
-    ]
-   },
-   {
-    "tier": "B+",
-    "ranks": "55-66",
-    "units": [
+     },
      {
-      "id": "1034001",
-      "cardId": "1034000",
-      "title": "Devastating Strike to Hell",
-      "name": "Frieza (2nd Form)",
-      "trend": "up"
+      "id": "1030431",
+      "cardId": "1030430",
+      "title": "Incomparable Radiance",
+      "name": "Super Saiyan Goku + Super Saiyan Vegeta (Angel)",
+      "trend": "same"
      },
      {
       "id": "1033551",
@@ -440,46 +482,11 @@
       "trend": "up"
      },
      {
-      "id": "1025561",
-      "cardId": "1025560",
-      "title": "Awakened Super Hero",
-      "name": "Ultimate Gohan",
+      "id": "1034001",
+      "cardId": "1034000",
+      "title": "Devastating Strike to Hell",
+      "name": "Frieza (2nd Form)",
       "trend": "down"
-     },
-     {
-      "id": "1034701",
-      "cardId": "1034700",
-      "title": "Force of Diverse Techniques",
-      "name": "Recoome + Guldo",
-      "trend": "down"
-     },
-     {
-      "id": "1030431",
-      "cardId": "1030430",
-      "title": "Incomparable Radiance",
-      "name": "Super Saiyan Goku + Super Saiyan Vegeta (Angel)",
-      "trend": "up"
-     },
-     {
-      "id": "1021721",
-      "cardId": "1021720",
-      "title": "Counterattack of Light",
-      "name": "Super Saiyan Trunks (Teen)",
-      "trend": "up"
-     },
-     {
-      "id": "1031591",
-      "cardId": "1031590",
-      "title": "Spirited New Generation",
-      "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
-      "trend": "down"
-     },
-     {
-      "id": "1034861",
-      "cardId": "1034860",
-      "title": "Valor Etched into History",
-      "name": "Hercule",
-      "trend": "up"
      },
      {
       "id": "1022421",
@@ -489,25 +496,18 @@
       "trend": "down"
      },
      {
-      "id": "1022471",
-      "cardId": "1022470",
-      "title": "Eerie Sense of Despair",
-      "name": "Frieza (3rd Form)",
-      "trend": "up"
-     },
-     {
-      "id": "1019361",
-      "cardId": "1019360",
-      "title": "Best Measure",
-      "name": "Whis",
+      "id": "1032581",
+      "cardId": "1032580",
+      "title": "Earth-Shattering Climax",
+      "name": "Super Saiyan 3 Vegeta (DAIMA)",
       "trend": "down"
      },
      {
-      "id": "1014371",
-      "cardId": "1014370",
-      "title": "Determined to Fight",
-      "name": "Goku (Kaioken)",
-      "trend": "up"
+      "id": "1031591",
+      "cardId": "1031590",
+      "title": "Spirited New Generation",
+      "name": "Super Saiyan Gohan (Teen) + Super Saiyan Trunks (Kid) & Super Saiyan Goten (Kid)",
+      "trend": "down"
      }
     ]
    },
@@ -516,10 +516,17 @@
     "ranks": "67-78",
     "units": [
      {
-      "id": "1032581",
-      "cardId": "1032580",
-      "title": "Earth-Shattering Climax",
-      "name": "Super Saiyan 3 Vegeta (DAIMA)",
+      "id": "1034701",
+      "cardId": "1034700",
+      "title": "Force of Diverse Techniques",
+      "name": "Recoome + Guldo",
+      "trend": "down"
+     },
+     {
+      "id": "1019361",
+      "cardId": "1019360",
+      "title": "Best Measure",
+      "name": "Whis",
       "trend": "down"
      },
      {
@@ -530,11 +537,32 @@
       "trend": "down"
      },
      {
+      "id": "1034861",
+      "cardId": "1034860",
+      "title": "Valor Etched into History",
+      "name": "Hercule",
+      "trend": "down"
+     },
+     {
+      "id": "1021721",
+      "cardId": "1021720",
+      "title": "Counterattack of Light",
+      "name": "Super Saiyan Trunks (Teen)",
+      "trend": "down"
+     },
+     {
       "id": "1033761",
       "cardId": "1033760",
       "title": "Breakthrough Amidst Adversity",
       "name": "Piccolo",
       "trend": "up"
+     },
+     {
+      "id": "1022471",
+      "cardId": "1022470",
+      "title": "Eerie Sense of Despair",
+      "name": "Frieza (3rd Form)",
+      "trend": "down"
      },
      {
       "id": "1031431",
@@ -544,10 +572,17 @@
       "trend": "down"
      },
      {
-      "id": "1022451",
-      "cardId": "1022450",
-      "title": "Exceptional Wisdom",
-      "name": "Piccolo",
+      "id": "1014371",
+      "cardId": "1014370",
+      "title": "Determined to Fight",
+      "name": "Goku (Kaioken)",
+      "trend": "down"
+     },
+     {
+      "id": "1022701",
+      "cardId": "1022700",
+      "title": "Wicked Life Form's Superiority Complex",
+      "name": "Cell (2nd Form)",
       "trend": "down"
      },
      {
@@ -558,46 +593,11 @@
       "trend": "down"
      },
      {
-      "id": "1020311",
-      "cardId": "1020310",
-      "title": "True Ultra Instinct",
-      "name": "Goku (Ultra Instinct)",
-      "trend": "down"
-     },
-     {
-      "id": "1022701",
-      "cardId": "1022700",
-      "title": "Wicked Life Form's Superiority Complex",
-      "name": "Cell (2nd Form)",
-      "trend": "up"
-     },
-     {
-      "id": "1034731",
-      "cardId": "1034730",
-      "title": "Magnificent Act of Justice",
-      "name": "Great Saiyaman 2",
-      "trend": "up"
-     },
-     {
-      "id": "1033731",
-      "cardId": "1033730",
-      "title": "Entrusted Trump Card",
-      "name": "Chiaotzu & Captain Ginyu",
-      "trend": "up"
-     },
-     {
-      "id": "1013391",
-      "cardId": "1013390",
-      "title": "Blazing Love and Burning Justice",
-      "name": "Great Saiyaman 1 & 2",
-      "trend": "up"
-     },
-     {
-      "id": "1033591",
-      "cardId": "1033590",
-      "title": "Super Saiyan God of Successive Mutations",
-      "name": "Super Saiyan God Vegeta (Ultra Supervillain)",
-      "trend": "up"
+      "id": "1007391",
+      "cardId": "1007390",
+      "title": "Fire of Vengeance",
+      "name": "Golden Frieza",
+      "trend": "same"
      }
     ]
    },
@@ -613,38 +613,24 @@
       "trend": "up"
      },
      {
-      "id": "1032711",
-      "cardId": "1032710",
-      "title": "Luud Cult's God of Destruction",
-      "name": "Luud",
-      "trend": "down"
-     },
-     {
-      "id": "1025591",
-      "cardId": "1025590",
-      "title": "Exploding Latent Power",
-      "name": "Piccolo (Power Awakening)",
-      "trend": "down"
-     },
-     {
-      "id": "1013771",
-      "cardId": "1013770",
-      "title": "Global Harmony Through Destruction",
-      "name": "Beerus & Whis",
-      "trend": "down"
-     },
-     {
       "id": "1022381",
       "cardId": "1022380",
       "title": "Divine Warriors with Infinite Power",
       "name": "Super Saiyan God Goku & Super Saiyan God Vegeta",
-      "trend": "same"
+      "trend": "up"
      },
      {
-      "id": "1034691",
-      "cardId": "1034690",
-      "title": "Chaos-Bringing Secret Technique",
-      "name": "Ginyu (Goku)",
+      "id": "1022451",
+      "cardId": "1022450",
+      "title": "Exceptional Wisdom",
+      "name": "Piccolo",
+      "trend": "down"
+     },
+     {
+      "id": "1033591",
+      "cardId": "1033590",
+      "title": "Super Saiyan God of Successive Mutations",
+      "name": "Super Saiyan God Vegeta (Ultra Supervillain)",
       "trend": "up"
      },
      {
@@ -655,27 +641,6 @@
       "trend": "down"
      },
      {
-      "id": "1033871",
-      "cardId": "1033870",
-      "title": "Overhead Surprise Attack",
-      "name": "King Cold",
-      "trend": "down"
-     },
-     {
-      "id": "1032331",
-      "cardId": "1032330",
-      "title": "Alliance of Justice",
-      "name": "Gamma 2 + Piccolo (Power Awakening)",
-      "trend": "down"
-     },
-     {
-      "id": "1024991",
-      "cardId": "1024990",
-      "title": "Stamina to Attack Evil",
-      "name": "Pan (GT)",
-      "trend": "down"
-     },
-     {
       "id": "1023981",
       "cardId": "1023980",
       "title": "Brief Paternal Moment",
@@ -683,10 +648,45 @@
       "trend": "down"
      },
      {
-      "id": "1009091",
-      "cardId": "1009090",
-      "title": "Open the Gates of Hell",
-      "name": "Cooler (Final Form)",
+      "id": "1027821",
+      "cardId": "1027820",
+      "title": "Long-Standing Mission",
+      "name": "Tapion",
+      "trend": "up"
+     },
+     {
+      "id": "1013771",
+      "cardId": "1013770",
+      "title": "Global Harmony Through Destruction",
+      "name": "Beerus & Whis",
+      "trend": "down"
+     },
+     {
+      "id": "1034731",
+      "cardId": "1034730",
+      "title": "Magnificent Act of Justice",
+      "name": "Great Saiyaman 2",
+      "trend": "down"
+     },
+     {
+      "id": "1025591",
+      "cardId": "1025590",
+      "title": "Exploding Latent Power",
+      "name": "Piccolo (Power Awakening)",
+      "trend": "down"
+     },
+     {
+      "id": "1032711",
+      "cardId": "1032710",
+      "title": "Luud Cult's God of Destruction",
+      "name": "Luud",
+      "trend": "down"
+     },
+     {
+      "id": "1033871",
+      "cardId": "1033870",
+      "title": "Overhead Surprise Attack",
+      "name": "King Cold",
       "trend": "down"
      }
     ]
@@ -694,26 +694,10 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-10T13:24:39.895Z"
+  "updated": "2026-12-30T15:13:21.023Z"
  },
  "events": {
   "items": [
-   {
-    "title": "Training in the Clouds",
-    "group": "Story",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/story/287",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_287.png",
-    "stones": 2
-   },
-   {
-    "title": "Venture into the Snowfield! Goku's Gratitude",
-    "group": "Story",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/story/1232",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1232.png",
-    "stones": 1
-   },
    {
     "title": "Tale of Super Warriors [Dragon Ball Edition]",
     "group": "Story",
@@ -771,7 +755,7 @@
     "stones": 18
    },
    {
-    "title": "Super Warrior Memorial \n[Goku and the God of Destruction]",
+    "title": "Super Warrior Memorial [Goku and the God of Destruction]",
     "group": "Story",
     "active": true,
     "url": "https://dokkanstats.com/en/events/story/1306",
@@ -875,7 +859,7 @@
     "stones": 15
    },
    {
-    "title": "Ruler of the Universe and the Warrior Race: \nEmperor's Intentions",
+    "title": "Ruler of the Universe and the Warrior Race: Emperor's Intentions",
     "group": "Story",
     "active": true,
     "url": "https://dokkanstats.com/en/events/story/392",
@@ -891,7 +875,7 @@
     "stones": 13
    },
    {
-    "title": "Ruler of the Universe and the Warrior Race: \nLegend of the Super Saiyan",
+    "title": "Ruler of the Universe and the Warrior Race: Legend of the Super Saiyan",
     "group": "Story",
     "active": true,
     "url": "https://dokkanstats.com/en/events/story/389",
@@ -1435,23 +1419,23 @@
     "stones": 2
    },
    {
-    "title": "Stay Alive! Fight for Survival",
+    "title": "Ultimate Leveling Up! Chamber of Spirit and Time",
     "group": "Bonus",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/bonus/1212",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1212.png",
+    "url": "https://dokkanstats.com/en/events/bonus/298",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_298.png",
     "stones": 2
    },
    {
-    "title": "Awakened Power! A Trial Towards New Horizons",
+    "title": "Clash Between Wisdom and Power",
     "group": "Bonus",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/bonus/1231",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1231.png",
+    "url": "https://dokkanstats.com/en/events/bonus/1236",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1236.png",
     "stones": 1
    },
    {
-    "title": "In Search of Greater Power! \nGod-Level Intensive Training",
+    "title": "In Search of Greater Power! God-Level Intensive Training",
     "group": "Bonus",
     "active": true,
     "url": "https://dokkanstats.com/en/events/bonus/1211",
@@ -1483,7 +1467,7 @@
     "stones": 1
    },
    {
-    "title": "Study Hard, Play Hard! \nTurtle School's Intensive Training",
+    "title": "Study Hard, Play Hard! Turtle School's Intensive Training",
     "group": "Bonus",
     "active": true,
     "url": "https://dokkanstats.com/en/events/bonus/223",
@@ -1531,6 +1515,22 @@
     "stones": 2
    },
    {
+    "title": "Transcendent Awakening Surpassing the Strongest",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/555",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_555_2.png",
+    "stones": 4
+   },
+   {
+    "title": "Tyrannical Galactic Warrior",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/562",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_562_2.png",
+    "stones": 13
+   },
+   {
     "title": "Hero Bound by Fate",
     "group": "Growth",
     "active": true,
@@ -1547,7 +1547,7 @@
     "stones": 48
    },
    {
-    "title": "Hero Extermination Plan \nEvil Powers Strike Back",
+    "title": "Hero Extermination Plan Evil Powers Strike Back",
     "group": "Growth",
     "active": true,
     "url": "https://dokkanstats.com/en/events/growth/320",
@@ -1587,19 +1587,19 @@
     "stones": 17
    },
    {
-    "title": "Summit of the Universe",
+    "title": "Pride-Staked Awakening",
     "group": "Growth",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/613",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_613.png",
-    "stones": 5
+    "url": "https://dokkanstats.com/en/events/growth/615",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_615.png",
+    "stones": 4
    },
    {
-    "title": "Inherited Power",
+    "title": "Howl! The Last Tri-Beam",
     "group": "Growth",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/619",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_619.png",
+    "url": "https://dokkanstats.com/en/events/growth/609",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_609.png",
     "stones": 4
    },
    {
@@ -2123,14 +2123,6 @@
     "stones": 2
    },
    {
-    "title": "Transcendent Awakening Surpassing the Strongest",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/555",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_555.png",
-    "stones": 2
-   },
-   {
     "title": "Fusion Android Born of Hatred",
     "group": "Growth",
     "active": true,
@@ -2155,14 +2147,6 @@
     "stones": 13
    },
    {
-    "title": "Tyrannical Galactic Warrior",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/562",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_562.png",
-    "stones": 11
-   },
-   {
     "title": "Otherworld's Dominant Power",
     "group": "Growth",
     "active": true,
@@ -2171,7 +2155,7 @@
     "stones": 2
    },
    {
-    "title": "Playing With Mischief-Makers! \nNext-Generation Rising Stars",
+    "title": "Playing With Mischief-Makers! Next-Generation Rising Stars",
     "group": "Growth",
     "active": true,
     "url": "https://dokkanstats.com/en/events/growth/564",
@@ -2507,7 +2491,7 @@
     "stones": 12
    },
    {
-    "title": "Body, Soul and Power Unleashed! \nWarriors Aiming for the Top",
+    "title": "Body, Soul and Power Unleashed! Warriors Aiming for the Top",
     "group": "Growth",
     "active": true,
     "url": "https://dokkanstats.com/en/events/growth/560",
@@ -2539,6 +2523,14 @@
     "stones": 22
    },
    {
+    "title": "The Ancient Space Pirate",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/420",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_420_R2.png",
+    "stones": 25
+   },
+   {
     "title": "Extreme Z-Area Team Bardock Edition",
     "group": "Growth",
     "active": true,
@@ -2563,27 +2555,19 @@
     "stones": 8
    },
    {
-    "title": "Mercenary Tao Strikes Back",
+    "title": "Savage Sovereign",
     "group": "Growth",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/404",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_404_R2.png",
-    "stones": 23
-   },
-   {
-    "title": "The Masked Martial Artist",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/413",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_413_R2.png",
+    "url": "https://dokkanstats.com/en/events/growth/409",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_409_R2.png",
     "stones": 25
    },
    {
-    "title": "The Time-Traveling Warrior",
+    "title": "Gentle Destroyer",
     "group": "Growth",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/414",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_414_R2.png",
+    "url": "https://dokkanstats.com/en/events/growth/415",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_415_R2.png",
     "stones": 25
    },
    {
@@ -2763,6 +2747,14 @@
     "stones": 15
    },
    {
+    "title": "Inherited Power",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/619",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_619.png",
+    "stones": 4
+   },
+   {
     "title": "Bringer of Destruction and Nightmares",
     "group": "Growth",
     "active": true,
@@ -2787,20 +2779,20 @@
     "stones": 4
    },
    {
-    "title": "Pride-Staked Awakening",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/615",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_615.png",
-    "stones": 4
-   },
-   {
     "title": "Protector of Future Peace",
     "group": "Growth",
     "active": true,
     "url": "https://dokkanstats.com/en/events/growth/614",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_614.png",
     "stones": 4
+   },
+   {
+    "title": "Summit of the Universe",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/613",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_613.png",
+    "stones": 5
    },
    {
     "title": "Transcended Warrior",
@@ -2825,14 +2817,6 @@
     "url": "https://dokkanstats.com/en/events/growth/610",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_610.png",
     "stones": 3
-   },
-   {
-    "title": "Howl! The Last Tri-Beam",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/609",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_609.png",
-    "stones": 4
    },
    {
     "title": "Limit-Breaking Savior",
@@ -2891,14 +2875,6 @@
     "stones": 25
    },
    {
-    "title": "The Ancient Space Pirate",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/420",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_420_R2.png",
-    "stones": 25
-   },
-   {
     "title": "Success? Fail? A Fusion of Super Forces",
     "group": "Growth",
     "active": true,
@@ -2923,11 +2899,19 @@
     "stones": 25
    },
    {
-    "title": "Gentle Destroyer",
+    "title": "The Time-Traveling Warrior",
     "group": "Growth",
     "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/415",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_415_R2.png",
+    "url": "https://dokkanstats.com/en/events/growth/414",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_414_R2.png",
+    "stones": 25
+   },
+   {
+    "title": "The Masked Martial Artist",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/413",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_413_R2.png",
     "stones": 25
    },
    {
@@ -2944,14 +2928,6 @@
     "active": true,
     "url": "https://dokkanstats.com/en/events/growth/411",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_411_R2.png",
-    "stones": 25
-   },
-   {
-    "title": "Savage Sovereign",
-    "group": "Growth",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/growth/409",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_409_R2.png",
     "stones": 25
    },
    {
@@ -2979,6 +2955,14 @@
     "stones": 23
    },
    {
+    "title": "Mercenary Tao Strikes Back",
+    "group": "Growth",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/growth/404",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_404_R2.png",
+    "stones": 23
+   },
+   {
     "title": "Fearsome Super Elite",
     "group": "Growth",
     "active": true,
@@ -3003,20 +2987,36 @@
     "stones": 0
    },
    {
-    "title": "Beast of Rancor! Hirudegarn",
-    "group": "Challenge",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/challenge/1786",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1786.png",
-    "stones": 16
-   },
-   {
     "title": "Ultimate Red Zone: RE \n[Dragon Ball Super: Beerus Edition]",
     "group": "Challenge",
     "active": true,
     "url": "https://dokkanstats.com/en/events/challenge/1784",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1784.png",
-    "stones": 33
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1784_A.png",
+    "stones": 55
+   },
+   {
+    "title": "Scout Battle [Boujack Brigade]",
+    "group": "Challenge",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/challenge/1794",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1794.png",
+    "stones": 26
+   },
+   {
+    "title": "Furious Charge! Breaking the Siege",
+    "group": "Challenge",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/challenge/1787",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1787.png",
+    "stones": 32
+   },
+   {
+    "title": "Ultimate Red Zone: RE [Wicked Bloodline Edition]",
+    "group": "Challenge",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/challenge/1785",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1785.png",
+    "stones": 44
    },
    {
     "title": "Universe-Wide Celebration! Meteor Survival",
@@ -3144,7 +3144,7 @@
     "active": true,
     "url": "https://dokkanstats.com/en/events/challenge/1751",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1751.png",
-    "stones": 165
+    "stones": 187
    },
    {
     "title": "11th Anniversary! Special Battle Part 2",
@@ -3216,7 +3216,7 @@
     "active": true,
     "url": "https://dokkanstats.com/en/events/challenge/1728",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_1728.png",
-    "stones": 264
+    "stones": 308
    },
    {
     "title": "Intensifying Fights",
@@ -3408,7 +3408,15 @@
     "active": true,
     "url": "https://dokkanstats.com/en/events/challenge/712",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_712.png",
-    "stones": 170
+    "stones": 185
+   },
+   {
+    "title": "Extreme Z-Battle 217 - Bardock",
+    "group": "Z-Battles",
+    "active": true,
+    "url": "https://dokkanstats.com/en/events/z-battles/217",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_zbattle_217.png",
+    "stones": 34
    },
    {
     "title": "Extreme Z-Battle 216 - Tapion & Minotia",
@@ -4800,7 +4808,7 @@
     "active": true,
     "url": "https://dokkanstats.com/en/events/z-battles/22",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_zbattle_022.png",
-    "stones": 34
+    "stones": 36
    },
    {
     "title": "Extreme Z-Battle 18 - Super Saiyan Vegeta Jr.",
@@ -5093,154 +5101,680 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/events/",
-  "updated": "2026-12-10T11:55:23.782Z"
+  "updated": "2026-12-30T15:35:33.899Z"
  },
  "news": {
   "items": [
    {
-    "id": "107239",
-    "title": "Dokkan Frontier \"Androids/Cell Saga\"!",
-    "url": "https://dokkan.fyi/news/107239",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_dokkan-frontier_2002_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 10, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-10T05:00:00.000Z"
-   },
-   {
-    "id": "107542",
-    "title": "Quest Dokkan Story Area 44 Is Here!",
-    "url": "https://dokkan.fyi/news/107542",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_adventure_44_1_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 8, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-08T05:00:00.000Z"
-   },
-   {
-    "id": "107541",
-    "title": "Explosive Heat! Wintertime Campaign!",
-    "url": "https://dokkan.fyi/news/107541",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20261128_small.png",
+    "id": "106497",
+    "title": "Today Is Dokkan Special Day!",
+    "url": "https://dokkan.fyi/news/106497",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_plain_camp_-20250515-_small.png",
     "tags": [
      "Campaign",
      "News"
     ],
-    "date": "Dec 8, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-08T05:00:00.000Z"
+    "date": "Dec 30, 2026, 12:00 AM GMT+0",
+    "iso": "2026-12-30T00:00:00.000Z"
    },
    {
-    "id": "106928",
-    "title": "Stay Alive! Fight for Survival!",
-    "url": "https://dokkan.fyi/news/106928",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1212_small.png",
+    "id": "105949",
+    "title": "Ultimate Leveling Up! Chamber of Spirit and Time!",
+    "url": "https://dokkan.fyi/news/105949",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_event_298_small.png",
     "tags": [
      "Event"
     ],
-    "date": "Dec 8, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-08T05:00:00.000Z"
+    "date": "Dec 30, 2026, 12:00 AM GMT+0",
+    "iso": "2026-12-30T00:00:00.000Z"
    },
    {
-    "id": "105798",
-    "title": "Training in the Clouds!",
-    "url": "https://dokkan.fyi/news/105798",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_287_small.png",
+    "id": "107609",
+    "title": "Clash Between Wisdom and Power!",
+    "url": "https://dokkan.fyi/news/107609",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_236_small.png",
     "tags": [
      "Event"
     ],
-    "date": "Dec 8, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-08T05:00:00.000Z"
+    "date": "Dec 29, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-29T08:00:00.000Z"
    },
    {
-    "id": "101488",
-    "title": "Infinite Dragon Ball History!",
-    "url": "https://dokkan.fyi/news/101488",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_713_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 8, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-08T05:00:00.000Z"
-   },
-   {
-    "id": "105875",
-    "title": "Server Maintenance Announcement",
-    "url": "https://dokkan.fyi/news/105875",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/DBDB_maintenance_start_lg_US_550x160.jpg",
-    "tags": [
-     "Other",
-     "Check"
-    ],
-    "date": "Dec 7, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-07T08:00:00.000Z"
-   },
-   {
-    "id": "107540",
-    "title": "Information on Upcoming Content!",
-    "url": "https://dokkan.fyi/news/107540",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_notice_small.png",
+    "id": "107570",
+    "title": "12th Anniv. Is Approaching! Coin Collecting Campaign!",
+    "url": "https://dokkan.fyi/news/107570",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_12th_precoin_get_mission_small_3.png",
     "tags": [
      "Campaign",
      "News"
     ],
-    "date": "Dec 6, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-06T08:00:00.000Z"
+    "date": "Dec 28, 2026, 8:00 AM GMT+0",
+    "iso": "2026-12-28T08:00:00.000Z"
    },
    {
-    "id": "107610",
-    "title": "Regarding an Issue with the Web Store",
-    "url": "https://dokkan.fyi/news/107610",
-    "image": "",
+    "id": "104389",
+    "title": "\"Mysterious Ritual\" Summon Is Now On!",
+    "url": "https://dokkan.fyi/news/104389",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_gasha_11128_small.png",
     "tags": [
-     "Other",
-     "Check"
+     "Campaign",
+     "Summon"
     ],
-    "date": "Dec 3, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-03T08:00:00.000Z"
+    "date": "Dec 28, 2026, 5:00 AM GMT+0",
+    "iso": "2026-12-28T05:00:00.000Z"
    },
    {
-    "id": "107539",
-    "title": "Awakened Power! A Trial Towards New Horizons!",
-    "url": "https://dokkan.fyi/news/107539",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1231_small.png",
+    "id": "107616",
+    "title": "200 Hours Only! Happy New Year 2027 Celebration Offer!",
+    "url": "https://dokkan.fyi/news/107616",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_sale_20261228_small_A.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 28, 2026, 1:00 AM GMT+0",
+    "iso": "2026-12-28T01:00:00.000Z"
+   },
+   {
+    "id": "107584",
+    "title": "Select Characters Dokkan Festival!",
+    "url": "https://dokkan.fyi/news/107584",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_select_dokkan_20260822_2_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 28, 2026, 1:00 AM GMT+0",
+    "iso": "2026-12-28T01:00:00.000Z"
+   },
+   {
+    "id": "107583",
+    "title": "Limited-Time Character Boost Campaign!",
+    "url": "https://dokkan.fyi/news/107583",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20261028_strengthen_small_1.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 28, 2026, 1:00 AM GMT+0",
+    "iso": "2026-12-28T01:00:00.000Z"
+   },
+   {
+    "id": "107582",
+    "title": "The 111th Virtual Dokkan Ultimate Clash Ver. 3.0!",
+    "url": "https://dokkan.fyi/news/107582",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_dairansen_110_small.png",
     "tags": [
      "Event"
     ],
-    "date": "Dec 3, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-03T05:00:00.000Z"
+    "date": "Dec 28, 2026, 1:00 AM GMT+0",
+    "iso": "2026-12-28T01:00:00.000Z"
    },
    {
-    "id": "107538",
-    "title": "Burst Mode Is On!",
-    "url": "https://dokkan.fyi/news/107538",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_burst_01_small.png",
+    "id": "107581",
+    "title": "Scout Battle [Boujack Brigade]!",
+    "url": "https://dokkan.fyi/news/107581",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1794_small.png",
     "tags": [
      "Event"
     ],
-    "date": "Dec 3, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-03T05:00:00.000Z"
+    "date": "Dec 28, 2026, 1:00 AM GMT+0",
+    "iso": "2026-12-28T01:00:00.000Z"
    },
    {
-    "id": "107537",
-    "title": "Extreme Z-Battle Is On!",
-    "url": "https://dokkan.fyi/news/107537",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_zbattle_216_small_A.png",
+    "id": "107580",
+    "title": "\"Dual Dokkan Festival\" Is Now On!",
+    "url": "https://dokkan.fyi/news/107580",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_gasha_12678_small.png",
     "tags": [
-     "Event"
+     "Campaign",
+     "Summon"
     ],
-    "date": "Dec 3, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-03T05:00:00.000Z"
+    "date": "Dec 28, 2026, 1:00 AM GMT+0",
+    "iso": "2026-12-28T01:00:00.000Z"
+   },
+   {
+    "id": "107579",
+    "title": "Happy New Year Dokkan Festival Pack Up for Sale!",
+    "url": "https://dokkan.fyi/news/107579",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_spshop_hny_dokkan_fes_pack_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Dec 28, 2026, 1:00 AM GMT+0",
+    "iso": "2026-12-28T01:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-10T09:34:51.405Z"
+  "updated": "2026-12-30T06:19:30.956Z"
  },
- "generated": "2026-12-10T13:24:40.615Z",
+ "generated": "2026-12-30T15:35:46.024Z",
  "summons": {
   "items": [
+   {
+    "id": "12700",
+    "name": "\"Mysterious Ritual\" Summon",
+    "desc": "4 times only! \"Mysterious Ritual\" Summon! Use 25 Dragon Stones to recruit 5 Elder Kai!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_11128.png",
+    "start": "2026-12-28T05:00:00.000Z",
+    "end": "2027-01-15T04:59:59.000Z",
+    "cards": [
+     "1003970"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12700/",
+    "groups": {
+     "main": [],
+     "featured": [
+      "1003970"
+     ],
+     "secondary": [],
+     "unfeatured": 0,
+     "names": {
+      "1003970": "Mysterious Ritual"
+     }
+    }
+   },
+   {
+    "id": "12694",
+    "name": "Dokkan Festival Ticket Summon [Full Power Boujack]",
+    "desc": "Dokkan Festival Ticket Summon! New SSR Full Power Boujack arrives! Perform a Multi-Summon to get a \"Dokkan Festival Coin (Limited) 22\"!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12694.png",
+    "start": "2026-12-28T01:00:00.000Z",
+    "end": "2027-01-29T07:59:59.000Z",
+    "cards": [
+     "1034980",
+     "1033810",
+     "1032350",
+     "1031170",
+     "1008730",
+     "1024870",
+     "1029720",
+     "1011790"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12694/",
+    "groups": {
+     "main": [
+      "1034980"
+     ],
+     "featured": [
+      "1033810",
+      "1032350",
+      "1031170",
+      "1008730",
+      "1024870",
+      "1029720"
+     ],
+     "secondary": [
+      "1011790"
+     ],
+     "unfeatured": 557,
+     "names": {
+      "1008730": "Perfect Supremacy",
+      "1011790": "Leaps and Bounds",
+      "1024870": "Super Saiyan Duo",
+      "1029720": "Obsession with Youth",
+      "1031170": "Revealed Ultimate Technique",
+      "1032350": "Tide-Turning Full Power",
+      "1033810": "Legend of the Super Saiyan God Reborn",
+      "1034980": "Ripples of Calamity"
+     }
+    }
+   },
+   {
+    "id": "12682",
+    "name": "Dokkan Festival [Full Power Boujack]",
+    "desc": "350 hours only! Perform 3 Multi-Summons and get one FREE! New SSR Full Power Boujack arrives!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12682.png",
+    "start": "2026-12-28T01:00:00.000Z",
+    "end": "2027-01-11T14:59:59.000Z",
+    "cards": [
+     "1034980",
+     "1033810",
+     "1032350",
+     "1031170",
+     "1008730",
+     "1024870",
+     "1029720",
+     "1011790"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12682/",
+    "groups": {
+     "main": [
+      "1034980"
+     ],
+     "featured": [
+      "1033810",
+      "1032350",
+      "1031170",
+      "1008730",
+      "1024870",
+      "1029720"
+     ],
+     "secondary": [
+      "1011790"
+     ],
+     "unfeatured": 557,
+     "names": {
+      "1008730": "Perfect Supremacy",
+      "1011790": "Leaps and Bounds",
+      "1024870": "Super Saiyan Duo",
+      "1029720": "Obsession with Youth",
+      "1031170": "Revealed Ultimate Technique",
+      "1032350": "Tide-Turning Full Power",
+      "1033810": "Legend of the Super Saiyan God Reborn",
+      "1034980": "Ripples of Calamity"
+     }
+    }
+   },
+   {
+    "id": "12680",
+    "name": "Dokkan Festival Ticket Summon [Gohan (Youth)]",
+    "desc": "Dokkan Festival Ticket Summon! New SSR Gohan (Youth) arrives! Perform a Multi-Summon to get a \"Dokkan Festival Coin (Limited) 22\"!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12680.png",
+    "start": "2026-12-28T01:00:00.000Z",
+    "end": "2027-01-29T07:59:59.000Z",
+    "cards": [
+     "1034950",
+     "1034290",
+     "1034210",
+     "1032320",
+     "1031110",
+     "1024810",
+     "1028120",
+     "1002660"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12680/",
+    "groups": {
+     "main": [
+      "1034950"
+     ],
+     "featured": [
+      "1034290",
+      "1034210",
+      "1032320",
+      "1031110",
+      "1024810",
+      "1028120"
+     ],
+     "secondary": [
+      "1002660"
+     ],
+     "unfeatured": 557,
+     "names": {
+      "1002660": "Carnage Awakens",
+      "1024810": "Most Malevolent Transformation",
+      "1028120": "Strength Forged in a Year",
+      "1031110": "Strategy to Become Stronger",
+      "1032320": "Evil-Neutralizing Android",
+      "1034210": "Realization of the Battle Foretold in Dreams",
+      "1034290": "Tide-Turning Super Transformation",
+      "1034950": "Resolve to Stand Against Evil"
+     }
+    }
+   },
+   {
+    "id": "12668",
+    "name": "Dokkan Festival [Gohan (Youth)]",
+    "desc": "350 hours only! Perform 3 Multi-Summons and get one FREE! New SSR Gohan (Youth) arrives!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12668.png",
+    "start": "2026-12-28T01:00:00.000Z",
+    "end": "2027-01-11T14:59:59.000Z",
+    "cards": [
+     "1034950",
+     "1034290",
+     "1034210",
+     "1032320",
+     "1031110",
+     "1024810",
+     "1028120",
+     "1002660"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12668/",
+    "groups": {
+     "main": [
+      "1034950"
+     ],
+     "featured": [
+      "1034290",
+      "1034210",
+      "1032320",
+      "1031110",
+      "1024810",
+      "1028120"
+     ],
+     "secondary": [
+      "1002660"
+     ],
+     "unfeatured": 557,
+     "names": {
+      "1002660": "Carnage Awakens",
+      "1024810": "Most Malevolent Transformation",
+      "1028120": "Strength Forged in a Year",
+      "1031110": "Strategy to Become Stronger",
+      "1032320": "Evil-Neutralizing Android",
+      "1034210": "Realization of the Battle Foretold in Dreams",
+      "1034290": "Tide-Turning Super Transformation",
+      "1034950": "Resolve to Stand Against Evil"
+     }
+    }
+   },
+   {
+    "id": "12658",
+    "name": "Divine Dragon Carnival",
+    "desc": "SSR summon rate DOUBLED! Divine Dragon Carnival is on! New SSR Super Saiyan Bardock arrives!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12658.png",
+    "start": "2026-12-25T15:00:00.000Z",
+    "end": "2027-01-05T07:59:59.000Z",
+    "cards": [
+     "1034880",
+     "1028040",
+     "1025850",
+     "1011700",
+     "1023400",
+     "1024790",
+     "1003040",
+     "1010010",
+     "1010670",
+     "1010630",
+     "1003680",
+     "1003750",
+     "1000880",
+     "1000100",
+     "1001860",
+     "1001500",
+     "1016430"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12658/",
+    "groups": {
+     "main": [
+      "1034880"
+     ],
+     "featured": [
+      "1028040",
+      "1025850",
+      "1011700",
+      "1023400",
+      "1024790",
+      "1003040",
+      "1010010",
+      "1010670",
+      "1010630"
+     ],
+     "secondary": [
+      "1003680",
+      "1003750",
+      "1000880",
+      "1000100",
+      "1001860",
+      "1001500",
+      "1016430"
+     ],
+     "unfeatured": 512,
+     "names": {
+      "1000100": "Hawk Eyes",
+      "1000880": "Blitz Blade",
+      "1001500": "Warrior of Daring",
+      "1001860": "Honed for Battle",
+      "1003040": "Focused on Victory",
+      "1003680": "A New Legend Begins",
+      "1003750": "White Hot Face-Off",
+      "1010010": "Unshakable Resolution",
+      "1010630": "Silent Rivalry",
+      "1010670": "Victory-Sealing Super Attack",
+      "1011700": "Mysterious Youth",
+      "1016430": "Sharp Intellect",
+      "1023400": "Battling in a Harsh World",
+      "1024790": "Accumulated Battle Experience",
+      "1025850": "Super Power Assembled",
+      "1028040": "Three Great Super Saiyans Assemble",
+      "1034880": "Shift in the Tides"
+     }
+    }
+   },
+   {
+    "id": "12666",
+    "name": "\"Mysterious Ritual\" Summon",
+    "desc": "4 times only! \"Mysterious Ritual\" Summon! Use 25 Dragon Stones to recruit 5 Elder Kai!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_11128.png",
+    "start": "2026-12-15T05:00:00.000Z",
+    "end": "2026-12-28T04:59:59.000Z",
+    "cards": [
+     "1003970"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12666/",
+    "groups": {
+     "main": [],
+     "featured": [
+      "1003970"
+     ],
+     "secondary": [],
+     "unfeatured": 0,
+     "names": {
+      "1003970": "Mysterious Ritual"
+     }
+    }
+   },
+   {
+    "id": "12662",
+    "name": "Divine Dragon Carnival Ticket Summon",
+    "desc": "Use Divine Dragon Carnival Tickets to summon powerful characters! One SSR character guaranteed per Multi-Summon!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12662.png",
+    "start": "2026-12-15T05:00:00.000Z",
+    "end": "2027-01-12T07:59:59.000Z",
+    "cards": [
+     "1034880",
+     "1028040",
+     "1025850",
+     "1011700",
+     "1023400",
+     "1024790",
+     "1003040",
+     "1010010",
+     "1010670",
+     "1010630",
+     "1003680",
+     "1003750",
+     "1000880",
+     "1000100",
+     "1001860",
+     "1001500",
+     "1016430"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12662/",
+    "groups": {
+     "main": [
+      "1034880"
+     ],
+     "featured": [
+      "1028040",
+      "1025850",
+      "1011700",
+      "1023400",
+      "1024790",
+      "1003040",
+      "1010010",
+      "1010670",
+      "1010630"
+     ],
+     "secondary": [
+      "1003680",
+      "1003750",
+      "1000880",
+      "1000100",
+      "1001860",
+      "1001500",
+      "1016430"
+     ],
+     "unfeatured": 512,
+     "names": {
+      "1000100": "Hawk Eyes",
+      "1000880": "Blitz Blade",
+      "1001500": "Warrior of Daring",
+      "1001860": "Honed for Battle",
+      "1003040": "Focused on Victory",
+      "1003680": "A New Legend Begins",
+      "1003750": "White Hot Face-Off",
+      "1010010": "Unshakable Resolution",
+      "1010630": "Silent Rivalry",
+      "1010670": "Victory-Sealing Super Attack",
+      "1011700": "Mysterious Youth",
+      "1016430": "Sharp Intellect",
+      "1023400": "Battling in a Harsh World",
+      "1024790": "Accumulated Battle Experience",
+      "1025850": "Super Power Assembled",
+      "1028040": "Three Great Super Saiyans Assemble",
+      "1034880": "Shift in the Tides"
+     }
+    }
+   },
+   {
+    "id": "12650",
+    "name": "Divine Dragon Carnival",
+    "desc": "250 hours only! Perform 3 Multi-Summons and get one FREE! New SSR Super Saiyan Bardock arrives at the Divine Dragon Carnival!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12650.png",
+    "start": "2026-12-15T05:00:00.000Z",
+    "end": "2026-12-25T14:59:59.000Z",
+    "cards": [
+     "1034880",
+     "1028040",
+     "1025850",
+     "1011700",
+     "1023400",
+     "1024790",
+     "1003040",
+     "1010010",
+     "1010670",
+     "1010630",
+     "1003680",
+     "1003750",
+     "1000880",
+     "1000100",
+     "1001860",
+     "1001500",
+     "1016430"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12650/",
+    "groups": {
+     "main": [
+      "1034880"
+     ],
+     "featured": [
+      "1028040",
+      "1025850",
+      "1011700",
+      "1023400",
+      "1024790",
+      "1003040",
+      "1010010",
+      "1010670",
+      "1010630"
+     ],
+     "secondary": [
+      "1003680",
+      "1003750",
+      "1000880",
+      "1000100",
+      "1001860",
+      "1001500",
+      "1016430"
+     ],
+     "unfeatured": 512,
+     "names": {
+      "1000100": "Hawk Eyes",
+      "1000880": "Blitz Blade",
+      "1001500": "Warrior of Daring",
+      "1001860": "Honed for Battle",
+      "1003040": "Focused on Victory",
+      "1003680": "A New Legend Begins",
+      "1003750": "White Hot Face-Off",
+      "1010010": "Unshakable Resolution",
+      "1010630": "Silent Rivalry",
+      "1010670": "Victory-Sealing Super Attack",
+      "1011700": "Mysterious Youth",
+      "1016430": "Sharp Intellect",
+      "1023400": "Battling in a Harsh World",
+      "1024790": "Accumulated Battle Experience",
+      "1025850": "Super Power Assembled",
+      "1028040": "Three Great Super Saiyans Assemble",
+      "1034880": "Shift in the Tides"
+     }
+    }
+   },
+   {
+    "id": "12664",
+    "name": "Divine Dragon Carnival [Special Summon Ticket]",
+    "desc": "SSR summon rate DOUBLED! Divine Dragon Carnival is on! New SSR Super Saiyan Bardock arrives!",
+    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12664.png",
+    "start": "2026-12-15T05:00:00.000Z",
+    "end": "2027-01-06T07:59:59.000Z",
+    "cards": [
+     "1034880",
+     "1028040",
+     "1025850",
+     "1011700",
+     "1023400",
+     "1024790",
+     "1003040",
+     "1010010",
+     "1010670",
+     "1010630",
+     "1003680",
+     "1003750",
+     "1000880",
+     "1000100",
+     "1001860",
+     "1001500",
+     "1016430"
+    ],
+    "url": "https://dokkanstats.com/en/summons/12664/",
+    "groups": {
+     "main": [
+      "1034880"
+     ],
+     "featured": [
+      "1028040",
+      "1025850",
+      "1011700",
+      "1023400",
+      "1024790",
+      "1003040",
+      "1010010",
+      "1010670",
+      "1010630"
+     ],
+     "secondary": [
+      "1003680",
+      "1003750",
+      "1000880",
+      "1000100",
+      "1001860",
+      "1001500",
+      "1016430"
+     ],
+     "unfeatured": 512,
+     "names": {
+      "1000100": "Hawk Eyes",
+      "1000880": "Blitz Blade",
+      "1001500": "Warrior of Daring",
+      "1001860": "Honed for Battle",
+      "1003040": "Focused on Victory",
+      "1003680": "A New Legend Begins",
+      "1003750": "White Hot Face-Off",
+      "1010010": "Unshakable Resolution",
+      "1010630": "Silent Rivalry",
+      "1010670": "Victory-Sealing Super Attack",
+      "1011700": "Mysterious Youth",
+      "1016430": "Sharp Intellect",
+      "1023400": "Battling in a Harsh World",
+      "1024790": "Accumulated Battle Experience",
+      "1025850": "Super Power Assembled",
+      "1028040": "Three Great Super Saiyans Assemble",
+      "1034880": "Shift in the Tides"
+     }
+    }
+   },
    {
     "id": "12648",
     "name": "\"Mysterious Ritual\" Summon",
@@ -5270,7 +5804,7 @@
     "desc": "One character who can be Dokkan Awakened into an LR guaranteed! Recruit a powerful character to your team!",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12646.png",
     "start": "2026-11-27T05:00:00.000Z",
-    "end": "2027-03-20T14:59:59.000Z",
+    "end": "2027-02-20T14:59:59.000Z",
     "cards": [
      "1034360",
      "1033920",
@@ -5323,7 +5857,7 @@
     "desc": "One Dokkan Festival character guaranteed! Recruit a powerful character to your team!",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/gashasocool/gasha_top_banner_12644.png",
     "start": "2026-11-27T05:00:00.000Z",
-    "end": "2027-03-20T14:59:59.000Z",
+    "end": "2027-02-20T14:59:59.000Z",
     "cards": [
      "1034320",
      "1034290",
@@ -7304,6 +7838,6 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/summons/",
-  "updated": "2026-12-02T23:08:02.688Z"
+  "updated": "2026-12-30T15:35:45.322Z"
  }
 }
