@@ -39,6 +39,8 @@ try {
   Set-Location $work
   Run git @('-c', 'core.autocrlf=false', 'reset', '--hard', '--quiet', 'origin/main') | Out-Null
   Log ((Run node @('scripts/scrape.mjs')).Trim() -replace "`r?`n", ' | ')
+  # Stages, bosses and missions of the Challenge events (a few pages per run; a failure here doesn't stop the upload).
+  try { Log ((Run node @('scripts/scrape-events.mjs')).Trim() -replace "`r?`n", ' | ') } catch { Log "event details: FAILED ($($_.Exception.Message))" }
 
   if (git status --porcelain -- data/) {
     Run git @('add', 'data/') | Out-Null

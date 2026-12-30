@@ -169,3 +169,94 @@ function toIso(s) {
   const t = Date.parse(s.replace(/,(?=\s*\d{1,2}:)/, '').replace(/GMT\+0\b/, 'GMT'));
   return Number.isFinite(t) ? new Date(t).toISOString() : '';
 }
+
+// ---------- Event details (stages, bosses, missions) ----------
+
+const num = (s = '') => { const n = +String(s).replace(/[^\d.]/g, ''); return Number.isFinite(n) ? n : 0; };
+
+/**
+ * DokkanStats event page (https://dokkanstats.com/en/events/challenge/<id>).
+ * Returns { stages: [{ stage, name, diffs: [{ diff, id, url }] }], missions: [{ id, name, desc, stones }] }.
+ * `id` of a difficulty is the stage id of its boss page (/en/events/challenge/<event>/<id>/).
+ */
+export function parseDokkanStatsEventPage(html, base = 'https://dokkanstats.com/') {
+  const stages = [];
+  for (const q of html.split('<div class="quest-card').slice(1)) {
+    const stage = text(/class="stage-number"[^>]*>([\s\S]*?)<\/span>/.exec(q)?.[1] || '');
+    const name = text(/class="quest-name"[^>]*>([\s\S]*?)<\/h3>/.exec(q)?.[1] || '');
+    const diffs = [];
+    for (const d of q.split('<div class="difficulty-card').slice(1)) {
+      const href = /<a href="([^"]+)" class="view-boss-btn"/.exec(d)?.[1] || '';
+      const id = /\/(\d+)\/?$/.exec(href)?.[1];
+      if (!id) continue;
+      diffs.push({ diff: text(/class="diff-badge"[^>]*>([\s\S]*?)<\/span>/.exec(d)?.[1] || ''), id, url: absolute(href, base) });
+    }
+    if (diffs.length) stages.push({ stage, name, diffs });
+  }
+  const missions = [];
+  const seen = new Set();
+  for (const m of html.split('<div class="mission-card-square').slice(1)) {
+    const id = /data-mission-id="(\d+)"/.exec(m)?.[1];
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    let stones = 0;
+    for (const r of m.matchAll(/alt="DragonStone"[\s\S]*?class="drop-amount"[^>]*>x(\d+)/g)) stones += +r[1];
+    missions.push({
+      id,
+      name: text(/class="mission-name"[^>]*>([\s\S]*?)<\/p>/.exec(m)?.[1] || ''),
+      desc: text(/class="mission-desc-short"[^>]*>([\s\S]*?)<\/p>/.exec(m)?.[1] || ''),
+      stones,
+    });
+  }
+  return { stages, missions };
+}
+
+/**
+ * DokkanStats boss page of one stage (https://dokkanstats.com/en/events/<kind>/<event>/<stage id>/).
+ * Returns [battle: [enemy]] where each enemy is one form/phase:
+ * { name, type, phase, card, hp, atk, atkBase, def, dr, attacks, immune, skills, supers, normal, behavior }.
+ */
+export function parseDokkanStatsStage(html) {
+  const battles = [];
+  for (const sec of html.split('<div class="battle-section"').slice(1)) {
+    const enemies = [];
+    for (const art of sec.split('<article class="bd-boss').slice(1)) {
+      const body = art.slice(0, art.indexOf('</article>') >>> 0);
+      let data = {};
+      try { data = JSON.parse(/<script type="application\/json">([\s\S]*?)<\/script>/.exec(body)?.[1] || '{}'); } catch { /* keep {} */ }
+      const stats = {};
+      for (const s of body.matchAll(/<div class="bd-stat[^"]*"[^>]*>\s*<dt[^>]*>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)) stats[text(s[1])] = text(s[2]);
+      const immuneBlock = /<div class="bd-immune">([\s\S]*?)<\/div>/.exec(body)?.[1] || '';
+      const supers = [...body.matchAll(/<div class="bd-sa">([\s\S]*?)<\/div>/g)].map((s) => ({
+        name: text(/<strong>([\s\S]*?)<\/strong>/.exec(s[1])?.[1] || ''),
+        desc: text(/class="bd-sad">([\s\S]*?)<\/p>/.exec(s[1])?.[1] || ''),
+        dmg: num(/<b data-dmg="[^"]*">([\s\S]*?)<\/b>/.exec(s[1])?.[1]),
+        pct: num(/data-dmg="(\d+)"/.exec(s[1])?.[1]),
+      })).filter((s) => s.name || s.dmg);
+      const normal = num(/class="bd-normal">[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>/.exec(body)?.[1]);
+      const beh = /<section class="bd-beh">([\s\S]*?)<\/section>/.exec(body)?.[1] || '';
+      const cell = (c) => [...c.matchAll(/<(b|small)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((x) => text(x[2])).filter(Boolean).join(' · ') || text(c);
+      const behavior = beh ? {
+        // Column titles from <thead>; each body row may start with a row title (<th>, e.g. "100–71%" of boss HP).
+        head: [...(/<thead>([\s\S]*?)<\/thead>/.exec(beh)?.[1] || '').matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((h) => text(h[1])),
+        rows: [...beh.replace(/<thead>[\s\S]*?<\/thead>/, '').matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+          .map((r) => [...r[1].matchAll(/<(td|th)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((c) => cell(c[2]))).filter((r) => r.length),
+      } : null;
+      enemies.push({
+        name: text(/<h3>([\s\S]*?)<\/h3>/.exec(body)?.[1] || ''),
+        type: decode(/class="bd-type"[^>]*alt="([^"]*)"/.exec(body)?.[1] || ''),
+        phase: text(/class="bd-plate">([\s\S]*?)<\/span>/.exec(body)?.[1] || ''),
+        card: /card_(\d{7})_(?:cutin|character)/.exec(body)?.[1] || '',
+        hp: data.hp || num(/data-out="hp">([\s\S]*?)<\/b>/.exec(body)?.[1]),
+        atk: num(stats.ATK), atkBase: data.base?.atk || 0,
+        def: num(stats.DEF), dr: data.base?.dr ?? num(stats.DR),
+        attacks: stats['Attacks per turn'] || '',
+        immune: [...immuneBlock.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((l) => text(l[1])).filter(Boolean),
+        skills: [...body.matchAll(/class="bd-text">([\s\S]*?)<\/span>/g)].map((s) => text(s[1])).filter(Boolean),
+        supers, normal, behavior,
+      });
+    }
+    if (enemies.length) battles.push(enemies);
+  }
+  return battles;
+}

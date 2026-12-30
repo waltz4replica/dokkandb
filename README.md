@@ -10,6 +10,7 @@ Se actualiza sola y funciona sin conexión. Publicada en https://waltz4replica.g
 | Cartas LR / UR / SSR (con EZA, SEZA y transformaciones) | [DOKKAN.FYI](https://dokkan.fyi) — datos sacados del juego | GitHub, cada 3 h | `data/cards.json` |
 | Noticias del juego | DOKKAN.FYI | GitHub, cada 3 h | `data/extra.json` |
 | Banners, tier list y eventos activos | [DokkanStats](https://dokkanstats.com) | **Este PC**, cada 3 h y al iniciar sesión | `data/extra.json` |
+| Fases, rivales y misiones de los eventos de desafío (Zona Roja, Supreme Magnificent Battle, Super Battle Road…) | DokkanStats | **Este PC**, cada 3 h (unas 80 páginas cada vez; cada rival se lee una sola vez) | `data/events/<id>.json` y `data/events/index.json` |
 
 - DokkanStats bloquea los servidores de GitHub, por eso esa parte va desde el PC (tarea del PC: temporizador de systemd en Linux o tarea "DokkanDB - actualizar datos" en Windows). Si el PC está apagado, la app sigue mostrando los últimos datos subidos.
 - Todas las fuentes permiten la lectura automática en su `robots.txt`. Se lee despacio (1 página por segundo).
@@ -50,6 +51,7 @@ Hay dos canales: **estable** (https://waltz4replica.github.io/dokkandb/, rama `m
 | `scripts/fyi.mjs` | Lector de DOKKAN.FYI (fichas, listado, línea temporal) |
 | `scripts/build-cards.mjs` | Genera `data/cards.json` |
 | `scripts/scrapers.mjs`, `scripts/scrape.mjs` | Tier list, eventos y noticias → `data/extra.json` |
+| `scripts/scrape-events.mjs` | Fases, rivales y misiones de los eventos de desafío → `data/events/` (`MAX_PAGES=1000 node scripts/scrape-events.mjs` lo lee todo de una vez, ~10 min) |
 | `scripts/update-from-pc.sh`, `scripts/install-task.sh` | Tarea de Linux (temporizador de systemd) que sube la tier list y los eventos |
 | `scripts/update-from-pc.ps1`, `scripts/install-task.ps1` | Lo mismo como tarea de Windows |
 

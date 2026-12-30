@@ -24,6 +24,9 @@ cd "$work" || fail "no existe $work"
 git reset --hard --quiet origin/main || fail "git reset"
 out=$(node scripts/scrape.mjs 2>&1) || fail "scrape: $(echo "$out" | tr '\n' '|')"
 log "$(echo "$out" | paste -sd'|' | sed 's/|/ | /g')"
+# Stages, bosses and missions of the Challenge events (a few pages per run; a failure here doesn't stop the upload).
+out=$(node scripts/scrape-events.mjs 2>&1)
+log "$(echo "$out" | paste -sd'|' | sed 's/|/ | /g')"
 
 if [ -n "$(git status --porcelain -- data/)" ]; then
   git add data/
