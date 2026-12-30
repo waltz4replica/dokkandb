@@ -60,12 +60,14 @@ export function parseDokkanStatsEvents(html, base = 'https://dokkanstats.com/') 
     const href = attr(tag, 'href');
     if (!href || seen.has(href)) continue;
     seen.add(href);
-    const img = /<img\s[^>]*src="([^"]*banners[^"]*)"/.exec(m[1])?.[1] || '';
-    const stones = /class="stone-badge"[^>]*title="(\d+)/.exec(m[1])?.[1];
+    // Since Dec 2026 the site lazy-loads: image and stones are attributes (data-img, data-stones),
+    // "active" is data-state="active" and slim buttons carry the title as their text.
+    const img = attr(tag, 'data-img') || /<img\s[^>]*src="([^"]*banners[^"]*)"/.exec(m[1])?.[1] || '';
+    const stones = attr(tag, 'data-stones') || /class="stone-badge"[^>]*title="(\d+)/.exec(m[1])?.[1];
     out.push({
-      title: attr(tag, 'title'),
+      title: attr(tag, 'title') || text(m[1]),
       group: attr(tag, 'data-tab'),
-      active: attr(tag, 'data-active') === 'true',
+      active: attr(tag, 'data-state') === 'active' || attr(tag, 'data-active') === 'true',
       url: absolute(href, base),
       image: img ? absolute(decode(img), base) : '',
       stones: stones ? +stones : 0,
@@ -81,7 +83,8 @@ export function parseDokkanStatsEvents(html, base = 'https://dokkanstats.com/') 
 export function parseDokkanStatsSummons(html, base = 'https://dokkanstats.com/') {
   const out = [];
   const seen = new Set();
-  const re = /<a\s[^>]*class="summon-home-card"[^>]*>([\s\S]*?)<\/a>/g;
+  // Banner tiles: class "summon-home-card" until Dec 2026, now "summon-tile dk-frame …".
+  const re = /<a\s[^>]*class="(?:summon-home-card|summon-tile)\b[^"]*"[^>]*>([\s\S]*?)<\/a>/g;
   let m;
   while ((m = re.exec(html))) {
     const tag = m[0].slice(0, m[0].indexOf('>') + 1);
