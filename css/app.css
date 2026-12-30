@@ -862,9 +862,9 @@ body::before { background:
 .back { color: #fff; }
 
 /* Section titles: slanted orange ribbon with a gold edge */
-main h2:not(.box h2, .row h2, .modal h2, .guide h2, .boss h2) { position: relative; z-index: 0; font-style: italic; text-transform: uppercase; letter-spacing: .4px; padding: 5px 4px 5px 14px; margin-left: -4px;
+main h2:not(.box h2, .row h2, .modal h2, .guide h2, .boss h2, .bgroup h2) { position: relative; z-index: 0; font-style: italic; text-transform: uppercase; letter-spacing: .4px; padding: 5px 4px 5px 14px; margin-left: -4px;
   text-shadow: 0 2px 0 #2a0d00, 0 0 10px rgba(255,140,0,.35); }
-main h2:not(.box h2, .row h2, .modal h2, .guide h2, .boss h2)::before { content: ''; display: block; position: absolute; z-index: -1; inset: 0 8% 0 0; width: auto; height: auto; margin: 0; transform: skewX(-14deg); border-radius: 4px;
+main h2:not(.box h2, .row h2, .modal h2, .guide h2, .boss h2, .bgroup h2)::before { content: ''; display: block; position: absolute; z-index: -1; inset: 0 8% 0 0; width: auto; height: auto; margin: 0; transform: skewX(-14deg); border-radius: 4px;
   background: linear-gradient(90deg, #ff9a12, rgba(255,120,0,.55) 55%, rgba(255,120,0,0)); box-shadow: inset 4px 0 0 #ffe17a; }
 main > h2 > a, h2 > a { font-style: normal; text-transform: none; letter-spacing: 0; text-shadow: 0 1px 0 #000; }
 
@@ -929,3 +929,21 @@ main > h2 > a, h2 > a { font-style: normal; text-transform: none; letter-spacing
 .date-head { color: #dfe6ff; font-weight: 700; }
 .nav a { justify-content: flex-start; padding-top: 9px; gap: 7px; }
 .nav a::before { top: 5px; height: 32px; }
+
+/* Section titles: the count next to them sits in a small dark pill, not on the ribbon */
+main h2 > .muted.small:not(.hint), main h2 > .count { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-style: normal; text-transform: none; letter-spacing: 0;
+  font-size: 12px; font-weight: 800; color: #fff; text-shadow: none; background: rgba(4,12,50,.7); border: 1px solid rgba(255,225,122,.5); border-radius: 999px; padding: 1px 8px; }
+
+/* Banner page: each group's label is a plate like the game's tags (no ribbon behind it) */
+.bgroup h2 { align-items: center; gap: 8px; margin: 0 0 4px; }
+.bgroup h2 > .muted.small { background: rgba(4,12,50,.6); border-color: var(--hair); }
+.gtag { font-family: var(--display); font-size: 16px; font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .4px; padding: 3px 14px 2px; border-radius: 8px;
+  border: 2px solid var(--ink); box-shadow: inset 0 2px 0 rgba(255,255,255,.45), 0 2px 0 rgba(0,0,0,.45); }
+.gtag.main { background: var(--gold); color: #3a1500; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.gtag.feat { background: var(--blue-btn); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.gtag.sec { background: linear-gradient(180deg, #8a94b8, #4f5878); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.bgroup.main { background: linear-gradient(180deg, #2a3a96, #121f63) padding-box, var(--gold-edge) border-box; }
+main h2 > .hint { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 600; color: #e6ecff; text-shadow: 0 1px 0 #000; }
+/* Team formation board: the same blue window with a gold rim */
+.board-wrap { background: radial-gradient(90% 50% at 50% 0%, rgba(255,175,40,.14), transparent 70%), linear-gradient(180deg, #13277a, #0a1650) padding-box, var(--gold-edge) border-box; border: 2px solid transparent; box-shadow: 0 3px 0 rgba(0,0,0,.4); }
+.blabel { color: #ffe17a; text-shadow: 0 1px 0 #000; }

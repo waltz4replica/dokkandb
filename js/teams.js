@@ -51,8 +51,13 @@ export function leaderClauses(card) {
     const noTarget = !categories.length && !typeM && !classM;
     const all = noTarget && (/\bAll Types\b|\ball allies\b/i.test(t) || /^(Ki \+|ATK|DEF|HP)/.test(t));
     const pcts = [...t.matchAll(/\+(\d+)%/g)].map((m) => +m[1]);
+    // "when team includes Super & Extreme Classes / all five Types": only works with that team.
+    const w = /when team includes (Super & Extreme Classes|all five (?:(Super|Extreme) )?Types)/i.exec(t);
+    const needs = !w ? null : /Classes/i.test(w[1]) ? { classes: true } : { types5: true, cls: w[2] || '' };
+    const atkM = /ATK(?: & DEF)? \+(\d+)%/.exec(t);
     return {
       extra,
+      needs,
       all,
       categories,
       types: typeM ? typeM[2].match(/AGL|TEQ|INT|STR|PHY/g) : [],
@@ -60,6 +65,8 @@ export function leaderClauses(card) {
       classOnly: !typeM && !!classM,
       ki: +(/Ki \+(\d+)/.exec(t)?.[1] || 0),
       pct: pcts.length ? Math.max(...pcts) : 0,
+      // ATK is what decides damage: leaders are compared by it ("HP +200% and ATK & DEF +170%" = 170).
+      atk: atkM ? +atkM[1] : (pcts.length ? Math.max(...pcts) : 0),
       text: t,
     };
   }).filter((c) => c.all || c.categories.length || c.types.length || c.classOnly);
@@ -73,14 +80,36 @@ function matches(clause, unit) {
   return false;
 }
 
-/** How much a leader boosts a unit: { covered, pct, ki }. */
-export function coverage(leader, unit, clauses = leaderClauses(leader)) {
-  if (!leader || !unit) return { covered: false, pct: 0, ki: 0 };
+/**
+ * Whether a team meets a leader clause's condition (see `needs` in leaderClauses).
+ * Teams that are still being built (fewer than 7 cards) could still meet it, so they count as yes.
+ */
+export function teamMeets(needs, team) {
+  if (!needs || !team) return true;
+  const units = team.filter(Boolean);
+  if (units.length < SLOTS) return true;
+  if (needs.classes) return units.some((u) => u.cls === 'Super') && units.some((u) => u.cls === 'Extreme');
+  const types = new Set(units.filter((u) => !needs.cls || u.cls === needs.cls).map((u) => u.type));
+  return TYPES.every((t) => types.has(t));
+}
+
+/**
+ * How much a leader boosts a unit: { covered, pct, atk, ki, cond, unmet }.
+ * With `team`, clauses whose condition the full team doesn't meet give nothing (`unmet` lists them).
+ * `cond` = part of the boost depends on how the team is made.
+ */
+export function coverage(leader, unit, clauses = leaderClauses(leader), team = null) {
+  const none = { covered: false, pct: 0, atk: 0, ki: 0, cond: false, unmet: [] };
+  if (!leader || !unit) return none;
+  const unmet = [];
+  const ok = (c) => { if (teamMeets(c.needs, team)) return true; unmet.push(c); return false; };
   let best = null;
-  for (const c of clauses) if (!c.extra && matches(c, unit) && (!best || c.pct > best.pct)) best = c;
-  if (!best) return { covered: false, pct: 0, ki: 0 };
-  const extra = clauses.filter((c) => c.extra && matches(c, unit)).reduce((n, c) => n + c.pct, 0);
-  return { covered: true, pct: best.pct + extra, ki: best.ki };
+  for (const c of clauses) if (!c.extra && matches(c, unit) && ok(c) && (!best || c.atk > best.atk || (c.atk === best.atk && c.pct > best.pct))) best = c;
+  if (!best) return { ...none, unmet };
+  const extras = clauses.filter((c) => c.extra && matches(c, unit) && ok(c));
+  const sum = (k) => extras.reduce((n, c) => n + c[k], 0);
+  return { covered: true, pct: best.pct + sum('pct'), atk: best.atk + sum('atk'), ki: best.ki + sum('ki'),
+    cond: !!best.needs || extras.some((c) => c.needs), unmet };
 }
 
 /** Link Skills two units share. */
@@ -258,7 +287,7 @@ export function teamLinks(team) {
 export function leaderStats(leader, team) {
   if (!leader) return null;
   const clauses = leaderClauses(leader);
-  const vals = team.filter(Boolean).map((u) => coverage(leader, u, clauses).pct);
+  const vals = team.filter(Boolean).map((u) => coverage(leader, u, clauses, team).pct);
   if (!vals.length) return { total: 0, min: 0, avg: 0 };
   return { total: vals.reduce((a, b) => a + b, 0), min: Math.min(...vals), avg: Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) };
 }
@@ -272,7 +301,7 @@ export function synergy(team, units, { known = new Set(), tierOf = () => null } 
   if (!members.length) return null;
   const leader = team[0], friend = team[SLOTS - 1];
   const lc = leader ? leaderClauses(leader) : null, fc = friend ? leaderClauses(friend) : null;
-  const cov = members.reduce((n, u) => n + (lc && coverage(leader, u, lc).covered ? 0.5 : 0) + (fc && coverage(friend, u, fc).covered ? 0.5 : 0), 0) / members.length;
+  const cov = members.reduce((n, u) => n + (lc && coverage(leader, u, lc, team).covered ? 0.5 : 0) + (fc && coverage(friend, u, fc, team).covered ? 0.5 : 0), 0) / members.length;
 
   // Links: share of each unit's Link Skills that are active, averaged over all turn combinations.
   let ratio = 0, samples = 0;
@@ -321,14 +350,18 @@ export function suggestLeaders(units, allCards, limit = 10) {
     if (card.rarity === 'SSR') continue;
     const clauses = leaderClauses(card);
     if (!clauses.length) continue;
-    let covered = 0, pct = 0;
+    // A boost that needs a certain team (all five Types…) only counts half: the team may not have it.
+    const sure = members.length <= SLOTS && members.length >= SLOTS - 1;
+    let covered = 0, pct = 0, atk = 0;
     for (const u of members) {
-      const cv = coverage(card, u, clauses);
-      if (cv.covered) { covered++; pct += cv.pct; }
+      const cv = coverage(card, u, clauses, sure ? members : null);
+      if (!cv.covered) continue;
+      const half = cv.cond && !sure ? 0.5 : 1;
+      covered++; pct += cv.pct; atk += cv.atk * half;
     }
-    if (covered) out.push({ card, covered, pct });
+    if (covered) out.push({ card, covered, pct, atk });
   }
-  return out.sort((a, b) => b.covered - a.covered || b.pct - a.pct).slice(0, limit);
+  return out.sort((a, b) => b.covered - a.covered || b.atk - a.atk || b.pct - a.pct).slice(0, limit);
 }
 
 /**
@@ -342,8 +375,8 @@ export function candidateScorer(team) {
   const members = team.filter(Boolean);
   return (card) => {
     let s = 0;
-    if (lc) { const c = coverage(leader, card, lc); if (c.covered) s += 1000 + c.pct; }
-    if (fc && friend !== leader) { const c = coverage(friend, card, fc); if (c.covered) s += 500 + c.pct / 2; }
+    if (lc) { const c = coverage(leader, card, lc, team); if (c.covered) s += 1000 + c.pct; }
+    if (fc && friend !== leader) { const c = coverage(friend, card, fc, team); if (c.covered) s += 500 + c.pct / 2; }
     for (const m of members) if (m.page !== card.page) s += sharedLinks(card, m).length * 10;
     return s;
   };
@@ -363,8 +396,8 @@ export function nameAllowed(team, slot, card) {
  */
 export function fit(team, card) {
   const leader = team[0], friend = team[SLOTS - 1];
-  const lead = leader ? coverage(leader, card) : null;
-  const fr = friend ? coverage(friend, card) : null;
+  const lead = leader ? coverage(leader, card, undefined, team) : null;
+  const fr = friend ? coverage(friend, card, undefined, team) : null;
   const members = team.filter((m) => m && m.page !== card.page);
   const links = members.reduce((n, m) => n + sharedLinks(card, m).length, 0);
   const leaderCats = new Set([...(leader ? leaderClauses(leader) : []), ...(friend ? leaderClauses(friend) : [])].flatMap((c) => c.categories));

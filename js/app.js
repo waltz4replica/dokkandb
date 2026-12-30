@@ -1410,6 +1410,15 @@ views.team = (params, which) => {
   const dupes = [...new Set(own.filter((n, k) => own.indexOf(n) !== k))];
   const hasFx = Object.keys(store.linkFx || {}).length > 0;
   const tab = editing.tab || 'summary';
+  // Leaders whose boost needs a certain team ("when team includes all five Types"): say when it's missing.
+  const needText = (n) => (n.classes ? 'cartas Super y Extreme a la vez' : `los 5 tipos${n.cls ? ` ${n.cls}` : ''} (AGL, TEQ, INT, STR y PHY)`);
+  const unmetNotes = [[leader, lc, 'El líder'], [friend, fc, 'El amigo']].flatMap(([c, cl, who], k) => {
+    if (!c || (k === 1 && friend === leader && leader)) return [];
+    const miss = cl.filter((x) => x.needs && !T.teamMeets(x.needs, team));
+    if (!miss.length) return [];
+    const lost = miss.reduce((n, x) => n + x.atk, 0);
+    return [`${who} pide un equipo con ${[...new Set(miss.map((x) => needText(x.needs)))].join(' y ')}. Con estas cartas no se cumple y pierde ${lost}% de ATK${friend === leader ? ' (y el amigo igual)' : ''}.`];
+  });
 
   // --- leader / friend boxes ---
   const targets = (clauses) => [...new Set(clauses.filter((c) => !c.extra).flatMap((c) => [
@@ -1426,8 +1435,8 @@ views.team = (params, which) => {
     const c = units[pos];
     const slotIdx = order[pos];
     const v = view[pos];
-    const lv = c && leader ? T.coverage(leader, c, lc) : null;
-    const fv = c && friend ? T.coverage(friend, c, fc) : null;
+    const lv = c && leader ? T.coverage(leader, c, lc, team) : null;
+    const fv = c && friend ? T.coverage(friend, c, fc, team) : null;
     const role = slotIdx === 0 ? '<span class="role l">L</span>' : slotIdx === T.SLOTS - 1 ? '<span class="role f">A</span>' : '';
     if (!c) return `<button class="fcell empty" data-pos="${pos}" style="grid-area:p${pos}"><span class="plus">+</span></button>`;
     return `<button class="fcell tb-${c.type.toLowerCase()}" data-pos="${pos}" style="grid-area:p${pos}">
@@ -1485,8 +1494,8 @@ views.team = (params, which) => {
 
   const unitsTab = !filled ? '' : team.map((c, i) => {
     if (!c) return '';
-    const l = leader ? T.coverage(leader, c, lc) : null;
-    const f = friend ? T.coverage(friend, c, fc) : null;
+    const l = leader ? T.coverage(leader, c, lc, team) : null;
+    const f = friend ? T.coverage(friend, c, fc, team) : null;
     const checks = T.passiveCategoryChecks(team, c, known);
     const support = T.supportLines(c);
     const pctTxt = (v) => (v ? (v.covered ? `<span class="ok">+${v.pct}%${v.ki ? ` Ki +${v.ki}` : ''}</span>` : '<span class="no">no</span>') : '—');
@@ -1511,7 +1520,7 @@ views.team = (params, which) => {
     assist = '<div class="hint">👉 Toca <b>Líder</b> para empezar. Después te recomiendo las cartas que mejor encajan, o pulsa <b>Completar</b> y monto el equipo entero. <b>Aleatorio</b> crea uno al azar.</div>';
   } else if (emptySlot >= 0) {
     const rec = T.recommend(team, all, 10, emptySlot);
-    assist = rec.length ? `<h2>Recomendadas para tu equipo <span class="muted small">toca para añadir</span></h2><div class="reco">${rec.map((r) => `
+    assist = rec.length ? `<h2>Recomendadas para tu equipo <span class="muted small hint">toca para añadir</span></h2><div class="reco">${rec.map((r) => `
       <button class="reco-card" data-add="${esc(r.card.page)}"><img alt="" src="${esc(cardImg(r.card))}">
         <b>${esc(r.card.name)}</b>
         <span class="ok">+${r.lead?.covered ? r.lead.pct : r.friend?.pct || 0}%</span>
@@ -1544,6 +1553,7 @@ views.team = (params, which) => {
       </div>
       <div id="slot-actions"></div>
       ${dupes.length ? `<p class="small warn">⚠ No se pueden llevar dos cartas con el mismo nombre: ${dupes.map(esc).join(', ')}</p>` : ''}
+      ${unmetNotes.map((t) => `<p class="small warn">⚠ ${t}</p>`).join('')}
       ${!hasFx && filled ? '<p class="muted small">El ATK/DEF/Ki de los links aparecerá cuando se actualice la base de datos de cartas.</p>' : ''}
       ${assist}
       ${filled ? `<div class="seg tabs" id="tabs">
