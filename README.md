@@ -48,6 +48,7 @@ Hay dos canales: **estable** (https://waltz4replica.github.io/dokkandb/, rama `m
 | `js/db.js` | Base de datos local del móvil (IndexedDB) |
 | `js/events.js` | Guía de eventos difíciles: lee los datos de cada rival (`data/events/`) y saca «Qué necesitas para ganar», misiones y habilidades en español (pruebas en `tests/events-check.mjs`) |
 | `js/campaigns.js` | Grandes campañas del año (aniversario, GDC, TDC, Black Friday…): sus fechas de años anteriores, cuándo toca la próxima y si los banners o noticias ya la muestran (pruebas en `tests/campaigns-check.mjs`). Las fechas se revisan a mano cada año. |
+| `js/power.js` | Cuánto pega y aguanta cada carta: estadísticas, pasiva (mejoras básicas, por orbe, las que se acumulan), reducción de daño, guardia, esquiva, críticos, ataques adicionales y súper ataque; y contra un jefe concreto, el daño que hace y recibe. Lo usan «Equipo para este combate» (fases) y «Completar» (pruebas en `tests/power-check.mjs`). |
 | `js/teams.js` | Lógica del creador de equipos: habilidad de líder, links, rotación, sugerencias (pruebas en `tests/teams-check.mjs`) |
 | `sw.js` | Modo sin conexión y caché de imágenes. Su `VERSION` la pone `scripts/release.mjs`. |
 | `scripts/release.mjs`, `NEXT.md` | Publicar versiones (ver [RELEASING.md](RELEASING.md)) |

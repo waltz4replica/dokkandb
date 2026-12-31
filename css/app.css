@@ -916,3 +916,23 @@ button.cal-row { width: 100%; text-align: left; font: inherit; cursor: pointer; 
 .camp-card { scroll-margin-top: 80px; }
 .camp-cal .cal-ticks i:last-of-type span { left: -2px; right: auto; }
 .camp-cal .cal-ticks i span { font-size: 10px; }
+
+/* ----- «Equipo para este combate» (stage screen) ----- */
+.st-team { padding: 6px 10px 12px; }
+.st-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hair); color: var(--text); }
+.st-row.empty-slot { min-height: 40px; }
+.st-thumb { flex: none; width: 52px; height: 52px; border-radius: 10px; border: 2px solid var(--gold-edge); object-fit: cover; background: #0a1a55; }
+.st-thumb.k-agl { border-color: var(--agl); } .st-thumb.k-teq { border-color: var(--teq); } .st-thumb.k-int { border-color: var(--int); }
+.st-thumb.k-str { border-color: var(--str); } .st-thumb.k-phy { border-color: var(--phy); }
+.st-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.st-main b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-main .role { margin-right: 5px; }
+.st-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; }
+.st-tags i { font-style: normal; font-size: 11px; padding: 0 6px; border-radius: 999px; background: rgba(57,194,122,.18); color: #9ff0c4; }
+.st-tags i.bad { background: rgba(255,95,95,.18); color: #ffb0b0; }
+.st-lv { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 11px; color: var(--muted); }
+.dots { margin-left: 4px; letter-spacing: 1px; color: #ffd43a; }
+.dots i { font-style: normal; color: rgba(255,255,255,.18); }
+.st-team .btns { margin-top: 10px; }
+.st-seg button[disabled] { opacity: .45; }
+.st-main .role { position: static; display: inline-grid; vertical-align: 1px; }

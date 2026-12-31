@@ -10,6 +10,7 @@ import * as FX from './effects.js';
 import * as ADV from './advice.js';
 import * as EV from './events.js';
 import * as CP from './campaigns.js';
+import * as PW from './power.js';
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1292,10 +1293,14 @@ views.stage = (params, arg) => {
         const rivals = !battles.length ? '<div class="empty">No hay datos de los rivales de esta fase: DokkanStats todavía no los tiene o el PC aún no los ha leído.</div>'
           : battles.length <= 6 ? battles.map((b, i) => `${battles.length > 1 ? `<h2>Combate ${i + 1}</h2>` : ''}${EV.enemiesOf({ battles: [b] }).map(enemyBox).join('')}`).join('')
           : EV.enemiesOf(d).map(enemyBox).join('');
+        stageCtx = { boss: PW.bossOf(EV.enemiesOf(d)), cats: [...new Set(missions.map((m) => m.category).filter(Boolean))], name: `${stageLabel(stage)} · ${stage.name}` };
+        stageTeamPrefs.cat = '';
+        setTimeout(() => drawStageTeam(el), 30);
         return `<p class="small muted" style="margin-top:0"><a href="#/event/${esc(id)}">${esc(ev.title)}</a></p>
           ${stage.diffs.length > 1 ? `<div class="seg" id="diffs">${stage.diffs.map((x) => `<button data-d="${esc(x.id)}" class="${x.id === diffId ? 'on' : ''}">${esc(x.diff)}</button>`).join('')}</div>`
             : `<p><span class="badge">${esc(d.diff)}</span></p>`}
           ${adviceBox(d)}
+          ${battles.length ? '<div id="stage-team"><h2>Equipo para este combate</h2><div class="empty">Calculando el mejor equipo…</div></div>' : ''}
           ${missions.length ? `<h2>Misiones de esta fase</h2><div class="box">${missions.map(missionRow).join('')}</div>` : ''}
           <h2>Rivales</h2>${rivals}
           <p class="muted small" style="margin-top:20px"><a href="${esc(d.url)}" target="_blank" rel="noopener">Ver en DokkanStats ↗</a> (con su simulador de combate)</p>`;
@@ -1303,10 +1308,80 @@ views.stage = (params, arg) => {
       el.addEventListener('click', (e) => {
         const b = e.target.closest('#diffs [data-d]');
         if (b && !b.classList.contains('on')) location.replace(`#/stage/${id}/${b.dataset.d}`);
+        const m = e.target.closest('#stage-team [data-pool]');
+        if (m) { stageTeamPrefs.pool = m.dataset.pool; saveStageTeamPrefs(); drawStageTeam(el); }
+        const c = e.target.closest('#stage-team [data-scat]');
+        if (c) { stageTeamPrefs.cat = c.dataset.scat; drawStageTeam(el); }
+        if (e.target.closest('#st-open')) openStageTeam(el);
       });
     },
   };
 };
+
+// ----- «Equipo para este combate»: the best team against the stage's boss (teams.js teamForBoss, power.js) -----
+let stageCtx = null; // { boss, cats, name } of the stage on screen
+const STAGE_TEAM_KEY = storageName('stageTeam');
+const stageTeamPrefs = (() => { try { return { pool: localStorage.getItem(STAGE_TEAM_KEY) || '', cat: '' }; } catch { return { pool: '', cat: '' }; } })();
+function saveStageTeamPrefs() { try { localStorage.setItem(STAGE_TEAM_KEY, stageTeamPrefs.pool); } catch { /* private mode */ } }
+const dots = (n) => `<span class="dots" aria-label="${n} de 5">${'●'.repeat(n)}<i>${'●'.repeat(5 - n)}</i></span>`;
+const level = (x, steps) => 1 + steps.filter((t) => x >= t).length;
+let stageResult = null;
+
+function drawStageTeam(el) {
+  const box = $('#stage-team', el);
+  if (!box || !stageCtx?.boss) return;
+  const fighters = [...store.cards.values()].filter(T.isFighter);
+  const mine = fighters.filter((c) => owned.has(c.page));
+  const useMine = stageTeamPrefs.pool ? stageTeamPrefs.pool === 'mine' && mine.length : mine.length >= 7;
+  const cat = stageTeamPrefs.cat;
+  const pool = (useMine ? mine : fighters).filter((c) => !cat || c.categories.includes(cat));
+  const r = pool.length ? T.teamForBoss(pool, stageCtx.boss) : null;
+  stageResult = r;
+  const boss = stageCtx.boss;
+  const seg = `<div class="seg st-seg"><button data-pool="mine" class="${useMine ? 'on' : ''}" ${mine.length ? '' : 'disabled'}>★ Mis cartas${mine.length ? ` (${mine.length})` : ''}</button><button data-pool="all" class="${useMine ? '' : 'on'}">Todas las cartas</button></div>`;
+  const cats = stageCtx.cats.length ? `<div class="chips st-cats"><button class="chip ${cat ? '' : 'on'}" data-scat="">Sin condición</button>${stageCtx.cats.map((c) => `<button class="chip ${c === cat ? 'on' : ''}" data-scat="${esc(c)}">Solo «${esc(c)}»</button>`).join('')}</div>` : '';
+  if (!r) {
+    box.innerHTML = `<h2>Equipo para este combate</h2>${seg}${cats}<div class="empty">${cat ? `No ${useMine ? 'tienes' : 'hay'} cartas de «${esc(cat)}».` : 'No hay cartas para elegir.'}</div>`;
+    return;
+  }
+  const evals = new Map(r.team.filter(Boolean).map((c) => [c, PW.evaluate(PW.profile(c), boss, r.boosts.get(c))]));
+  const maxDealt = Math.max(...[...evals.values()].map((e) => e.dealt), 1);
+  const ref = boss.superHit * 0.1 + 1;
+  const row = (c, i) => {
+    if (!c) return `<div class="st-row empty-slot"><span class="role">${i + 1}</span><span class="muted small">Sin más cartas${cat ? ` de «${esc(cat)}»` : ''}</span></div>`;
+    const e = evals.get(c);
+    const tank = level(ref / (ref + e.taken), [0.35, 0.55, 0.75, 0.9]);
+    const hit = level(e.dealt / maxDealt, [0.2, 0.4, 0.6, 0.8]);
+    const role = i === 0 ? '<span class="role l">L</span>' : i === T.SLOTS - 1 ? '<span class="role f">A</span>' : '';
+    const lead = r.boosts.get(c) ? `líder +${Math.round(r.boosts.get(c) * 50)}%` : "el líder no le da bonus";
+    return `<a class="st-row" href="#/card/${enc(c.page)}">
+      <img class="st-thumb k-${esc((c.type || '').toLowerCase())}" loading="lazy" alt="" src="${esc(cardImg(c))}" data-fallback="${esc(c.image || '')}">
+      <span class="st-main"><b>${role}${esc(c.name)}</b><span class="muted small">${esc(c.rarity)} ${esc(c.cls === 'Extreme' ? 'Extremo' : c.cls)} ${esc(c.type)} · ${(c.released || '').slice(0, 4)}${c.dates?.glbSeza ? ` (SEZA ${c.dates.glbSeza.slice(0, 4)})` : c.dates?.glbEza ? ` (EZA ${c.dates.glbEza.slice(0, 4)})` : ''} · ${lead}${owned.has(c.page) ? ' · ★ tuya' : ''}</span>
+        <span class="st-tags">${PW.notes(c, boss).map((n) => `<i class="${/desventaja/.test(n) ? 'bad' : ''}">${esc(n)}</i>`).join('')}</span></span>
+      <span class="st-lv"><span>Aguante ${dots(tank)}</span><span>Daño ${dots(hit)}</span></span></a>`;
+  };
+  // Other good picks: the best units not in the team (any leader), one per name.
+  const inTeam = new Set(r.team.filter(Boolean).map((c) => c.name));
+  const others = [];
+  for (const c of [...pool].sort((a, b) => PW.power(b, boss) - PW.power(a, boss))) {
+    if (inTeam.has(c.name)) continue;
+    inTeam.add(c.name); others.push(c);
+    if (others.length === 6) break;
+  }
+  box.innerHTML = `<h2>Equipo para este combate</h2>${seg}${cats}
+    <div class="box st-team">${r.team.map(row).join('')}
+      <div class="btns"><button class="btn primary" id="st-open">Abrir en Equipos</button></div></div>
+    <p class="muted small">Elegido por lo que de verdad aguanta y pega cada carta contra este rival: sus estadísticas, su pasiva (también lo que acumula durante el combate y lo que gana por orbe), reducción de daño, guardia, esquiva, críticos, ataques adicionales, súper ataque y el tipo, con el bonus que le da el líder. Es una estimación: no cuenta el potencial oculto, los objetos ni los links.${useMine ? '' : ' Toca «★ Mis cartas» para usar solo las tuyas.'}</p>
+    ${others.length ? `<h2>Otras buenas opciones</h2><div class="grid">${others.map(tile).join('')}</div>` : ''}`;
+}
+
+function openStageTeam() {
+  if (!stageResult) return;
+  editing = { ...newTeam(), name: `Equipo · ${stageCtx.name}`.slice(0, 60), ids: stageResult.team.map((c) => c?.page || null) };
+  editing.order = T.optimizeFormation(teamCards(), [...T.DEFAULT_ORDER]).order;
+  toast('Equipo montado. Revísalo y pulsa Guardar');
+  location.hash = '#/team/new';
+}
 
 // ----- Tier list (DokkanStats community votes) -----
 

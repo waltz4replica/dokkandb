@@ -2,6 +2,7 @@
 // A team is 7 card ids: [leader, unit 2, 3, 4, 5, 6, friend], plus a formation `order` that places
 // them in 2 rotations (2 units each, always together) and 3 floaters (see "formation" below).
 
+import { power, REFERENCE } from './power.js';
 import { storageName } from './version.js';
 
 export const SLOTS = 7;
@@ -362,22 +363,24 @@ export function fit(team, card, ctx = fitContext(team)) {
   const links = members.reduce((n, m) => n + sharedLinks(card, m).length, 0);
   const cats = card.categories.filter((c) => leaderCats.has(c)).length;
   const helps = card.categories.filter((c) => wanted.has(c)).length;
-  let score = links * 10 + cats * 15 + helps * 30 + (card.rarity === 'LR' ? 20 : card.rarity === 'UR' ? 10 : 0) + (card.seza ? 15 : card.eza ? 8 : 0);
+  // How strong the card itself is (passive, stacking, damage reduction, stats… see power.js), against a
+  // typical boss of today's hard events: up to ~500 points, more than links, so old units with many
+  // links don't win over new ones.
+  const strength = power(card, ctx.boss);
+  let score = links * 10 + cats * 15 + helps * 30 + Math.round(strength * 600);
   if (lead?.covered) score += 1000 + lead.pct;
   if (fr?.covered && friend !== leader) score += 500 + fr.pct / 2;
-  // Newer units are usually stronger.
-  if (card.released) score += Math.max(0, +card.released.slice(0, 4) - 2015) * 6;
-  return { score, lead, friend: fr, links, cats, helps };
+  return { score, lead, friend: fr, links, cats, helps, strength };
 }
 
 /** What `fit` needs to know about the team, worked out once for all the candidates. */
-export function fitContext(team) {
+export function fitContext(team, boss = REFERENCE) {
   const leader = team[0], friend = team[SLOTS - 1];
   const lc = leader ? leaderClauses(leader) : [], fc = friend ? leaderClauses(friend) : [];
   const members = team.filter(Boolean);
   // Categories the units' passives ask allies for ("…another "Planet Namek Saga" Category ally").
   const wanted = new Set(members.flatMap((m) => [...plain(m.passive?.seza || m.passive?.eza || m.passive?.base || '').matchAll(/"([^"]+)"/g)].map((x) => x[1])));
-  return { leader, friend, lc, fc, members, wanted, leaderCats: new Set([...lc, ...fc].flatMap((c) => c.categories)) };
+  return { leader, friend, lc, fc, members, wanted, boss, leaderCats: new Set([...lc, ...fc].flatMap((c) => c.categories)) };
 }
 
 /** Best cards to add next, best first: [{ card, ...fit }]. */
@@ -414,6 +417,43 @@ export function strongestLeader(allCards) {
     if (better) best = { ...x, n: names.size };
   }
   return best?.card || null;
+}
+
+/**
+ * The best team against one boss (power.js `bossOf`), from `pool` (your cards or all of them):
+ * tries the leaders of the pool and keeps the one whose team scores most, counting each unit with the
+ * boost that leader really gives it. Friend = a copy of the leader. Names can't repeat.
+ * Returns { team: [7 cards or null], leader, scores: Map(card → 0..1), boosts: Map(card → leader boost), total } or null.
+ */
+export function teamForBoss(pool, boss, { leaders = 60 } = {}) {
+  const units = pool.filter(isFighter);
+  if (!units.length) return null;
+  const base = new Map(units.map((c) => [c, power(c, boss)]));
+  const atkOf = (card) => Math.max(0, ...leaderClauses(card).filter((c) => !c.extra && !c.needs).map((c) => c.atk));
+  // Candidate leaders: the strongest leader skills and the strongest units that have one.
+  const withLead = units.filter((c) => leaderClauses(c).length);
+  const byLead = [...withLead].sort((a, b) => atkOf(b) - atkOf(a) || base.get(b) - base.get(a)).slice(0, leaders);
+  const byPower = [...withLead].sort((a, b) => base.get(b) - base.get(a)).slice(0, leaders / 2);
+  let best = null;
+  for (const L of new Set([...byLead, ...byPower])) {
+    const clauses = leaderClauses(L);
+    const boost = (u) => (2 * coverage(L, u, clauses).atk) / 100; // leader + friend
+    const boosts = new Map([[L, boost(L)]]);
+    const scores = new Map([[L, power(L, boss, boosts.get(L))]]);
+    const ranked = [];
+    for (const u of units) if (u !== L && u.name !== L.name) { const b = boost(u); const s = power(u, boss, b); boosts.set(u, b); scores.set(u, s); ranked.push([u, s]); }
+    ranked.sort((a, b) => b[1] - a[1]);
+    const picked = [], names = new Set([L.name]);
+    for (const [u] of ranked) {
+      if (names.has(u.name)) continue;
+      picked.push(u); names.add(u.name);
+      if (picked.length === SLOTS - 2) break;
+    }
+    // The leader plays twice (leader and friend).
+    const total = scores.get(L) * 2 + picked.reduce((n, u) => n + scores.get(u), 0);
+    if (!best || total > best.total) best = { team: [L, ...picked, ...Array(SLOTS - 2 - picked.length).fill(null), L], leader: L, scores, boosts, total };
+  }
+  return best;
 }
 
 /** Fills every empty slot (best leader first if missing), then optimises the order. */
