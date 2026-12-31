@@ -1335,7 +1335,7 @@ function drawStageTeam(el) {
   const useMine = stageTeamPrefs.pool ? stageTeamPrefs.pool === 'mine' && mine.length : mine.length >= 7;
   const cat = stageTeamPrefs.cat;
   const pool = (useMine ? mine : fighters).filter((c) => !cat || c.categories.includes(cat));
-  const r = pool.length ? T.teamForBoss(pool, stageCtx.boss) : null;
+  const r = pool.length ? T.teamForBoss(pool, stageCtx.boss, { fxMap: store.linkFx }) : null;
   stageResult = r;
   const boss = stageCtx.boss;
   const seg = `<div class="seg st-seg"><button data-pool="mine" class="${useMine ? 'on' : ''}" ${mine.length ? '' : 'disabled'}>★ Mis cartas${mine.length ? ` (${mine.length})` : ''}</button><button data-pool="all" class="${useMine ? '' : 'on'}">Todas las cartas</button></div>`;
@@ -1344,7 +1344,7 @@ function drawStageTeam(el) {
     box.innerHTML = `<h2>Equipo para este combate</h2>${seg}${cats}<div class="empty">${cat ? `No ${useMine ? 'tienes' : 'hay'} cartas de «${esc(cat)}».` : 'No hay cartas para elegir.'}</div>`;
     return;
   }
-  const evals = new Map(r.team.filter(Boolean).map((c) => [c, PW.evaluate(PW.profile(c), boss, r.boosts.get(c))]));
+  const evals = new Map(r.team.filter(Boolean).map((c) => [c, PW.evaluate(PW.profile(c), boss, r.boosts.get(c), T.linkBonus(c, r.team, store.linkFx))]));
   const maxDealt = Math.max(...[...evals.values()].map((e) => e.dealt), 1);
   const ref = boss.superHit * 0.1 + 1;
   const row = (c, i) => {
@@ -1357,21 +1357,22 @@ function drawStageTeam(el) {
     return `<a class="st-row" href="#/card/${enc(c.page)}">
       <img class="st-thumb k-${esc((c.type || '').toLowerCase())}" loading="lazy" alt="" src="${esc(cardImg(c))}" data-fallback="${esc(c.image || '')}">
       <span class="st-main"><b>${role}${esc(c.name)}</b><span class="muted small">${esc(c.rarity)} ${esc(c.cls === 'Extreme' ? 'Extremo' : c.cls)} ${esc(c.type)} · ${(c.released || '').slice(0, 4)}${c.dates?.glbSeza ? ` (SEZA ${c.dates.glbSeza.slice(0, 4)})` : c.dates?.glbEza ? ` (EZA ${c.dates.glbEza.slice(0, 4)})` : ''} · ${lead}${owned.has(c.page) ? ' · ★ tuya' : ''}</span>
-        <span class="st-tags">${PW.notes(c, boss).map((n) => `<i class="${/desventaja/.test(n) ? 'bad' : ''}">${esc(n)}</i>`).join('')}</span></span>
+        <span class="st-tags">${PW.isOutdated(c) ? '<i class="bad">antigua</i>' : ''}${r.links.get(c)?.length ? `<i class="lk" title="${esc(r.links.get(c).join(', '))}">${pl(r.links.get(c).length, 'link')} con el equipo</i>` : ''}${PW.notes(c, boss).map((n) => `<i class="${/desventaja/.test(n) ? 'bad' : ''}">${esc(n)}</i>`).join('')}</span></span>
       <span class="st-lv"><span>Aguante ${dots(tank)}</span><span>Daño ${dots(hit)}</span></span></a>`;
   };
   // Other good picks: the best units not in the team (any leader), one per name.
   const inTeam = new Set(r.team.filter(Boolean).map((c) => c.name));
   const others = [];
   for (const c of [...pool].sort((a, b) => PW.power(b, boss) - PW.power(a, boss))) {
-    if (inTeam.has(c.name)) continue;
+    if (inTeam.has(c.name) || (!r.usedOld && PW.isOutdated(c))) continue;
     inTeam.add(c.name); others.push(c);
     if (others.length === 6) break;
   }
   box.innerHTML = `<h2>Equipo para este combate</h2>${seg}${cats}
     <div class="box st-team">${r.team.map(row).join('')}
       <div class="btns"><button class="btn primary" id="st-open">Abrir en Equipos</button></div></div>
-    <p class="muted small">Elegido por lo que de verdad aguanta y pega cada carta contra este rival: sus estadísticas, su pasiva (también lo que acumula durante el combate y lo que gana por orbe), reducción de daño, guardia, esquiva, críticos, ataques adicionales, súper ataque y el tipo, con el bonus que le da el líder. Es una estimación: no cuenta el potencial oculto, los objetos ni los links.${useMine ? '' : ' Toca «★ Mis cartas» para usar solo las tuyas.'}</p>
+    ${r.usedOld ? `<div class="box small note-old">⚠ ${useMine ? 'No tienes' : 'No hay'} bastantes cartas al día${cat ? ` de «${esc(cat)}»` : ''} (salidas o con EZA o Super EZA en los últimos 3 años), así que el equipo lleva alguna <b>antigua</b>: puede que no aguante los golpes de este rival.</div>` : ''}
+    <p class="muted small">Elegido por lo que de verdad aguanta y pega cada carta contra este rival: sus estadísticas, su pasiva (también lo que acumula durante el combate y lo que gana por orbe), reducción de daño, guardia, esquiva, críticos, ataques adicionales, súper ataque y el tipo, con el bonus que le da el líder y lo que le dan sus <b>links</b> con el resto del equipo. Solo usa cartas al día (salidas o con EZA o Super EZA en los últimos 3 años). Es una estimación: no cuenta el potencial oculto ni los objetos.${useMine ? '' : ' Toca «★ Mis cartas» para usar solo las tuyas.'}</p>
     ${others.length ? `<h2>Otras buenas opciones</h2><div class="grid">${others.map(tile).join('')}</div>` : ''}`;
 }
 
