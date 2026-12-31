@@ -108,17 +108,17 @@
     "ranks": "13-20",
     "units": [
      {
-      "id": "1026611",
-      "cardId": "1026610",
-      "title": "A Quest That Makes Wishes Come True",
-      "name": "Bulma (Youth)",
-      "trend": "down"
-     },
-     {
       "id": "1032311",
       "cardId": "1032310",
       "title": "Threat of the Third Eye",
       "name": "Third Eye Gomah",
+      "trend": "same"
+     },
+     {
+      "id": "1026611",
+      "cardId": "1026610",
+      "title": "A Quest That Makes Wishes Come True",
+      "name": "Bulma (Youth)",
       "trend": "down"
      },
      {
@@ -212,18 +212,18 @@
       "trend": "same"
      },
      {
-      "id": "1033011",
-      "cardId": "1033010",
-      "title": "Battle to Resurrect the Majin",
-      "name": "Dabura",
-      "trend": "down"
-     },
-     {
       "id": "1034991",
       "cardId": "1034990",
       "title": "Evil Thrust",
       "name": "Full Power Boujack",
       "trend": "same"
+     },
+     {
+      "id": "1033011",
+      "cardId": "1033010",
+      "title": "Battle to Resurrect the Majin",
+      "name": "Dabura",
+      "trend": "down"
      },
      {
       "id": "1034341",
@@ -260,17 +260,17 @@
       "trend": "down"
      },
      {
-      "id": "1026161",
-      "cardId": "1026160",
-      "title": "A Soul Pumped Up in Battle",
-      "name": "Goku",
-      "trend": "down"
-     },
-     {
       "id": "1024831",
       "cardId": "1024830",
       "title": "Planet-Crushing Blow",
       "name": "Cooler (Final Form)",
+      "trend": "down"
+     },
+     {
+      "id": "1026161",
+      "cardId": "1026160",
+      "title": "A Soul Pumped Up in Battle",
+      "name": "Goku",
       "trend": "down"
      },
      {
@@ -323,11 +323,11 @@
       "trend": "down"
      },
      {
-      "id": "1024891",
-      "cardId": "1024890",
-      "title": "Full-Power Final Showdown",
-      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
-      "trend": "up"
+      "id": "1024351",
+      "cardId": "1024350",
+      "title": "Universe-Shaking Strike",
+      "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
+      "trend": "down"
      }
     ]
    },
@@ -336,11 +336,11 @@
     "ranks": "43-54",
     "units": [
      {
-      "id": "1024351",
-      "cardId": "1024350",
-      "title": "Universe-Shaking Strike",
-      "name": "Super Saiyan Goku & Super Saiyan Gohan (Youth)",
-      "trend": "down"
+      "id": "1024891",
+      "cardId": "1024890",
+      "title": "Full-Power Final Showdown",
+      "name": "Super Saiyan Goku & Super Saiyan Vegeta",
+      "trend": "same"
      },
      {
       "id": "1032361",
@@ -426,17 +426,17 @@
     "ranks": "55-66",
     "units": [
      {
-      "id": "1025091",
-      "cardId": "1025090",
-      "title": "Battle Against the Fate of Annihilation",
-      "name": "Bardock",
-      "trend": "up"
-     },
-     {
       "id": "1020311",
       "cardId": "1020310",
       "title": "True Ultra Instinct",
       "name": "Goku (Ultra Instinct)",
+      "trend": "up"
+     },
+     {
+      "id": "1025091",
+      "cardId": "1025090",
+      "title": "Battle Against the Fate of Annihilation",
+      "name": "Bardock",
       "trend": "up"
      },
      {
@@ -461,18 +461,18 @@
       "trend": "down"
      },
      {
+      "id": "1030431",
+      "cardId": "1030430",
+      "title": "Incomparable Radiance",
+      "name": "Super Saiyan Goku + Super Saiyan Vegeta (Angel)",
+      "trend": "up"
+     },
+     {
       "id": "1025561",
       "cardId": "1025560",
       "title": "Awakened Super Hero",
       "name": "Ultimate Gohan",
       "trend": "down"
-     },
-     {
-      "id": "1030431",
-      "cardId": "1030430",
-      "title": "Incomparable Radiance",
-      "name": "Super Saiyan Goku + Super Saiyan Vegeta (Angel)",
-      "trend": "same"
      },
      {
       "id": "1033551",
@@ -537,6 +537,13 @@
       "trend": "down"
      },
      {
+      "id": "1033761",
+      "cardId": "1033760",
+      "title": "Breakthrough Amidst Adversity",
+      "name": "Piccolo",
+      "trend": "up"
+     },
+     {
       "id": "1034861",
       "cardId": "1034860",
       "title": "Valor Etched into History",
@@ -549,13 +556,6 @@
       "title": "Counterattack of Light",
       "name": "Super Saiyan Trunks (Teen)",
       "trend": "down"
-     },
-     {
-      "id": "1033761",
-      "cardId": "1033760",
-      "title": "Breakthrough Amidst Adversity",
-      "name": "Piccolo",
-      "trend": "up"
      },
      {
       "id": "1022471",
@@ -579,18 +579,18 @@
       "trend": "down"
      },
      {
-      "id": "1022701",
-      "cardId": "1022700",
-      "title": "Wicked Life Form's Superiority Complex",
-      "name": "Cell (2nd Form)",
-      "trend": "down"
-     },
-     {
       "id": "1007391",
       "cardId": "1007390",
       "title": "Fire of Vengeance",
       "name": "Golden Frieza",
       "trend": "same"
+     },
+     {
+      "id": "1022701",
+      "cardId": "1022700",
+      "title": "Wicked Life Form's Superiority Complex",
+      "name": "Cell (2nd Form)",
+      "trend": "down"
      },
      {
       "id": "1030481",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-31T12:22:55.893Z"
+  "updated": "2026-12-31T20:10:34.404Z"
  },
  "events": {
   "items": [
@@ -5242,7 +5242,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-31T12:22:56.375Z"
  },
- "generated": "2026-12-31T12:22:56.377Z",
+ "generated": "2026-12-31T20:10:38.131Z",
  "summons": {
   "items": [
    {
