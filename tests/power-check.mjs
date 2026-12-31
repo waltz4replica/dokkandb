@@ -7,7 +7,7 @@ import * as EV from '../js/events.js';
 
 let fail = 0;
 const check = (label, ok) => { console.log(ok ? '  ok  ' : '  FAIL', label); if (!ok) fail++; };
-const { cards } = JSON.parse(await readFile(new URL('../data/cards.json', import.meta.url), 'utf8'));
+const { cards, links: fxMap } = JSON.parse(await readFile(new URL('../data/cards.json', import.meta.url), 'utf8'));
 const all = cards.filter(T.isFighter);
 const fighters = all.filter((c) => c.rarity !== 'SSR');
 
@@ -25,6 +25,10 @@ check('guard and damage reduction read', tank.guard === 1 && Math.abs(tank.dr - 
 const entry = P.profile(card('<b>Activates the Entrance Animation upon the character&#39;s entry</b><br>- <span class="tag once">1 vez</span>DEF 1000%<span class="ic up">▲</span>'));
 check('once-only entry boost ignored', entry.defPct === 0);
 check('tank takes less than the plain card', P.evaluate(tank).taken < P.evaluate(P.profile(card(''))).taken);
+
+// Outdated = not released or awakened in the last 3 years
+const now = Date.parse('2026-12-31');
+check('outdated by date', P.isOutdated({ released: '2022-05-01', dates: {} }, now) && !P.isOutdated({ released: '2019-01-01', dates: { glbSeza: '2025-03-01' } }, now));
 
 // Real cards: newer cards are stronger on average, and the strongest aren't old unchanged units
 const median = (a) => a.sort((x, y) => x - y)[a.length >> 1];
@@ -46,15 +50,19 @@ if (stage) {
   const boss = P.bossOf(EV.enemiesOf(stage));
   check('boss numbers read', boss.superHit > 0 && boss.hits >= 1 && boss.hp > 0);
   const t0 = performance.now();
-  const r = T.teamForBoss(all, boss);
+  const r = T.teamForBoss(all, boss, { fxMap });
   console.log(`   ${Math.round(performance.now() - t0)} ms · ${boss.cls} ${boss.type} · ${r.team.map((c) => c?.name).join(' | ')}`);
   const own = r.team.slice(0, 6);
   check('full team', r.team.every(Boolean));
   check('no repeated names', new Set(own.map((c) => c.name)).size === 6);
   check('friend = leader', r.team[6] === r.team[0]);
+  check('no outdated units when there are enough current ones', own.every((c) => !P.isOutdated(c)) && !r.usedOld);
+  const avgLinks = own.reduce((n, c) => n + r.links.get(c).length, 0) / own.length;
+  check(`units link with the team (${avgLinks.toFixed(1)} links each on average)`, avgLinks >= 3);
   check('mostly not at a type disadvantage', own.filter((c) => P.evaluate(P.profile(c), boss).adv < 0).length <= 2);
   const old = all.filter((c) => c.released < '2019' && !c.eza && !c.seza);
-  check('only-old pool still gives a team', T.teamForBoss(old, boss)?.team.filter(Boolean).length === 7);
+  const oldTeam = T.teamForBoss(old, boss, { fxMap });
+  check('only-old pool still gives a team, and says so', oldTeam?.team.filter(Boolean).length === 7 && oldTeam.usedOld);
 } else console.log('   (no hard stage with enemy data: stage checks skipped)');
 
 process.exit(fail ? 1 : 0);

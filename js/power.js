@@ -206,8 +206,9 @@ const LEAD = 2.0; // +200% from each of leader and friend when the stage doesn't
  * One card against one boss: { dealt, taken, takenSuper, takenNormal, adv, score }.
  * dealt = damage per turn (super attack + extra attacks), taken = damage per boss hit on average
  * (a super attack weighs as two normal hits). `lead` = leader + friend boost (2 = +200% … total).
+ * `links` = { atk, def } in % from the Link Skills active with its teammates (teams.js linkBonus).
  */
-export function evaluate(P, boss = REFERENCE, lead = LEAD * 2) {
+export function evaluate(P, boss = REFERENCE, lead = LEAD * 2, links = null) {
   // Conditions on the boss's class or type.
   let atkPct = P.atkPct, defPct = P.defPct, crit = P.crit, extra = P.extra, effAll = P.effAll, dr = P.dr, guard = P.guard;
   for (const c of P.cond) {
@@ -219,13 +220,13 @@ export function evaluate(P, boss = REFERENCE, lead = LEAD * 2) {
   const adv = boss.type && BEATS[P.type] === boss.type ? 1 : boss.type && BEATS[boss.type] === P.type ? -1 : 0;
   // Damage dealt (type advantage ×1.5, disadvantage ×0.9; "effective against all types" counts as advantage).
   const typeOut = adv > 0 || effAll >= 0.5 ? 1.5 : adv < 0 ? 0.9 : 1;
-  const base = P.atk * (1 + lead) * (1 + (atkPct + P.stackAtk * 0.6) / 100) * kiMult * P.sa.mult * (1 + P.sa.atkUp) + P.flatAtk;
+  const base = P.atk * (1 + lead) * (1 + (atkPct + P.stackAtk * 0.6) / 100) * (1 + (links?.atk || 0) / 100) * kiMult * P.sa.mult * (1 + P.sa.atkUp) + P.flatAtk;
   const bossDr = Math.min(0.95, (boss.dr + (boss.drVs?.[P.cls] || 0)) / 100);
   const hit = (mult) => Math.max(0, base * mult * (1 - bossDr) - boss.def);
   const perAttack = crit * hit(1.875 * 1.5) + (1 - crit) * hit(typeOut);
   const dealt = perAttack * (1 + extra);
   // Damage taken (type disadvantage ×1.5, advantage ×0.5; guard: ×0.5 and no disadvantage).
-  const defStat = P.def * (1 + lead) * (1 + (defPct + P.stackDef * 0.6) / 100) * (1 + P.sa.defUp * 0.8) + P.flatDef;
+  const defStat = P.def * (1 + lead) * (1 + (defPct + P.stackDef * 0.6) / 100) * (1 + (links?.def || 0) / 100) * (1 + P.sa.defUp * 0.8) + P.flatDef;
   const typeIn = adv > 0 ? 0.5 : adv < 0 ? 1.5 : 1;
   const one = (raw) => {
     const r = raw * (1 + (boss.dmgUp || 0));
@@ -256,7 +257,20 @@ export function defWeight(boss) {
 }
 
 /** A card's score (0..1) against a boss; without a boss, against a typical hard boss of today. */
-export const power = (c, boss = REFERENCE, lead) => evaluate(profile(c), boss, lead).score;
+export const power = (c, boss = REFERENCE, lead, links) => evaluate(profile(c), boss, lead, links).score;
+
+/** Last time the card changed: its release, EZA or Super EZA (YYYY-MM-DD). */
+export const lastUpdate = (c) => [c.released, c.dates?.glbEza, c.dates?.glbSeza].filter(Boolean).sort().pop() || '';
+
+/**
+ * Outdated: not released or awakened (EZA / Super EZA) in the last `years` years. Today's hard
+ * bosses are made for newer units, so these only go in a team when there aren't enough others.
+ */
+export function isOutdated(c, now = Date.now(), years = 3) {
+  const d = new Date(now);
+  const cut = `${d.getUTCFullYear() - years}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  return lastUpdate(c) < cut;
+}
 
 /** Short Spanish notes on why a card fares well or badly against this boss. */
 export function notes(c, boss = REFERENCE) {

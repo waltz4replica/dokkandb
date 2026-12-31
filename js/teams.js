@@ -2,7 +2,7 @@
 // A team is 7 card ids: [leader, unit 2, 3, 4, 5, 6, friend], plus a formation `order` that places
 // them in 2 rotations (2 units each, always together) and 3 floaters (see "formation" below).
 
-import { power, REFERENCE } from './power.js';
+import { power, REFERENCE, isOutdated } from './power.js';
 import { storageName } from './version.js';
 
 export const SLOTS = 7;
@@ -365,9 +365,9 @@ export function fit(team, card, ctx = fitContext(team)) {
   const helps = card.categories.filter((c) => wanted.has(c)).length;
   // How strong the card itself is (passive, stacking, damage reduction, stats… see power.js), against a
   // typical boss of today's hard events: up to ~500 points, more than links, so old units with many
-  // links don't win over new ones.
+  // links don't win over new ones; units not released or awakened in the last 3 years lose 300 more.
   const strength = power(card, ctx.boss);
-  let score = links * 10 + cats * 15 + helps * 30 + Math.round(strength * 600);
+  let score = links * 10 + cats * 15 + helps * 30 + Math.round(strength * 600) - (isOutdated(card) ? 300 : 0);
   if (lead?.covered) score += 1000 + lead.pct;
   if (fr?.covered && friend !== leader) score += 500 + fr.pct / 2;
   return { score, lead, friend: fr, links, cats, helps, strength };
@@ -420,14 +420,31 @@ export function strongestLeader(allCards) {
 }
 
 /**
- * The best team against one boss (power.js `bossOf`), from `pool` (your cards or all of them):
- * tries the leaders of the pool and keeps the one whose team scores most, counting each unit with the
- * boost that leader really gives it. Friend = a copy of the leader. Names can't repeat.
- * Returns { team: [7 cards or null], leader, scores: Map(card → 0..1), boosts: Map(card → leader boost), total } or null.
+ * What a unit's Link Skills give it in this team: the links it shares with its two best partners
+ * (in a turn a unit stands next to two others; the formation puts the best ones together).
+ * { atk, def, names }. Without the link texts (`fxMap` empty) each link counts as ATK +10%.
  */
-export function teamForBoss(pool, boss, { leaders = 60 } = {}) {
-  const units = pool.filter(isFighter);
-  if (!units.length) return null;
+export function linkBonus(unit, mates, fxMap = null) {
+  const best = mates.filter((m) => m && m !== unit).map((m) => sharedLinks(unit, m)).sort((a, b) => b.length - a.length).slice(0, 2);
+  const names = [...new Set(best.flat())];
+  if (!fxMap || !Object.keys(fxMap).length) return { atk: names.length * 10, def: 0, names };
+  const t = linkTotals(names, fxMap);
+  return { atk: t.atk, def: t.def, names };
+}
+
+/**
+ * The best team against one boss (power.js `bossOf`), from `pool` (your cards or all of them).
+ * Tries the leaders of the pool; for each one, adds units one by one, choosing each time the one that
+ * adds most: its own strength against this boss (with the boost that leader really gives it) plus
+ * what its Link Skills add to it and to the units already in. Friend = a copy of the leader.
+ * Names can't repeat. Outdated units (power.js isOutdated) are left out while there are enough others.
+ * Returns { team: [7 cards or null], leader, scores, boosts, links: Map(card → link names), total, usedOld } or null.
+ */
+export function teamForBoss(pool, boss, { leaders = 30, fxMap = null, now = Date.now() } = {}) {
+  const fighters = pool.filter(isFighter);
+  if (!fighters.length) return null;
+  const fresh = fighters.filter((c) => !isOutdated(c, now));
+  const units = new Set(fresh.map((c) => c.name)).size >= SLOTS - 1 ? fresh : fighters;
   const base = new Map(units.map((c) => [c, power(c, boss)]));
   const atkOf = (card) => Math.max(0, ...leaderClauses(card).filter((c) => !c.extra && !c.needs).map((c) => c.atk));
   // Candidate leaders: the strongest leader skills and the strongest units that have one.
@@ -437,21 +454,38 @@ export function teamForBoss(pool, boss, { leaders = 60 } = {}) {
   let best = null;
   for (const L of new Set([...byLead, ...byPower])) {
     const clauses = leaderClauses(L);
-    const boost = (u) => (2 * coverage(L, u, clauses).atk) / 100; // leader + friend
-    const boosts = new Map([[L, boost(L)]]);
-    const scores = new Map([[L, power(L, boss, boosts.get(L))]]);
-    const ranked = [];
-    for (const u of units) if (u !== L && u.name !== L.name) { const b = boost(u); const s = power(u, boss, b); boosts.set(u, b); scores.set(u, s); ranked.push([u, s]); }
-    ranked.sort((a, b) => b[1] - a[1]);
-    const picked = [], names = new Set([L.name]);
-    for (const [u] of ranked) {
-      if (names.has(u.name)) continue;
-      picked.push(u); names.add(u.name);
-      if (picked.length === SLOTS - 2) break;
+    const boosts = new Map();
+    const boost = (u) => { if (!boosts.has(u)) boosts.set(u, (2 * coverage(L, u, clauses).atk) / 100); return boosts.get(u); }; // leader + friend
+    // The 30 strongest units with this leader (links can't lift a much weaker one into the team).
+    const short = units.filter((u) => u !== L && u.name !== L.name).map((u) => [u, power(u, boss, boost(u))])
+      .sort((a, b) => b[1] - a[1]).slice(0, 30).map(([u]) => u);
+    const team = [L, L]; // leader and friend
+    const names = new Set([L.name]);
+    const scoreOf = (u, mates) => power(u, boss, boost(u), linkBonus(u, mates, fxMap));
+    while (team.length < SLOTS) {
+      let pick = null;
+      const inTeam = [...new Set(team)];
+      const before = inTeam.map((m) => scoreOf(m, team));
+      for (const u of short) {
+        if (names.has(u.name)) continue;
+        const mates = [...team, u];
+        // Its own score plus what it adds to the units already in (a new link only helps those it links with).
+        let gain = scoreOf(u, mates);
+        inTeam.forEach((m, k) => { if (sharedLinks(u, m).length) gain += (scoreOf(m, mates) - before[k]) * (m === L ? 2 : 1); });
+        if (!pick || gain > pick.gain) pick = { u, gain };
+      }
+      if (!pick) break;
+      team.push(pick.u); names.add(pick.u.name);
     }
-    // The leader plays twice (leader and friend).
-    const total = scores.get(L) * 2 + picked.reduce((n, u) => n + scores.get(u), 0);
-    if (!best || total > best.total) best = { team: [L, ...picked, ...Array(SLOTS - 2 - picked.length).fill(null), L], leader: L, scores, boosts, total };
+    const final = [L, ...team.slice(2), ...Array(SLOTS - team.length).fill(null), L];
+    const scores = new Map(), links = new Map();
+    for (const u of new Set(final.filter(Boolean))) {
+      const lb = linkBonus(u, final, fxMap);
+      links.set(u, lb.names);
+      scores.set(u, power(u, boss, boost(u), lb));
+    }
+    const total = final.reduce((n, u) => n + (u ? scores.get(u) : 0), 0);
+    if (!best || total > best.total) best = { team: final, leader: L, scores, boosts, links, total, usedOld: units === fighters && fighters.length > fresh.length };
   }
   return best;
 }

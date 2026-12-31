@@ -936,3 +936,5 @@ button.cal-row { width: 100%; text-align: left; font: inherit; cursor: pointer; 
 .st-team .btns { margin-top: 10px; }
 .st-seg button[disabled] { opacity: .45; }
 .st-main .role { position: static; display: inline-grid; vertical-align: 1px; }
+.st-tags i.lk { background: rgba(111,176,255,.2); color: #bcd8ff; }
+.note-old { margin-top: 8px; border-left: 4px solid #ffb12a; }
