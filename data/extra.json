@@ -413,11 +413,11 @@
       "trend": "down"
      },
      {
-      "id": "1020531",
-      "cardId": "1020530",
-      "title": "Power Taken From Others",
-      "name": "Majin Buu (Piccolo)",
-      "trend": "down"
+      "id": "1025091",
+      "cardId": "1025090",
+      "title": "Battle Against the Fate of Annihilation",
+      "name": "Bardock",
+      "trend": "up"
      }
     ]
    },
@@ -426,11 +426,11 @@
     "ranks": "55-66",
     "units": [
      {
-      "id": "1025091",
-      "cardId": "1025090",
-      "title": "Battle Against the Fate of Annihilation",
-      "name": "Bardock",
-      "trend": "up"
+      "id": "1020531",
+      "cardId": "1020530",
+      "title": "Power Taken From Others",
+      "name": "Majin Buu (Piccolo)",
+      "trend": "down"
      },
      {
       "id": "1020311",
@@ -694,7 +694,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/tierlists/community-tierlist/",
-  "updated": "2026-12-30T23:10:05.992Z"
+  "updated": "2026-12-31T02:10:05.932Z"
  },
  "events": {
   "items": [
@@ -1416,14 +1416,6 @@
     "active": true,
     "url": "https://dokkanstats.com/en/events/story/133",
     "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_133.png",
-    "stones": 2
-   },
-   {
-    "title": "Ultimate Leveling Up! Chamber of Spirit and Time",
-    "group": "Bonus",
-    "active": true,
-    "url": "https://dokkanstats.com/en/events/bonus/298",
-    "image": "https://assets.dokkanstats.com/assets/global/en/banners/en/event/eve_listbutton/myp_banner_event_298.png",
     "stones": 2
    },
    {
@@ -5101,7 +5093,7 @@
   ],
   "source": "DokkanStats",
   "url": "https://dokkanstats.com/en/events/",
-  "updated": "2026-12-30T15:35:33.899Z"
+  "updated": "2026-12-31T02:10:06.100Z"
  },
  "news": {
   "items": [
@@ -5250,7 +5242,7 @@
   "url": "https://dokkan.fyi/news",
   "updated": "2026-12-30T06:19:30.956Z"
  },
- "generated": "2026-12-30T23:10:07.072Z",
+ "generated": "2026-12-31T02:10:06.719Z",
  "summons": {
   "items": [
    {
