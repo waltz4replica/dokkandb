@@ -5098,151 +5098,152 @@
  "news": {
   "items": [
    {
-    "id": "107677",
-    "title": "Regarding an Image Loading Issue in Announcements",
-    "url": "https://dokkan.fyi/news/107677",
-    "image": "",
-    "tags": [
-     "Other",
-     "Check"
-    ],
-    "date": "Dec 31, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-31T08:00:00.000Z"
-   },
-   {
-    "id": "106497",
-    "title": "Today Is Dokkan Special Day!",
-    "url": "https://dokkan.fyi/news/106497",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_plain_camp_-20250515-_small.png",
+    "id": "107617",
+    "title": "Happy New Year! Dragon Stones On Sale!",
+    "url": "https://dokkan.fyi/news/107617",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_stepup_20250101_small.png",
     "tags": [
      "Campaign",
      "News"
     ],
-    "date": "Dec 30, 2026, 12:00 AM GMT+0",
-    "iso": "2026-12-30T00:00:00.000Z"
+    "date": "Jan 1, 2027, 2:00 AM GMT+0",
+    "iso": "2027-01-01T02:00:00.000Z"
    },
    {
-    "id": "105949",
-    "title": "Ultimate Leveling Up! Chamber of Spirit and Time!",
-    "url": "https://dokkan.fyi/news/105949",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_event_298_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 30, 2026, 12:00 AM GMT+0",
-    "iso": "2026-12-30T00:00:00.000Z"
-   },
-   {
-    "id": "107609",
-    "title": "Clash Between Wisdom and Power!",
-    "url": "https://dokkan.fyi/news/107609",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_236_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 29, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-29T08:00:00.000Z"
-   },
-   {
-    "id": "107570",
-    "title": "12th Anniv. Is Approaching! Coin Collecting Campaign!",
-    "url": "https://dokkan.fyi/news/107570",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_12th_precoin_get_mission_small_3.png",
+    "id": "107595",
+    "title": "Happy New Year 2027 Pack Up for Sale!",
+    "url": "https://dokkan.fyi/news/107595",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_spshop_20270101_small.png",
     "tags": [
      "Campaign",
      "News"
     ],
-    "date": "Dec 28, 2026, 8:00 AM GMT+0",
-    "iso": "2026-12-28T08:00:00.000Z"
+    "date": "Jan 1, 2027, 2:00 AM GMT+0",
+    "iso": "2027-01-01T02:00:00.000Z"
    },
    {
-    "id": "104389",
-    "title": "\"Mysterious Ritual\" Summon Is Now On!",
-    "url": "https://dokkan.fyi/news/104389",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/EN_news_banner_gasha_11128_small.png",
+    "id": "107593",
+    "title": "New Year Legendary Summon Carnival!",
+    "url": "https://dokkan.fyi/news/107593",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_gasha_12732_small.png",
     "tags": [
      "Campaign",
      "Summon"
     ],
-    "date": "Dec 28, 2026, 5:00 AM GMT+0",
-    "iso": "2026-12-28T05:00:00.000Z"
+    "date": "Jan 1, 2027, 2:00 AM GMT+0",
+    "iso": "2027-01-01T02:00:00.000Z"
    },
    {
-    "id": "107616",
-    "title": "200 Hours Only! Happy New Year 2027 Celebration Offer!",
-    "url": "https://dokkan.fyi/news/107616",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_sale_20261228_small_A.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "107584",
-    "title": "Select Characters Dokkan Festival!",
-    "url": "https://dokkan.fyi/news/107584",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_select_dokkan_20260822_2_small.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "107583",
-    "title": "Limited-Time Character Boost Campaign!",
-    "url": "https://dokkan.fyi/news/107583",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20261028_strengthen_small_1.png",
-    "tags": [
-     "Campaign",
-     "News"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "107582",
-    "title": "The 111th Virtual Dokkan Ultimate Clash Ver. 3.0!",
-    "url": "https://dokkan.fyi/news/107582",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_dairansen_110_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "107581",
-    "title": "Scout Battle [Boujack Brigade]!",
-    "url": "https://dokkan.fyi/news/107581",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1794_small.png",
-    "tags": [
-     "Event"
-    ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
-   },
-   {
-    "id": "107580",
-    "title": "\"Dual Dokkan Festival\" Is Now On!",
-    "url": "https://dokkan.fyi/news/107580",
-    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_gasha_12678_small.png",
+    "id": "107591",
+    "title": "New Year Dokkan Festival!",
+    "url": "https://dokkan.fyi/news/107591",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_gasha_12716_small.png",
     "tags": [
      "Campaign",
      "Summon"
     ],
-    "date": "Dec 28, 2026, 1:00 AM GMT+0",
-    "iso": "2026-12-28T01:00:00.000Z"
+    "date": "Jan 1, 2027, 2:00 AM GMT+0",
+    "iso": "2027-01-01T02:00:00.000Z"
+   },
+   {
+    "id": "106469",
+    "title": "Union Master!",
+    "url": "https://dokkan.fyi/news/106469",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_1728_small_20261216061903.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Jan 1, 2027, 2:00 AM GMT+0",
+    "iso": "2027-01-01T02:00:00.000Z"
+   },
+   {
+    "id": "107611",
+    "title": "New Year Special Edition! Inevitable Showdown! Extra Missions!",
+    "url": "https://dokkan.fyi/news/107611",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_spectacle_ex_20270101_mission_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Jan 1, 2027, 12:00 AM GMT+0",
+    "iso": "2027-01-01T00:00:00.000Z"
+   },
+   {
+    "id": "107608",
+    "title": "Extreme Z-Battle Is On!",
+    "url": "https://dokkan.fyi/news/107608",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_zbattle_731_small_A.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Jan 1, 2027, 12:00 AM GMT+0",
+    "iso": "2027-01-01T00:00:00.000Z"
+   },
+   {
+    "id": "107607",
+    "title": "Dokkan Frontier \"Movie Edition\"!",
+    "url": "https://dokkan.fyi/news/107607",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_dokkan-frontier_99004_small.png",
+    "tags": [
+     "Event"
+    ],
+    "date": "Jan 1, 2027, 12:00 AM GMT+0",
+    "iso": "2027-01-01T00:00:00.000Z"
+   },
+   {
+    "id": "107598",
+    "title": "Hercule's Heart-Pounding Gifts!",
+    "url": "https://dokkan.fyi/news/107598",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_random_login_bonus_small_20261222084559.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Jan 1, 2027, 12:00 AM GMT+0",
+    "iso": "2027-01-01T00:00:00.000Z"
+   },
+   {
+    "id": "107597",
+    "title": "Happy New Year 2027 Secret Treasure Chest!",
+    "url": "https://dokkan.fyi/news/107597",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_event_CB_20270101_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Jan 1, 2027, 12:00 AM GMT+0",
+    "iso": "2027-01-01T00:00:00.000Z"
+   },
+   {
+    "id": "107596",
+    "title": "New Year Greetings for 2027",
+    "url": "https://dokkan.fyi/news/107596",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20270101_A_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Jan 1, 2027, 12:00 AM GMT+0",
+    "iso": "2027-01-01T00:00:00.000Z"
+   },
+   {
+    "id": "107590",
+    "title": "Happy New Year 2027! Celebration!",
+    "url": "https://dokkan.fyi/news/107590",
+    "image": "https://cdn.dokkan.fyi/assets/en/banners/en/news/news_banner_plain_camp_20261228_small.png",
+    "tags": [
+     "Campaign",
+     "News"
+    ],
+    "date": "Jan 1, 2027, 12:00 AM GMT+0",
+    "iso": "2027-01-01T00:00:00.000Z"
    }
   ],
   "source": "DOKKAN.FYI",
   "url": "https://dokkan.fyi/news",
-  "updated": "2026-12-31T12:22:56.375Z"
+  "updated": "2027-01-01T06:50:46.577Z"
  },
- "generated": "2026-12-31T23:10:36.467Z",
+ "generated": "2027-01-01T06:50:46.579Z",
  "summons": {
   "items": [
    {
